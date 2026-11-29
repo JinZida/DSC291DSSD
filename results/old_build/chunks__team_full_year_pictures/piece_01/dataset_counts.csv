@@ -1,0 +1,12 @@
+data_set,country,role,kept,locked,open,open_strict,open_train_ok,villages,cells,regions,years,kept_old,locked_old,open_old,open_strict_old,equal
+burundi_oaf,BDI,train only,1052,220,832,105,832,25,25,7,1,1052,220,832,105,True
+kenya_oaf,KEN,scored,23159,7831,15328,5126,15328,2370,2370,52,5,23159,7831,15328,5126,True
+malawi_2022,MWI,scored,529,113,416,416,416,97,97,41,1,529,113,416,416,True
+malawi_2023,MWI,scored,267,62,205,205,205,53,53,21,1,267,62,205,205,True
+malawi_oaf_2020,MWI,scored,1738,348,1390,0,1390,63,63,4,1,1738,348,1390,0,True
+rwanda_oaf,RWA,scored,1250,250,1000,676,1000,215,312,28,3,1250,250,1000,676,True
+tanzania_oaf,TZA,scored,1975,395,1580,1405,1580,174,195,10,3,1975,395,1580,1405,True
+uganda_oaf,UGA,train only,246,50,196,91,196,22,22,3,1,246,50,196,91,True
+zambia_oaf,ZMB,scored,1297,260,1037,1027,1037,137,188,4,3,1297,260,1037,1027,True
+zimbabwe_2024,ZWE,scored,2458,514,1944,1944,1944,996,996,20,1,2458,514,1944,1944,True
+zimbabwe_lacuna,ZWE,scored,2261,541,1720,1543,1720,352,352,23,2,2261,541,1720,1543,True

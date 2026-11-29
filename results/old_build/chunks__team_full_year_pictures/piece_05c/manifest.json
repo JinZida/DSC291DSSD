@@ -1,0 +1,79 @@
+{
+  "piece": "05c",
+  "created_utc": "2026-11-29T03:09:24+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "7b7ed86cb817acc0abd48bdd542583841d23ebc2",
+  "uncommitted_files": 32,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece05c_year.py",
+    "script_sha256": "39971ff02515c75c6290cd30d7d849ceaa69646bb679b2996dc31d16adc62e8d",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_full_year_pictures.parquet",
+      "sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+    },
+    "results_folder": "chunks__team_full_year_pictures",
+    "predictions_sha256": "ee035de58bedf18c98d5ac165f78f6ab5825424423c777aca69eb793721e02c5",
+    "uses_predictions_of": {
+      "04": "c7d9cf65e8454e50d176bc10e9ae7e21a039117b247a5fa0a8c0c2d8c67c3b9a"
+    }
+  },
+  "fitted_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece05c_year.py",
+    "script_sha256": "39971ff02515c75c6290cd30d7d849ceaa69646bb679b2996dc31d16adc62e8d",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_full_year_pictures.parquet",
+      "sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+    },
+    "results_folder": "chunks__team_full_year_pictures",
+    "predictions_sha256": "ee035de58bedf18c98d5ac165f78f6ab5825424423c777aca69eb793721e02c5",
+    "uses_predictions_of": {
+      "04": "c7d9cf65e8454e50d176bc10e9ae7e21a039117b247a5fa0a8c0c2d8c67c3b9a"
+    }
+  },
+  "pictures": {
+    "from_cleaning": true,
+    "pictures_from": "the cleaning table team_full_year_pictures.parquet",
+    "cleaning_table": "team_full_year_pictures.parquet",
+    "bands": 10,
+    "months_are": "calendar",
+    "n_months": 12,
+    "fields": 36231,
+    "open_fields_not_listed": 0,
+    "months_in_both": 249909,
+    "months_only_in_the_cleaning": 170610,
+    "months_only_in_the_data_file": 92,
+    "values_that_differ": 2390567,
+    "season_months_outside_the_season_year": 36938,
+    "fields_with_such_months": 12111,
+    "same_as_data_file": false
+  },
+  "pictures_mix": null,
+  "data_set": "kenya_oaf",
+  "years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+  ],
+  "checks": {
+    "each open field of Kenya has one prediction per model": true,
+    "each field was predicted by the fit that held out its own year": true,
+    "the two stacks have a value in each re-draw": true,
+    "real data (each 10th field): no prediction moves when a yield of the test year changes": true,
+    "shuffled yields: no score is farther from zero than chance allows (4 sigma)": true
+  },
+  "status": "pass",
+  "reused_predictions": false,
+  "minutes": 8.1
+}

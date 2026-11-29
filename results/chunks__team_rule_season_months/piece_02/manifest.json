@@ -1,0 +1,76 @@
+{
+  "piece": 2,
+  "created_utc": "2026-11-29T03:09:57+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "7b7ed86cb817acc0abd48bdd542583841d23ebc2",
+  "uncommitted_files": 32,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece02_folds.py",
+    "script_sha256": "9ec913f4a8781393b488b38940fdec149939c17b2430e01ecdaecc7ff68cf085",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_rule_season_months.parquet",
+      "sha256": "6a50a45c567b53c279c956e97d3f94077f618074253686f3576fdb6568f5cb2a"
+    },
+    "results_folder": "chunks__team_rule_season_months",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece02_folds.py",
+    "script_sha256": "9ec913f4a8781393b488b38940fdec149939c17b2430e01ecdaecc7ff68cf085",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_rule_season_months.parquet",
+      "sha256": "6a50a45c567b53c279c956e97d3f94077f618074253686f3576fdb6568f5cb2a"
+    },
+    "results_folder": "chunks__team_rule_season_months",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": true,
+    "pictures_from": "the cleaning table team_rule_season_months.parquet",
+    "cleaning_table": "team_rule_season_months.parquet",
+    "bands": 10,
+    "months_are": "season",
+    "n_months": 9,
+    "fields": 36222,
+    "open_fields_not_listed": 0,
+    "months_in_both": 286835,
+    "months_only_in_the_cleaning": 11,
+    "months_only_in_the_data_file": 104,
+    "values_that_differ": 2749514,
+    "same_as_data_file": false
+  },
+  "pictures_mix": null,
+  "rows_that_differ_when_made_again": {
+    "lock": 0,
+    "gap_1": 0,
+    "gap_2": 0,
+    "gap_3": 0,
+    "gap_4": 0
+  },
+  "rows_that_differ_from_source": {
+    "folds": 0,
+    "folds_all": 0
+  },
+  "checks": {
+    "the frozen lock and gaps come back when they are made again from the positions": true,
+    "the fold tables of the open copy equal those of the source file": true,
+    "each open row is a test row exactly once in each split": true,
+    "village and region splits: no training row within 2 km of a test row": true,
+    "new inner folds, all four splits: no inner training row within 2 km of an inner test row": true,
+    "new inner folds: none holds more than 45% of its training rows": true,
+    "distance to the training fields equals the paper (village folds)": true
+  },
+  "status": "pass"
+}

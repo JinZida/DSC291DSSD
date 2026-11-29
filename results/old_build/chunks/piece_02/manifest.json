@@ -1,0 +1,61 @@
+{
+  "piece": 2,
+  "created_utc": "2026-11-25T13:15:12+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 21,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "e691ea3b48dc41827ffcadbf6ae2055c1b16b0de89a51c1f54eeae4bda75a78e",
+    "script": "run_piece02_folds.py",
+    "script_sha256": "9ec913f4a8781393b488b38940fdec149939c17b2430e01ecdaecc7ff68cf085",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": null,
+    "results_folder": "chunks",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "e691ea3b48dc41827ffcadbf6ae2055c1b16b0de89a51c1f54eeae4bda75a78e",
+    "script": "run_piece02_folds.py",
+    "script_sha256": "9ec913f4a8781393b488b38940fdec149939c17b2430e01ecdaecc7ff68cf085",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": null,
+    "results_folder": "chunks",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": false,
+    "pictures_from": "the data file (monthly_clearest: the clearest pass of each season month)",
+    "cleaning_table": null,
+    "bands": 12,
+    "same_as_data_file": true
+  },
+  "rows_that_differ_when_made_again": {
+    "lock": 0,
+    "gap_1": 0,
+    "gap_2": 0,
+    "gap_3": 0,
+    "gap_4": 0
+  },
+  "rows_that_differ_from_source": {
+    "folds": 0,
+    "folds_all": 0
+  },
+  "checks": {
+    "the frozen lock and gaps come back when they are made again from the positions": true,
+    "the fold tables of the open copy equal those of the source file": true,
+    "each open row is a test row exactly once in each split": true,
+    "village and region splits: no training row within 2 km of a test row": true,
+    "new inner folds, all four splits: no inner training row within 2 km of an inner test row": true,
+    "new inner folds: none holds more than 45% of its training rows": true,
+    "distance to the training fields equals the paper (village folds)": true
+  },
+  "status": "pass"
+}

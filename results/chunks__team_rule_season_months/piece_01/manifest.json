@@ -1,0 +1,85 @@
+{
+  "piece": 1,
+  "created_utc": "2026-11-29T03:09:37+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "7b7ed86cb817acc0abd48bdd542583841d23ebc2",
+  "uncommitted_files": 32,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece01_data.py",
+    "script_sha256": "49c1819c793b78c2d9d43b1ca3ee5767245fa16092697ec2e82c5ba609f48d0a",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_rule_season_months.parquet",
+      "sha256": "6a50a45c567b53c279c956e97d3f94077f618074253686f3576fdb6568f5cb2a"
+    },
+    "results_folder": "chunks__team_rule_season_months",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece01_data.py",
+    "script_sha256": "49c1819c793b78c2d9d43b1ca3ee5767245fa16092697ec2e82c5ba609f48d0a",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_rule_season_months.parquet",
+      "sha256": "6a50a45c567b53c279c956e97d3f94077f618074253686f3576fdb6568f5cb2a"
+    },
+    "results_folder": "chunks__team_rule_season_months",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": true,
+    "pictures_from": "the cleaning table team_rule_season_months.parquet",
+    "cleaning_table": "team_rule_season_months.parquet",
+    "bands": 10,
+    "months_are": "season",
+    "n_months": 9,
+    "fields": 36222,
+    "open_fields_not_listed": 0,
+    "months_in_both": 286835,
+    "months_only_in_the_cleaning": 11,
+    "months_only_in_the_data_file": 104,
+    "values_that_differ": 2749514,
+    "same_as_data_file": false
+  },
+  "pictures_mix": null,
+  "totals": {
+    "label_rows": 95114,
+    "kept": 36232,
+    "locked": 10584,
+    "open": 25648,
+    "open_scored": 24620
+  },
+  "expected": {
+    "label_rows": 95114,
+    "kept": 36232,
+    "locked": 10584,
+    "open": 25648,
+    "open_scored": 24620
+  },
+  "locked_rows_with_a_label": 0,
+  "locked_rows_with_a_neutral_reason": 564,
+  "cleaning": {
+    "file": "team_rule_season_months.parquet",
+    "of_this_run": true,
+    "open_rows": 25648,
+    "may_train": 25648
+  },
+  "checks": {
+    "each count per data set equals the count of the paper (11 data sets)": true,
+    "the totals equal those of the paper": true,
+    "no locked row holds a label value in the open copy": true,
+    "the open copy has no raw schema (a second copy of the labels)": true,
+    "the funnel counts add up to all label rows": true
+  },
+  "status": "pass"
+}

@@ -1,0 +1,39 @@
+{
+  "piece": 5,
+  "created_utc": "2026-11-25T12:00:32+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 20,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "data_sets": [
+    "kenya_oaf",
+    "malawi_oaf_2020",
+    "malawi_2022",
+    "malawi_2023",
+    "zimbabwe_2024",
+    "zimbabwe_lacuna",
+    "tanzania_oaf",
+    "zambia_oaf",
+    "rwanda_oaf"
+  ],
+  "steps": [
+    "random",
+    "village",
+    "region"
+  ],
+  "gate": "open",
+  "checks": {
+    "each step scores all open fields of each data set (the same fields in each step)": true,
+    "RMSE, R2 and the split of each model have a value in each re-draw": true,
+    "the distance to the training fields is known for each step": true,
+    "the country step: the heads of piece 6 (run new) are there, for each open field": true
+  },
+  "status": "pass",
+  "reused_predictions": true,
+  "minutes": 3.7
+}
