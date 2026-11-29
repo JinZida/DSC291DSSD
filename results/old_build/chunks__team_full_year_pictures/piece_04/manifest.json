@@ -1,0 +1,82 @@
+{
+  "piece": 4,
+  "created_utc": "2026-11-27T02:52:28+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "7b7ed86cb817acc0abd48bdd542583841d23ebc2",
+  "uncommitted_files": 22,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece04_ladder.py",
+    "script_sha256": "61e7b23d84871062593ec7b9a38ec05775ade1f125195a62e60ddeeab198febe",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_full_year_pictures.parquet",
+      "sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+    },
+    "results_folder": "chunks__team_full_year_pictures",
+    "predictions_sha256": "c7d9cf65e8454e50d176bc10e9ae7e21a039117b247a5fa0a8c0c2d8c67c3b9a",
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece04_ladder.py",
+    "script_sha256": "61e7b23d84871062593ec7b9a38ec05775ade1f125195a62e60ddeeab198febe",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_full_year_pictures.parquet",
+      "sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+    },
+    "results_folder": "chunks__team_full_year_pictures",
+    "predictions_sha256": "c7d9cf65e8454e50d176bc10e9ae7e21a039117b247a5fa0a8c0c2d8c67c3b9a",
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": true,
+    "pictures_from": "the cleaning table team_full_year_pictures.parquet",
+    "cleaning_table": "team_full_year_pictures.parquet",
+    "bands": 10,
+    "months_are": "calendar",
+    "n_months": 12,
+    "fields": 36231,
+    "open_fields_not_listed": 0,
+    "months_in_both": 249909,
+    "months_only_in_the_cleaning": 170610,
+    "months_only_in_the_data_file": 92,
+    "values_that_differ": 2390567,
+    "season_months_outside_the_season_year": 36938,
+    "fields_with_such_months": 12111,
+    "same_as_data_file": false
+  },
+  "pictures_mix": null,
+  "runs": [
+    "new",
+    "shuffled"
+  ],
+  "data_sets": [
+    "kenya_oaf",
+    "malawi_oaf_2020",
+    "malawi_2022",
+    "malawi_2023",
+    "zimbabwe_2024",
+    "zimbabwe_lacuna",
+    "tanzania_oaf",
+    "zambia_oaf",
+    "rwanda_oaf"
+  ],
+  "gate": "open",
+  "checks": {
+    "each model was scored on all open fields of its data set, in each run": true,
+    "the models that the paper compares have a value in each re-draw": true,
+    "real data (malawi_2023, fold 2): no prediction moves when a yield outside its training rows changes": true,
+    "shuffled yields: no score is farther from zero than chance allows (4 sigma)": true
+  },
+  "status": "pass",
+  "reused_predictions": false,
+  "minutes": 18.8
+}

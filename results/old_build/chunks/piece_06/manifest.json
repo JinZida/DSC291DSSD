@@ -1,0 +1,41 @@
+{
+  "piece": 6,
+  "created_utc": "2026-11-25T11:36:50+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 20,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "runs": [
+    "old",
+    "new",
+    "shuffled"
+  ],
+  "gate": "open",
+  "plan_sha256": "5b070cca728079e3c3e114d496d475e7289252663b0593ac0f6ece342da6502a",
+  "plan_record": {
+    "plan": "docs/protocol/PIECE_6_PLAN.md",
+    "sha256": "5b070cca728079e3c3e114d496d475e7289252663b0593ac0f6ece342da6502a",
+    "recorded_utc": "2026-11-25T09:02:46+00:00",
+    "source": "the manifest of the trial run of piece 6 (rules of 22 Nov only, Rwanda held out), which wrote this hash before any fit of piece 6 with the repaired rules",
+    "plan_file_last_changed_utc": "2026-11-25T08:58:54+00:00",
+    "note": "Nothing is committed yet, so this record rests on the files of this branch. After the owner commits, the commit that holds this file and the plan is the stronger record."
+  },
+  "checks": {
+    "the plan has the hash that was recorded before the first fit with the repaired rules": true,
+    "each model predicts each open field of its data set once, in each run and setting": true,
+    "old rules: each saved prediction of 22 Nov comes back (largest difference below 1e-6 t/ha)": true,
+    "each picture head has a rank in each re-draw": true,
+    "real data (held-out RWA): no prediction moves when a held-out yield changes": true,
+    "real data (malawi_2023, village fold 2): no prediction moves when a yield outside its training rows changes": true,
+    "shuffled yields: no score is farther from zero than chance allows (4 sigma)": true
+  },
+  "status": "pass",
+  "numbers_reported": true,
+  "reused_predictions": false,
+  "minutes": 40.0
+}

@@ -1,0 +1,67 @@
+{
+  "piece": 3,
+  "created_utc": "2026-11-25T13:16:02+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 21,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "e691ea3b48dc41827ffcadbf6ae2055c1b16b0de89a51c1f54eeae4bda75a78e",
+    "script": "run_piece03_scorecard.py",
+    "script_sha256": "b5701e3f7e6a20786093fced0f955eee2bbb7f3d1582cff0da093c667ef155c6",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": null,
+    "results_folder": "chunks",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "e691ea3b48dc41827ffcadbf6ae2055c1b16b0de89a51c1f54eeae4bda75a78e",
+    "script": "run_piece03_scorecard.py",
+    "script_sha256": "b5701e3f7e6a20786093fced0f955eee2bbb7f3d1582cff0da093c667ef155c6",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": null,
+    "results_folder": "chunks",
+    "predictions_sha256": null,
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": false,
+    "pictures_from": "the data file (monthly_clearest: the clearest pass of each season month)",
+    "cleaning_table": null,
+    "bands": 12,
+    "same_as_data_file": true
+  },
+  "archive": "C:\\Dev\\DSC-291-Final-Project",
+  "largest_difference_to_old": {
+    "r2": 1.3877787807814457e-16,
+    "r2_between": 1.5543122344752192e-15,
+    "r2_within_3plus": 1.2600476217983214e-12,
+    "rank_inside": 8.326672684688674e-17,
+    "rmse": 4.440892098500626e-16,
+    "weakest_20": 5.551115123125783e-17,
+    "r2_low": 1.3322676295501878e-15,
+    "r2_high": 1.5543122344752192e-15,
+    "r2_between_low": 2.005340338229189e-15,
+    "r2_between_high": 1.6653345369377348e-15,
+    "rank_inside_low": 8.326672684688674e-17,
+    "rank_inside_high": 8.326672684688674e-17
+  },
+  "checks": {
+    "each saved prediction is for an open row": true,
+    "the saved yields equal the yields of the open copy": true,
+    "each stack was scored on all open fields of its data set": true,
+    "old point scores come back (27 lines, 6 scores)": true,
+    "old intervals come back (same re-draws)": true,
+    "the two parts add up to R2 (27 lines)": true,
+    "each interval stands on all 2,000 re-draws": true
+  },
+  "status": "pass",
+  "largest_identity_error": 3.2829641782861074e-16,
+  "fits": 0
+}

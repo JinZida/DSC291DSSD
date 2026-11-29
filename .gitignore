@@ -226,3 +226,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Results of the clean build: receipts, tables and manifests enter git.
+# Row-level files (they hold the yield of each open field) and run logs do not.
+# A run with a cleaning table writes into its own folder (results/chunks__<table>), so the rule
+# covers each results folder.
+/results/**/*.parquet
+/results/**/*.log
+
+# The store of the fine-tuning runs (one line per training run, with predictions per field).
+/results/**/*.jsonl

@@ -1,0 +1,67 @@
+{
+  "piece": 7,
+  "created_utc": "2026-11-25T15:30:57+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 21,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "e691ea3b48dc41827ffcadbf6ae2055c1b16b0de89a51c1f54eeae4bda75a78e",
+    "script": "run_piece07_fm_ladder.py",
+    "script_sha256": "22772642fea0a81f2867cad1e02a8e008f935ff2582e266f8724579703c1f78c",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": null,
+    "results_folder": "chunks",
+    "predictions_sha256": "614ba5e344e60738c4dc56d350d5e96cd5f125405b592fab3ece3a0a5e0c5a8a",
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "e691ea3b48dc41827ffcadbf6ae2055c1b16b0de89a51c1f54eeae4bda75a78e",
+    "script": "run_piece07_fm_ladder.py",
+    "script_sha256": "22772642fea0a81f2867cad1e02a8e008f935ff2582e266f8724579703c1f78c",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": null,
+    "results_folder": "chunks",
+    "predictions_sha256": "614ba5e344e60738c4dc56d350d5e96cd5f125405b592fab3ece3a0a5e0c5a8a",
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": false,
+    "pictures_from": "the data file (monthly_clearest: the clearest pass of each season month)",
+    "cleaning_table": null,
+    "bands": 12,
+    "same_as_data_file": true
+  },
+  "runs": [
+    "old",
+    "new",
+    "shuffled"
+  ],
+  "data_sets": [
+    "kenya_oaf",
+    "malawi_oaf_2020",
+    "malawi_2022",
+    "malawi_2023",
+    "zimbabwe_2024",
+    "zimbabwe_lacuna",
+    "tanzania_oaf",
+    "zambia_oaf",
+    "rwanda_oaf"
+  ],
+  "gate": "open",
+  "checks": {
+    "each model was scored on all open fields of its data set, in each run": true,
+    "old rules: each prediction of 22 Nov comes back (largest difference below 1e-6 t/ha)": true,
+    "the models that the paper compares have a value in each re-draw": true,
+    "real data (malawi_2023, fold 2): no prediction moves when a yield outside its training rows changes": true,
+    "shuffled yields: no score is farther from zero than chance allows (4 sigma)": true
+  },
+  "status": "pass",
+  "reused_predictions": false,
+  "minutes": 100.6
+}

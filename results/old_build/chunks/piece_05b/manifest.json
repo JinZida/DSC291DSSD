@@ -1,0 +1,43 @@
+{
+  "piece": "05b",
+  "created_utc": "2026-11-25T12:44:39+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 21,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "data_sets": [
+    "kenya_oaf",
+    "malawi_oaf_2020",
+    "malawi_2022",
+    "malawi_2023",
+    "zimbabwe_2024",
+    "zimbabwe_lacuna",
+    "tanzania_oaf",
+    "zambia_oaf",
+    "rwanda_oaf"
+  ],
+  "gaps_km": [
+    5.0,
+    10.0,
+    20.0
+  ],
+  "gate": "open",
+  "checks": {
+    "each point scores each open field of its data set (the fields of the village split)": true,
+    "each planned point was made, or the table says why not": true,
+    "no kept training field is nearer to a test field than the gap": true,
+    "each control has as many training fields as its gap keeps": true,
+    "RMSE and R2 of each model have a value in each re-draw": true,
+    "real data (zambia_oaf, fold 3, gap 5 km): no prediction moves when a yield outside its training rows changes": true
+  },
+  "status": "pass",
+  "min_train": 100,
+  "not_possible": [],
+  "reused_predictions": false,
+  "minutes": 33.2
+}

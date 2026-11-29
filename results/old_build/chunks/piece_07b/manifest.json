@@ -1,0 +1,31 @@
+{
+  "piece": "07b",
+  "created_utc": "2026-11-25T10:22:58+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "cd3c5ee4834f4a86ff4c0ff77004bad7b328fbce",
+  "uncommitted_files": 17,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "runs": [
+    "old",
+    "new"
+  ],
+  "data_sets": [
+    "malawi_2023"
+  ],
+  "gate": "open",
+  "checks": {
+    "each model has one prediction for each open field of its data set, in each run": true,
+    "old rules: each saved prediction of 22 Nov comes back (largest difference below 1e-6 t/ha)": true,
+    "real data (malawi_2023, fold 2): no prediction moves when a yield outside its training rows changes": true,
+    "the two stacks have a value in each re-draw": true,
+    "the stack S1+ of this run is the one of piece 4 (to 1e-6 t/ha)": true
+  },
+  "status": "pass",
+  "reused_predictions": false,
+  "minutes": 1.8
+}

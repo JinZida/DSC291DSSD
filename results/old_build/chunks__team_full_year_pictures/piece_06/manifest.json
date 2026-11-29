@@ -1,0 +1,88 @@
+{
+  "piece": 6,
+  "created_utc": "2026-11-27T04:16:34+00:00",
+  "git_branch": "florian/clean-build-1",
+  "git_commit": "7b7ed86cb817acc0abd48bdd542583841d23ebc2",
+  "uncommitted_files": 26,
+  "seed": 20261029,
+  "data_file": "open copy: the label of each locked row is blank",
+  "source_name": "team_data_full_v1.duckdb",
+  "source_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "open_copy_created_utc": "2026-11-25T09:06:29+00:00",
+  "fold0_locked": true,
+  "made_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece06_targets.py",
+    "script_sha256": "75b5c91c0c8c6131598d5fbc9bd1fccf96326bf0b0b53d7ff417ab887f733833",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_full_year_pictures.parquet",
+      "sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+    },
+    "results_folder": "chunks__team_full_year_pictures",
+    "predictions_sha256": "f74dc6e1c41403ad79d5b057359b4ce187cb50aca1947b22c823a53d9ce61307",
+    "uses_predictions_of": {}
+  },
+  "fitted_from": {
+    "code_sha256": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "script": "run_piece06_targets.py",
+    "script_sha256": "75b5c91c0c8c6131598d5fbc9bd1fccf96326bf0b0b53d7ff417ab887f733833",
+    "data_sha256": "6cfc588697c6d9ba861454ea00af57b735b338f894fd9560f42e547471f70d62",
+    "cleaning": {
+      "file": "team_full_year_pictures.parquet",
+      "sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+    },
+    "results_folder": "chunks__team_full_year_pictures",
+    "predictions_sha256": "f74dc6e1c41403ad79d5b057359b4ce187cb50aca1947b22c823a53d9ce61307",
+    "uses_predictions_of": {}
+  },
+  "pictures": {
+    "from_cleaning": true,
+    "pictures_from": "the cleaning table team_full_year_pictures.parquet",
+    "cleaning_table": "team_full_year_pictures.parquet",
+    "bands": 10,
+    "months_are": "calendar",
+    "n_months": 12,
+    "fields": 36231,
+    "open_fields_not_listed": 0,
+    "months_in_both": 249909,
+    "months_only_in_the_cleaning": 170610,
+    "months_only_in_the_data_file": 92,
+    "values_that_differ": 2390567,
+    "season_months_outside_the_season_year": 36938,
+    "fields_with_such_months": 12111,
+    "same_as_data_file": false
+  },
+  "pictures_mix": {
+    "what": "the Galileo vectors and the picture facts of the controls (dates, cloud, clear months)",
+    "mixes_two_sets_of_pictures": true,
+    "allowed_by_flag": true
+  },
+  "runs": [
+    "new",
+    "shuffled"
+  ],
+  "gate": "open",
+  "plan_sha256": "5b070cca728079e3c3e114d496d475e7289252663b0593ac0f6ece342da6502a",
+  "plan_record": {
+    "plan": "docs/protocol/PIECE_6_PLAN.md",
+    "sha256": "5b070cca728079e3c3e114d496d475e7289252663b0593ac0f6ece342da6502a",
+    "recorded_utc": "2026-11-25T09:02:46+00:00",
+    "source": "the manifest of the trial run of piece 6 (rules of 22 Nov only, Rwanda held out), which wrote this hash before any fit of piece 6 with the repaired rules",
+    "plan_file_last_changed_utc": "2026-11-25T08:58:54+00:00",
+    "note": "Nothing is committed yet, so this record rests on the files of this branch. After the owner commits, the commit that holds this file and the plan is the stronger record."
+  },
+  "checks": {
+    "the plan has the hash that was recorded before the first fit with the repaired rules": true,
+    "old rules: the saved predictions of 22 Nov come back (the run `old` was not asked for)": null,
+    "each model predicts each open field of its data set once, in each run and setting": true,
+    "each picture head has a rank in each re-draw": true,
+    "real data (held-out RWA): no prediction moves when a held-out yield changes": true,
+    "real data (malawi_2023, village fold 2): no prediction moves when a yield outside its training rows changes": true,
+    "shuffled yields: no score is farther from zero than chance allows (4 sigma)": true
+  },
+  "status": "incomplete",
+  "numbers_reported": true,
+  "reused_predictions": false,
+  "minutes": 35.1
+}

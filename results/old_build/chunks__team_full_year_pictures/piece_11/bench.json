@@ -1,0 +1,93 @@
+{
+  "device": "cuda",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "pictures": "calendar",
+  "speed": [
+    {
+      "data_set": "malawi_2023",
+      "fields": 205,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 2122.5
+    },
+    {
+      "data_set": "malawi_2022",
+      "fields": 416,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 3473.8
+    },
+    {
+      "data_set": "rwanda_oaf",
+      "fields": 1000,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 3887.5
+    },
+    {
+      "data_set": "zambia_oaf",
+      "fields": 1037,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 5669.4
+    },
+    {
+      "data_set": "malawi_oaf_2020",
+      "fields": 1390,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 2289.8
+    },
+    {
+      "data_set": "tanzania_oaf",
+      "fields": 1580,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 5219.8
+    },
+    {
+      "data_set": "zimbabwe_lacuna",
+      "fields": 1720,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 2937.1
+    },
+    {
+      "data_set": "zimbabwe_2024",
+      "fields": 1944,
+      "fields_with_no_month": 0,
+      "batch": 64,
+      "field_epochs_per_s": 3381.8
+    },
+    {
+      "data_set": "kenya_oaf",
+      "fields": 15328,
+      "fields_with_no_month": 1,
+      "batch": 256,
+      "field_epochs_per_s": 6340.6
+    }
+  ],
+  "hours_full_plan": 8.4,
+  "limit_hours": 30.0,
+  "cuts": {
+    "kenya_half_villages": false,
+    "core_grid": false,
+    "epochs": 40
+  },
+  "hours_with_cuts": 8.4,
+  "made_utc": "2026-11-28T02:00:06+00:00",
+  "stage_code": "3df209e1b9bebfa842340d5d4ee4dec3f9c5d283ff5fc162322e83e21111ba2f",
+  "cleaning": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f",
+  "data_sets": [
+    "malawi_2023",
+    "malawi_2022",
+    "rwanda_oaf",
+    "zambia_oaf",
+    "malawi_oaf_2020",
+    "tanzania_oaf",
+    "zimbabwe_lacuna",
+    "zimbabwe_2024",
+    "kenya_oaf"
+  ],
+  "note": "an upper bound for the networks; the stacks (trees on the CPU) come on top"
+}
