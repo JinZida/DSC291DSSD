@@ -1,0 +1,551 @@
+{
+  "summary": "Decisive tests asked by the research advisor: null simulation, size-matched transfer, transfer matrix, artefact controls, fold-0 power",
+  "agentCount": 5,
+  "logs": [],
+  "result": [
+    {
+      "test": "null-sim",
+      "result": {
+        "files": [
+          "C:\\Dev\\DSC291DSSD\\experiments\\14_semi_synthetic.py",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\reproduce.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\ridge_check.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\world.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\truth.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\ranks.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\summary.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\interaction.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\14_semi_synthetic\\interaction_summary.csv",
+          "C:\\Users\\flori\\AppData\\Local\\Temp\\claude\\44c598d555ba2a3f\\3e76c3ad-3b34-4de9-9e74-8305e2bb576c\\scratchpad\\sens14.py",
+          "C:\\Users\\flori\\AppData\\Local\\Temp\\claude\\44c598d555ba2a3f\\3e76c3ad-3b34-4de9-9e74-8305e2bb576c\\scratchpad\\sens14_interaction_summary.csv",
+          "C:\\Users\\flori\\AppData\\Local\\Temp\\claude\\44c598d555ba2a3f\\3e76c3ad-3b34-4de9-9e74-8305e2bb576c\\scratchpad\\sens14_summary.csv"
+        ],
+        "reproduced_06": "YES, exactly. Column 0 of the simulation table holds the real yields. It goes through the same batched code path as the simulated columns and gives 06's predictions for A1, A1z, A1c, GL, GLz and GLc in both settings (country and village). The largest absolute gap is 1.55e-14, and 295,440 of 295,440 rows match. It also gives 06's ranks.csv on 108 lines (setting x data set x head): the gaps in rank_inside and in rank_inside_low/high are all <= 9.7e-17 (reproduce.csv). The many-target Ridge (the same models.prepare and SVD, with the penalty chosen for each column on its own) equals models.ridge one column at a time on simulated columns. Over 48 fits (folds: country RWA and village malawi_2023 fold 1; columns real, N0, N1 and N2 repeat 0; all 3 heads) the largest gap is 4.56e-14 (ridge_check.csv). On my code path the real interaction is A1 +0.056 and GL +0.057 (mean over the 9 data sets of the per-data-set (c - tonnes)abroad - (c - tonnes)home), the same as 06. The '+0.06' in the task is this mean over data sets. The difference of the medians gives A1 +0.062 and GL +0.105.",
+        "findings": [
+          {
+            "test": "N0 null: can the 06 pipeline alone make the c-over-tonnes interaction? (one beta in all countries; village and country levels random, not tied to x; within R2 = 0.10)",
+            "result": "NO. Under N0 the interaction is centred slightly BELOW zero for both inputs. In 0 of 20 repeats does it reach the real value. Fill, clip, scaling, the penalty choice and the cells-of-3+ rule do not produce the observed effect.",
+            "for_or_against": "for",
+            "numbers": "Interaction, mean over data sets, median [q05, q95] over 20 repeats. A1: -0.014 [-0.035, +0.006], 3/20 repeats > 0, 0/20 >= real +0.056. GL: -0.017 [-0.034, 0.000], 1/20 > 0, 0/20 >= real +0.057. Difference of medians: A1 -0.008 [-0.025, +0.016], GL -0.019 [-0.049, +0.018] (real 0.062 / 0.105). Data sets with interaction > 0: N0 median 3 (A1) and 3.5 (GL) of 9; real 8 of 9 for both."
+          },
+          {
+            "test": "N0: what the pipeline does do to c against tonnes",
+            "result": "The pipeline gives c a small edge over tonnes in BOTH settings, with a LARGER edge at home than abroad. So the pipeline effect goes against the real pattern; it does not make it. In real data c is level with tonnes at home and ahead abroad. Both heads gain abroad in N0 (abroad has many more training fields), and tonnes gains more than c.",
+            "for_or_against": "for",
+            "numbers": "c minus tonnes, mean over data sets, median over repeats. Home: A1 +0.021 [0.007, 0.037], GL +0.040 [0.026, 0.053]. Abroad: A1 +0.008 [0.001, 0.017], GL +0.019 [0.012, 0.034]. Real: home A1 0.000, GL +0.011; abroad A1 +0.056, GL +0.068. Abroad minus home in N0: tonnes A1 +0.034, GL +0.083; c A1 +0.022, GL +0.068. Real: tonnes A1 -0.048, GL -0.027; c A1 +0.008, GL +0.030. N0 median ranks (over data sets, then over repeats), abroad / home: A1 tonnes 0.294 / 0.270, z 0.301 / 0.271, c 0.303 / 0.285; GL tonnes 0.277 / 0.209, z 0.288 / 0.210, c 0.296 / 0.255. Oracle (true signal) ~0.306 (A1) and 0.316 (GL)."
+          },
+          {
+            "test": "N1 alternative: village level = gamma'(cell-mean x) + noise and country level = kappa'(country-mean x) + noise, each tied to x for half of its spread; beta the same everywhere",
+            "result": "The interaction turns positive, as the theory says, but it stays clearly SMALLER than the real one. Tonnes is hurt at home and abroad, and only a little more abroad. Even in N1, tonnes still GAINS abroad in absolute terms. So 'tonnes loses abroad' holds only relative to c, never in absolute terms, which is unlike the real data.",
+            "for_or_against": "mixed",
+            "numbers": "Interaction, mean over data sets. A1: +0.010 [-0.044, +0.075], 13/20 > 0, 2/20 >= real. GL: +0.024 [-0.003, +0.035], 18/20 > 0, 0/20 >= real. Median ranks, abroad / home: A1 tonnes 0.247 / 0.224, c 0.303 / 0.285; GL tonnes 0.225 / 0.191, c 0.296 / 0.255. Tonnes abroad minus home: A1 +0.011, GL +0.046 (real -0.048 / -0.027). Data sets with interaction > 0: median 6 (A1) and 6.5 (GL) of 9."
+          },
+          {
+            "test": "N1 broken into parts: N1g (gamma only, the village contextual slope) and N1k (kappa only, the between-country slope)",
+            "result": "The whole N1 effect comes from the village-level contextual slope. The between-country slope, at the real between-country spread, has almost no effect: N1k is about the same as N0. This goes AGAINST the 'between-country slopes enter the tonnes weights' part of the hypothesis, as simulated here.",
+            "for_or_against": "against",
+            "numbers": "Interaction. N1g: A1 +0.012 [-0.045, +0.057], 14/20 > 0; GL +0.021 [+0.006, +0.036], 19/20 > 0. N1k: A1 -0.001 [-0.027, +0.012]; GL -0.019 [-0.039, +0.003], 3/20 > 0. Tonnes abroad rank: N1k 0.291 (A1) and 0.276 (GL), against N0 0.294 and 0.277. Strength of the contaminating direction inside cells, as a variance relative to the signal: x'gamma 8.0 (A1) and 6.5 (GL); x'kappa 3.9 and 2.5. Real between-country / inside-cell variance = 0.152."
+          },
+          {
+            "test": "N2: as N1, but each country has its own within slope beta_k = sqrt(0.5) beta + sqrt(0.5) delta_k (signal correlation with beta 0.77 for A1, 0.70 for GL)",
+            "result": "As the theory says, c abroad loses its advantage: c falls well below its home skill, and the interaction drops to about 0 or below. Tonnes falls too. Real c abroad-minus-home (+0.008 / +0.030) lies between N1 (homogeneous slopes) and N2, so the real slope differences across countries are smaller than in N2 (H = 0.5).",
+            "for_or_against": "for",
+            "numbers": "c abroad minus home: A1 -0.068 [-0.116, -0.023], GL -0.042 [-0.087, -0.019], against +0.022 and +0.068 in N1. c median rank abroad / home: A1 0.215 / 0.285, GL 0.200 / 0.260. Tonnes abroad / home: A1 0.183 / 0.208, GL 0.145 / 0.191. Interaction: A1 -0.025 [-0.098, +0.051], GL -0.006 [-0.039, +0.016], 7/20 > 0 for both. N0h (slopes differ, no contamination): A1 -0.027, GL -0.022."
+          },
+          {
+            "test": "Does any simulated world reproduce the full real pattern (tonnes loses abroad, c holds or gains)?",
+            "result": "NO. In N0 and N1 both heads gain abroad (c more in N1). In N2 and N0h both heads lose abroad. The real data (tonnes -0.048 / -0.027, c +0.008 / +0.030) needs something these worlds do not have. One candidate is stronger contamination between countries or between data sets than the real country-mean spread allows, together with mild slope differences. That combination was not simulated.",
+            "for_or_against": "mixed",
+            "numbers": "Tonnes abroad minus home, median: N0 +0.034 / +0.083, N1 +0.011 / +0.046, N2 -0.051 / -0.045 (A1 / GL); real -0.048 / -0.027. c abroad minus home: N0 = N1 +0.022 / +0.068, N2 -0.068 / -0.042; real +0.008 / +0.030."
+          },
+          {
+            "test": "Side check of sensitivity: within R2 = 0.05 in place of 0.10 (N0 and N1 only, scratch run, not in the repo)",
+            "result": "The same conclusions hold. The N0 interaction is about zero or negative and never reaches the real value. The N1 interaction is positive but below the real value.",
+            "for_or_against": "for",
+            "numbers": "N0 interaction (mean): A1 -0.013 [-0.037, +0.014], GL -0.010 [-0.028, +0.018], 0/20 >= real. N1: A1 +0.013 [-0.041, +0.075], 2/20 >= real; GL +0.030 [+0.013, +0.049], 20/20 > 0, 0/20 >= real. Oracle rank ~0.22. At this R2 the simulated home ranks (A1 0.17-0.19, GL 0.12-0.17) fall BELOW the real ones, so R2 = 0.10 is the closer match."
+          },
+          {
+            "test": "z head (z-score per data set), same interaction with z in place of c",
+            "result": "In N0 the pipeline gives only a tiny positive z interaction, well below the real one. z helps abroad mostly in N1 for A1.",
+            "for_or_against": "neutral",
+            "numbers": "z interaction (mean): N0 A1 +0.005 [0.000, 0.016], GL +0.008 [-0.000, 0.018]; N1 A1 +0.020 [0.002, 0.100], GL +0.006; real A1 +0.041, GL +0.025."
+          },
+          {
+            "test": "Internal consistency of the simulation (checks that the theory requires exactly)",
+            "result": "PASS. The c head ranks are the same in N0, N1, N1g and N1k (c removes the village and country levels exactly). They are also the same in N2 and N0h. At home, tonnes and z are the same in N0 and N1k, and in N1 and N1g (the country level is constant inside one data set). There are no empty ranks.",
+            "for_or_against": "neutral",
+            "numbers": "Largest gap 0.0 for every check; 13,068 rank lines; 0 NaN. Achieved within R2 is 0.107 (A1) and 0.109 (GL) pooled, and 0.110-0.111 as the median over data sets. The between-cell share of y is ~0.48-0.50."
+          }
+        ],
+        "caveats": [
+          "The world design is one choice. beta is a pooled, in-sample Ridge fit of real y on x~ inside cells (all open fields; penalty 31.6 for A1 and 1000 for GL). On the real yields this signal has a correlation inside cells of only 0.149 (A1) and 0.208 (GL). gamma, kappa and delta_k are random Gaussian directions, scaled by variance share (SHARE = 0.5 of the level spread, H = 0.5). Other directions could change the size of the N1 and N2 effects, for example a gamma opposed to beta, or a between slope taken from a real between-village fit. The contamination is strong inside cells: x'gamma has 6.5-8x the signal variance.",
+          "kappa is scaled to the real between-country spread, which is small: between-country / inside-cell variance = 0.152. Data-set offsets inside one country (for example Zimbabwe 2024 mean 0.86 t/ha against Lacuna 3.14) are tied to x only through gamma. A world with a stronger between-country or between-data-set contextual effect was NOT tested. It might produce the real 'tonnes loses abroad' pattern.",
+          "The simulated 'village' level is the village-season cell, the unit that c and the metric use. A village effect that carries over across seasons is not modelled. The noise is set per data set so that within R2 = 0.10 in each data set (heteroscedastic across data sets). Levels and their spreads are random draws; no real data-set means are used.",
+          "The generator fills missing inputs with the global median (6 GL rows, 1 A1 row) and uses models.prepare over all open fields as x~. The pipeline then re-prepares inside each fold exactly as 06 does.",
+          "Only A1 and GL were simulated, as the task says. M was not.",
+          "With 20 repeats, the q05 and q95 points are rough. 'share_at_or_above_real' is an empirical tail share over 20 draws (its resolution is 0.05).",
+          "The R2 = 0.05 side check is a scratch run (scratchpad files sens14.py and sens14_*.csv). It is not part of the repo deliverable.",
+          "The machine was at 100 % CPU with many other experiment runs. The main run took 24 minutes. The script uses threadpool_limits(4) and 4 worker processes only for the 2,000-draw interval check of column 0.",
+          "No new test file was added, because the task allows only the listed files. Verification relies on the in-script checks (reproduce.csv, ridge_check.csv) and the invariance checks above. pytest was not run, because crop/ was not changed. Verification: VERIFIED. Runtime proof: the full run of experiments/14_semi_synthetic.py finished with exit status 0. Its prediction gap vs 06 is 1.55e-14, its rank and interval gaps are <= 9.7e-17, and the many-target Ridge differs from models.ridge by at most 4.56e-14.",
+          "No fold-0 rows were used (crop.data.load_fields only). data/team_data_full_v1.duckdb and data/clean/full_year.parquet were never opened. Nothing in crop/ or in other experiments was edited."
+        ],
+        "run_minutes": 24
+      }
+    },
+    {
+      "test": "size-matched",
+      "result": {
+        "files": [
+          "C:\\Dev\\DSC291DSSD\\experiments\\15_size_matched.py",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\reproduce.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\matched.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\paired.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\pooled.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\curves.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\exchange.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\exchange_summary.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\floor.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\trees.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\ranks.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\draw_sizes.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\15_size_matched\\predictions.parquet"
+        ],
+        "reproduced_06": "Yes, to far better than 1e-9. My code reruns 06 two ways: \"local 100 %\" (the village setting) and \"abroad all\" (the country setting), for A1, A1c, GL and GLc. Predictions match results/06_targets/predictions.parquet to at most 2.75e-14, and all 196,960 field-head rows were matched. Against ranks.csv, in all 9 data sets and both settings, rank_inside matches to 1.1e-16 and the ends of the 95 % interval match to 1.7e-16 (reproduce.csv). I wrote my own weighted code for the village re-draws, because the np.repeat version took 64 s per head for Kenya. It matches crop.scores.rank_inside_in_draws to at most 3.3e-16, ties included. Two full runs gave bitwise identical predictions.",
+        "findings": [
+          {
+            "test": "(b) Size-matched abroad c head vs local c head (the main claim)",
+            "result": "At the same number of training fields, a head trained abroad on c ranks fields inside villages much worse than a head trained at home. The 06 result 'GLc abroad 0.293 > local 0.236' comes from the abroad set being 1 to 160 times larger (median about 23 times).",
+            "for_or_against": "against",
+            "numbers": "Medians over 9 data sets: A1c local 0.222 vs size-matched abroad 0.179 (median of 20 draws; mean 0.169). GLc local 0.236 vs matched 0.110. Pooled mean difference (matched - local): A1c -0.072 [-0.089, -0.056], GLc -0.103 [-0.129, -0.080]. Clearly below after Holm: 5 of 9 data sets for each head, and none clearly above. Not lower: Kenya (the match uses about 95 % of the foreign pool), Tanzania and Rwanda (local skill only 0.04-0.08). Biggest losses: Malawi 2022 GLc -0.228, Malawi OAF 2020 GLc -0.199, Malawi 2023 A1c -0.217, Lacuna GLc -0.168."
+          },
+          {
+            "test": "(b) Interaction (c - tonnes)abroad - (c - tonnes)local, size-matched vs full size",
+            "result": "The +0.06 interaction from 06 is still there with all foreign fields, but it is gone when the abroad set has local size. At matched size the tonnes heads lose about as much as the c heads, so the target does not matter abroad.",
+            "for_or_against": "against",
+            "numbers": "Matched size: A1 +0.001 [-0.023, 0.023], GL -0.021 [-0.051, 0.005]. Full size (06): A1 +0.056 [0.032, 0.080], GL +0.057 [0.029, 0.082]. Matched tonnes - local tonnes: A1 -0.073 [-0.098, -0.049], GL -0.082 [-0.110, -0.051]. c - tonnes abroad at matched size: A1 +0.001, GL -0.011 [-0.025, 0.004]. The same at full size: A1 +0.056, GL +0.068 (9 of 9 data sets above 0)."
+          },
+          {
+            "test": "(b) Size gain abroad, c vs tonnes",
+            "result": "More foreign fields help the c heads about 2.5 to 3 times as much as the tonnes heads. This fits a slope inside villages that does carry across countries but is noisy, so it must be averaged over many foreign villages. Tonnes heads gain less, as expected if the slopes between villages do not average out.",
+            "for_or_against": "mixed",
+            "numbers": "Abroad all - matched: A1c +0.081 [0.064, 0.097] vs A1 +0.025 [0.014, 0.036]. GLc +0.134 [0.110, 0.157] vs GL +0.055 [0.034, 0.075]. Clear gains after Holm: 6 of 9 data sets for each c head."
+          },
+          {
+            "test": "(b) Local + abroad ('both': the local train rows plus all foreign rows)",
+            "result": "Adding foreign rows to the local rows helps the c heads at home and hurts the tonnes heads. This part supports the mechanism in the hypothesis.",
+            "for_or_against": "for",
+            "numbers": "both - local: GLc +0.036 [0.010, 0.059] (6 of 9 above, 1 clear), A1c +0.010 [-0.009, 0.027], A1 -0.040 [-0.064, -0.016], GL -0.019 [-0.047, 0.011]. Interaction (both c - both t) - (local c - local t): A1 +0.050 [0.026, 0.073], GL +0.055 [0.026, 0.080]. Median rank of both GLc 0.308, both A1c 0.237. both GLc - abroad GLc +0.005."
+          },
+          {
+            "test": "(c) Learning curves and exchange rate (foreign fields per local field, c head)",
+            "result": "One local field is worth about 3.7 foreign fields for A1c and about 7.4 for GLc (medians over the 9 data sets). For GLc in 3 data sets, all of about 22k foreign fields never reach the local rank. Tonnes heads abroad almost never reach the local tonnes rank. One foreign field is worth much less than one local field, so the slope is not invariant. But c trades far better than tonnes.",
+            "for_or_against": "against",
+            "numbers": "Median ranks over 9. GLc abroad at 500/1000/2000/5000/all fields: 0.171/0.174/0.217/0.248/0.293; local at 25/50/100 %: 0.158/0.200/0.236. A1c abroad: 0.189/0.205/0.219/0.233/0.237; local: 0.191/0.207/0.222. GL abroad: 0.133/0.137/0.154/0.178/0.199; local: 0.163/0.208/0.247. A1 abroad: 0.160/0.167/0.175/0.177/0.179; local: 0.202/0.218/0.227. Median local train fields per fold: 1,042. Exchange rate to reach the local 100 % rank: A1c median 3.68 (found in 7 data sets, reached at 500 already in 1, never in 1 = Kenya; found values range from 2.5 to 50.9 in Malawi 2022). GLc median 7.38 (found in 4, reached at 500 in 2, never in 3 = Malawi OAF 2020, Zimbabwe 2024, Lacuna). A1: never in 8 of 9. GL: never in 6 of 9."
+          },
+          {
+            "test": "(a) Raw index floor (no fit; a-priori sign: greener = more yield)",
+            "result": "One raw red-edge index ranks fields inside villages as well as every local Ridge head. Only the c heads trained abroad on all foreign fields beat it (clearly only GLc). Size-matched heads and tonnes heads abroad fall below it.",
+            "for_or_against": "neutral",
+            "numbers": "ndre_max (picked on the other countries; picked for all 9) median 0.233, pooled mean 0.219 [0.188, 0.250]. Per data set: KEN 0.086, MWI22 0.368, MWI23 0.353, MWI20 0.257, RWA 0.076, TZA 0.090, ZMB 0.207, ZWE24 0.233, Lacuna 0.303. Best index per data set (oracle) median also 0.233. Right sign in 9 of 9 data sets: ndre_max, ndvi_max, gcvi_max, gcvi_mean, ndmi_max. ndmi_mean has the wrong sign in 3. Heads minus the floor (pooled): local A1c +0.002 [-0.016, 0.020], local GLc +0.003 [-0.021, 0.030], local GL -0.008. Abroad GLc +0.034 [0.009, 0.058] (8 of 9 above, 3 clear after Holm). Abroad A1c +0.010 [-0.005, 0.025]. Abroad A1 -0.046, abroad GL -0.035. Matched A1c -0.071, matched GLc -0.100."
+          },
+          {
+            "test": "(d) Nonlinear c head: boosted trees (crop.models.trees) on A1",
+            "result": "Target c helps the trees abroad (not at home), but the trees are clearly worse than Ridge. A nonlinear head gains nothing. The interaction for trees is not clear.",
+            "for_or_against": "mixed",
+            "numbers": "Medians: abroad GB 0.214, GBc 0.241, GBc0 0.215; local GB 0.158, GBc 0.156, GBc0 0.116. GBc - GB: abroad +0.030 [0.008, 0.052] (7 of 9 above, 2 clear), local +0.011 [-0.021, 0.042]. Interaction +0.018 [-0.022, 0.059]. GBc - Ridge A1c: abroad -0.030 [-0.045, -0.014], local -0.060 [-0.083, -0.037]. GBc0 (c with uncentred inputs) - GBc: abroad -0.024 [-0.048, -0.004]."
+          }
+        ],
+        "caveats": [
+          "'Local' means 06's village setting: train inside the own data set only. The other data sets of the same country (the other Malawi or Zimbabwe sets) are in neither the local nor the abroad arm. Kenya gives about 10k of the about 23k foreign fields, so the foreign draws for the other countries lean on Kenya.",
+          "Kenya cannot be size-matched well. Its foreign pool (10,320 fields) is about the same size as its local training set (9,779 per fold), so each matched draw uses about 95 % of the pool and ends up close to 'abroad all'. Cell match there: 1,617 vs 1,273 cells, and 8,617 vs 9,141 fields in cells of 3+. For the other 8 data sets, field counts and cell sizes match almost exactly (draw_sizes.csv).",
+          "Malawi 2022 and Malawi 2023 train on only 306 and 148 fields per fold, so their matched draws are noisy. Example: GLc on Malawi 2023 has p10 to p90 over draws of -0.044 to 0.166.",
+          "Each matched draw copies the local cell sizes, but the learning-curve draws take random whole foreign cells, which are smaller. At the same field count, fewer and bigger cells train worse: on Malawi OAF 2020, matched 1,042 fields in 37 cells gives GLc 0.150, while 1,000 fields in random cells gives 0.174. So the curve points and the matched arm are not interchangeable.",
+          "The matched test averages the rank over the 20 draws in each village re-draw, which gives the expected skill of one draw. Its interval covers the test villages, not the spread between training draws (that spread is in p10/p90 of matched.csv). Holm is applied over the 9 data sets per test, as in 06.",
+          "Exchange rates interpolate on log(fields) between median ranks of 20 draws. Some curves are not monotone. Signs '<=' (already reached at 500) and '>' (never reached) are censored bounds. exchange_summary.csv counts 'never' as an endless rate, so a median with 'never' cases is a lower bound.",
+          "Floor: for all 10 A1 indices the a-priori sign and the sign as it is are the same, because every index grows with green leaf or leaf water. So the two sign variants coincide. 'rank_with_the_best_sign' is an oracle and not a floor. The picked index (ndre_max) is chosen by its median rank on the other countries, so it uses their yields but never the target's yields. One field has no A1 value and gets its cell mean.",
+          "The machine was fully loaded the whole time (20 logical cores at 100 %). The run used 4 worker processes with 1 thread each. The first full run crashed in the table step (a pandas itertuples name clash in floor_table). I fixed it, scored the saved predictions, then reran the final script from start to end in 43 minutes. The predictions of the two fits are bitwise identical. All files in results/15_size_matched come from that last full run.",
+          "I did not run M (180 monthly columns): the task asked for A1 and GL only. Burundi and Uganda only train. I never loaded fold 0 or the forbidden files, and I created no files in the repository beyond experiments/15_size_matched.py and results/15_size_matched/."
+        ],
+        "run_minutes": 43
+      }
+    },
+    {
+      "test": "transfer-matrix",
+      "result": {
+        "files": [
+          "C:\\Dev\\DSC291DSSD\\experiments\\16_transfer_matrix.py",
+          "C:\\Dev\\DSC291DSSD\\results\\16_transfer_matrix\\check_06.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\16_transfer_matrix\\predictions.parquet",
+          "C:\\Dev\\DSC291DSSD\\results\\16_transfer_matrix\\matrix.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\16_transfer_matrix\\settings.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\16_transfer_matrix\\cosines.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\16_transfer_matrix\\summary.csv"
+        ],
+        "reproduced_06": "Yes, exactly. My home heads (06's village setting) and my country heads (06's country setting) for A1, A1c, GL and GLc give the same predictions as results/06_targets/predictions.parquet: the max absolute difference is 0.0 over 24,620 fields per arm, and no field is missing. I scored them with crop.scores.rank_table, using the same 2,000 village draws. rank_inside, rank_inside_low, rank_inside_high, r2, bias and rmse all match ranks.csv within 9e-16 over 72 rows. The medians also match: GL 0.247 local vs 0.199 abroad, GLc 0.236 vs 0.293, A1c 0.222 vs 0.237. Proof is in check_06.csv.",
+        "findings": [
+          {
+            "test": "Pooled abroad training (06 country setting) against home, paired village draws, 9 target data sets",
+            "result": "The c advantage grows abroad and the c head reaches home skill. The tonnes head loses skill abroad, but only by a little.",
+            "for_or_against": "for",
+            "numbers": "Interaction (c-tonnes)abroad - (c-tonnes)home, median: A1 +0.045, GL +0.038. Positive in 8/9 for both. 95% CI above 0 in 3/9 for both, below 0 in 0/9. c gap to home (c abroad - c home), median: A1 +0.002, GL +0.020. Tonnes gap, median: A1 -0.027, GL -0.025. Tonnes gap CI below 0 in 3/9 (A1) and 1/9 (GL). Over the 8 targets outside Kenya: interaction +0.050 (A1), +0.061 (GL)."
+          },
+          {
+            "test": "Abroad WITHOUT Kenya: all other countries minus kenya_oaf (8 targets outside Kenya)",
+            "result": "With pooled training the c advantage does not hang on Kenya. It is a little larger without Kenya, and the c head stays at or above home skill.",
+            "for_or_against": "for",
+            "numbers": "Interaction, median: A1 +0.063, GL +0.074. Positive in 8/8 (A1) and 7/8 (GL). CI above 0 in 4/8 for both, below 0 in 0/8. c gap: A1 +0.012, GL +0.037. Tonnes gap: A1 -0.047, GL -0.028. Median rank: c 0.261 (A1) and 0.284 (GL); tonnes 0.218 and 0.203; home c 0.243 and 0.244."
+          },
+          {
+            "test": "Kenya-only source (kenya_oaf alone, 8 targets outside Kenya)",
+            "result": "The interaction is positive, but the Kenya c head does NOT reach home skill: it falls below home. The tonnes head falls further.",
+            "for_or_against": "mixed",
+            "numbers": "Interaction, median: A1 +0.045, GL +0.029. Positive in 7/8 (A1) and 5/8 (GL). CI above 0 in 3/8 for both. c gap: A1 -0.028, GL -0.044. For GL, the c gap CI is below 0 in 4/8. Tonnes gap: A1 -0.059, GL -0.077."
+          },
+          {
+            "test": "Leave-one-family-out: train on the other family AND other countries. Family comes from labels.dataset: one_acre_fund_* = oaf (7 data sets), else other (malawi_2022, malawi_2023, zimbabwe_2024, zimbabwe_lacuna)",
+            "result": "The interaction is weakly positive and the c head is about at home skill. Few target CIs exclude 0.",
+            "for_or_against": "mixed",
+            "numbers": "All 9 targets: interaction A1 +0.021, GL +0.036. Positive in 7/9 (A1) and 8/9 (GL). CI above 0 in only 1/9 for both. c gap: A1 -0.001, GL -0.014; for GL, the c gap CI is below 0 in 2/9. Tonnes gap: A1 -0.010, GL -0.040. Outside Kenya (8): interaction +0.023 and +0.043."
+          },
+          {
+            "test": "Single-source transfer matrix: 11 sources x 9 targets of another country = 82 pairs, rank inside villages (point values)",
+            "result": "AGAINST the hypothesis. When the head is trained on ONE other data set, the c head loses as much skill as the tonnes head, and the interaction is about 0. A single-source c head usually does not reach home skill.",
+            "for_or_against": "against",
+            "numbers": "A1: median rank tonnes 0.202, c 0.195. c-tonnes +0.004. Tonnes gap -0.020, c gap -0.020. Interaction -0.004 (above 0 in 45% of pairs). c gap >= 0 in only 24% of pairs. GL: tonnes 0.118, c 0.146. c-tonnes +0.023 (c above tonnes in 71% of pairs). Tonnes gap -0.046, c gap -0.059. Interaction +0.002 (above 0 in 54%). c gap >= 0 in 27% of pairs. Median over targets of the per-target median: A1 c 0.201 vs tonnes 0.207; GL c 0.184 vs tonnes 0.160."
+          },
+          {
+            "test": "Source dependence in the matrix: is the single-source interaction tied to Kenya, to source size, or to family?",
+            "result": "Among single sources, only Kenya gives a clear c advantage; zimbabwe_lacuna gives one for GL only. Source size explains little. Same family and other family look alike.",
+            "for_or_against": "against",
+            "numbers": "Interaction median, A1 / GL: source Kenya +0.045 / +0.029; source not Kenya (74 pairs) -0.005 / +0.002; zimbabwe_lacuna +0.001 / +0.025; tanzania_oaf -0.058 / +0.014; malawi_oaf_2020 +0.006 / -0.037. Sources with >= 1000 fields, Kenya left out (44 pairs): -0.007 / +0.005. Spearman of source fields vs c gap: 0.08 (A1), 0.30 (GL). Same family (38 pairs): -0.006 / -0.001; other family (44 pairs): -0.002 / +0.004. A Uganda-trained GL head has no skill: rank about -0.02, gap -0.24."
+          },
+          {
+            "test": "Disattenuated transfer cosine vs the target's home c head: pooled trainings (cosine_half = mean cross-half correlation of cell-centred predictions / sqrt(r_one*r_home))",
+            "result": "With pooled training, c-head cosines are high (0.89 to 0.98) and higher than tonnes-head cosines in almost every target. By IQR they are more homogeneous for GL, but not clearly for A1. They are not all above 0.8.",
+            "for_or_against": "for",
+            "numbers": "Country setting (9 targets): A1 c 0.944 vs tonnes 0.787, share >0.8: 0.67 vs 0.44, c > tonnes in 8/9. GL c 0.885 vs tonnes 0.742, share >0.8: 0.78 vs 0.11, c > tonnes in 9/9. IQR: A1 c 0.227 vs tonnes 0.279; GL c 0.111 vs 0.241. SD: A1 0.186 vs 0.197; GL 0.170 vs 0.154. No Kenya (8): A1 c 0.976 vs tonnes 0.808; GL c 0.906 vs 0.561; c > tonnes in 8/8 for both. Kenya only: A1 0.834 vs 0.647; GL 0.885 vs 0.554. Other family: A1 0.929 vs 0.824; GL 0.921 vs 0.713."
+          },
+          {
+            "test": "Disattenuated transfer cosine: single-source pairs (82 per picture and head; cosine undefined when a split-half r <= 0)",
+            "result": "For GL, c heads point closer to the home within-village direction than tonnes heads. For A1 there is no difference. c cosines are not near 1 (about 40% below 0.8) and are NOT more homogeneous than tonnes cosines.",
+            "for_or_against": "mixed",
+            "numbers": "A1: c 0.824 (n=73) vs tonnes 0.844 (n=72). Share >0.8: 0.575 vs 0.556. c > tonnes in 58.5% of 65 paired pairs. IQR 0.298 vs 0.284. GL: c 0.912 (n=79) vs tonnes 0.694 (n=73). Share >0.8: 0.658 vs 0.329. c > tonnes in 95.7% of 70 pairs. IQR 0.347 vs 0.275. SD 0.745 vs 0.259. Share >1: 0.35 vs 0.01. With both r >= 0.3: GL c 0.857 vs 0.688 (IQR 0.271 vs 0.287); A1 c 0.834 vs 0.830. The Spearman-Brown variant (cosine_full) gives medians a little lower: A1 c 0.790 vs tonnes 0.808; GL c 0.854 vs tonnes 0.616."
+          },
+          {
+            "test": "Home reference: home tonnes head vs home c head cosine, and the split-half reliabilities",
+            "result": "At home, the tonnes head and the c head already point in nearly, but not exactly, the same within-village direction. Some home c heads have low reliability, so the cosines are noisy.",
+            "for_or_against": "neutral",
+            "numbers": "Home tonnes vs home c, cosine_half median: A1 0.908, GL 0.884; rwanda_oaf A1 -0.05. Home c split-half r for GL: rwanda 0.13, malawi_2022 0.27, tanzania 0.35, malawi_2023 0.36; others 0.55-0.72. Median single-source split-half r: A1 c 0.77, GL c 0.46. 31 of 482 cosines undefined, because single-source r <= 0 (Uganda, Rwanda, Malawi 2023, Tanzania)."
+          }
+        ],
+        "caveats": [
+          "The two parts of the hypothesis split. In pooled abroad training, with or without Kenya, the c head reaches home skill and beats tonnes, and the cosines are high. Trained on ONE foreign data set, the c head falls below home (median gap -0.020 A1, -0.059 GL) as much as tonnes does, and the interaction is about 0. My reading: the tonnes penalty comes from pooling countries (or from Kenya's large between-village part), not from a general rule that within slopes are the same in every country.",
+          "Kenya: in pooled training, the c advantage does NOT depend on Kenya (it is larger without Kenya: +0.063/+0.074). In single-source training, the only clear c advantage comes from the Kenya source (+0.045/+0.029; other sources -0.005/+0.002).",
+          "Evidence per target is weak. The pooled interaction CIs exclude 0 in only 3-4 of 8-9 targets (other_family: 1/9). Medians over data sets have no joint test. The matrix has point values only (82 pairs that share targets and sources, so they are not independent).",
+          "Cosine definitions (my choice; the task text was open): Pearson correlation of cell-centred predictions over target fields in cells of 3 or more. cosine_half is all at half size; cosine_full uses Spearman-Brown. There is one random village split per data set (seed [SEED,16,i]) and no repeated splits. Low reliabilities make the disattenuation noisy: values above 1 occur, up to 35% of single-source GL c cosines. The task wording 'divided by their split-half reliabilities' would be inflated without Spearman-Brown, so I did not report that version.",
+          "Home and other-family halves: the home tonnes vs home c cosine uses only crossed halves, because they share train rows. The other_family training for non-OAF Malawi and Zimbabwe targets still contains Kenya. The family comes from labels.dataset (one_acre_fund_full or one_acre_fund_curated = oaf).",
+          "Small single sources (uganda_oaf 196 fields, malawi_2023 205, burundi 832) give noisy heads. Part of the single-source c gap may be sample size. But the link between source size and c gap is weak (Spearman 0.08 A1, 0.30 GL), and big non-Kenya sources (>= 1000 fields) still give an interaction of about 0.",
+          "There is no shuffled-yield leak test in this script. The heads are the same as in 06, and 06's leak test covers them. Fold 0 was never loaded (only crop.data.load_fields), and the forbidden files were not opened. predictions.parquet holds the full heads only (1.32 M rows, no NaN). The half heads are refitted on each run.",
+          "Verification: VERIFIED by the built-in exact reproduction of 06 (check_06.csv), py_compile OK, 0 NaN full predictions, 0 same-country pairs. I added no test file because the task allows only the listed files.",
+          "Run time: the script took about 52 minutes on a heavily loaded machine (docstring says about 50). The whole task, with smoke tests, took about 88 minutes. A first smoke test crashed once in numpy corrcoef (fatal GIL error) when scoring outside threadpool_limits. It did not happen again inside threadpool_limits(4), and the full run exited 0."
+        ],
+        "run_minutes": 52
+      }
+    },
+    {
+      "test": "artefacts",
+      "result": {
+        "files": [
+          "C:\\Dev\\DSC291DSSD\\experiments\\17_artefacts.py",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\reproduce.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\penalty_path.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\penalty_summary.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\penalty_chosen.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\penalty_medians.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\empty_values.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\prep_ranks.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\prep_contrasts.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\prep_summary.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\variance_components.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\two_cuts_inside.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\17_artefacts\\predictions.parquet"
+        ],
+        "reproduced_06": "YES, exactly. A1, A1c, GL and GLc were refit in both settings (country and village) with 06's code path: models.ridge_predict, inner-fold penalty choice, and the copied centre_in_cells and make_targets. All 196,960 prediction rows matched 06's predictions.parquet with a largest gap of 0.0. ranks.csv rank_inside matched to 9.0e-17 and the 95% interval ends to 9.7e-17, over 72 head x setting x data-set lines (reproduce.csv). Checks of new code: the eigh closed form used for the new heads matches models.ridge_predict to 3.2e-13. The two-cut r values match 08's ceiling.csv with a gap of 0.0. M (and Mc) was NOT refit: it costs as much as GL and the machine was shared.",
+        "findings": [
+          {
+            "test": "(a) Penalty path abroad: can any Ridge penalty make the tonnes head equal to the c head?",
+            "result": "No. Abroad, the tonnes path is almost flat. At any single penalty its median rank over the 9 data sets is at most 0.192 (A1) and 0.200 (GL). The c heads at their chosen penalties have medians of 0.237 (A1c) and 0.293 (GLc). Per data set, the best penalty (chosen on the test fields, an upper bound) lifts tonnes to the chosen c rank in only 2 of 9 data sets for A1 (Tanzania 0.098 vs 0.079 and Rwanda 0.064 vs 0.049, where c and tonnes are both near 0). For GL it does so in 0 of 9. Median best-tonnes minus chosen-c: -0.028 (A1) and -0.046 (GL). With oracle penalties for both heads, c minus tonnes abroad stays positive: A1 median +0.037 (8/9 data sets), GL +0.046 (9/9).",
+            "for_or_against": "for",
+            "numbers": "abroad medians: A1 chosen 0.179, best 0.195; A1c chosen 0.237, best 0.239; GL chosen 0.199, best 0.200; GLc chosen 0.293, best 0.301. Path median max: A1 0.192 (alpha 1e5), GL 0.200 (alpha 1000)."
+          },
+          {
+            "test": "(a) Penalty: how much of the interaction (c - tonnes)abroad - (c - tonnes)at home is penalty choice?",
+            "result": "Part of it. With each head at its per-data-set best penalty (an oracle), the interaction shrinks but stays positive in most data sets. A1 mean: 0.056 -> 0.035; median 0.045 -> 0.027; positive in 8/9. GL mean: 0.057 -> 0.042; median 0.038 -> 0.016; positive in 6/9. The shrinkage comes from two sources. First, poor penalty choices by the c heads at home: GLc at home has median 0.236 chosen vs 0.270 best; Malawi 2023 GLc 0.182 -> 0.272. Second, one tonnes head abroad: Zimbabwe 2024 A1 tonnes rises from 0.074 at its chosen alpha 10 to 0.195 at alpha 1e5. There the A1 interaction drops from 0.155 to 0.027. At home, the best tonnes penalty reaches the chosen c rank in 3/9 (A1) and 4/9 (GL) data sets.",
+            "for_or_against": "mixed",
+            "numbers": "interaction chosen vs oracle-best. A1: mean 0.056 vs 0.035, median 0.045 vs 0.027. GL: mean 0.057 vs 0.042, median 0.038 vs 0.016. At home, oracle c - tonnes: A1 median +0.006, GL +0.018."
+          },
+          {
+            "test": "(a) Chosen penalties per head and setting",
+            "result": "Abroad, every fit chose an interior penalty. A1 tonnes chose alpha 10 in all 6 held-out countries. A1c chose 31.6-100, GL 100-316, GLc 1000-3162. So the c heads chose about 10 times larger penalties than the tonnes heads. At home (36 fits per head), median log10 alpha was 1.0 (A1), 1.75 (A1c), 2.5 (GL) and 3.0 (GLc). Fits at the edge of the grid occurred only in small data sets: Rwanda folds 1 and 3 (A1 at 1e5), Rwanda fold 1 and Tanzania fold 4 (GLc at 1e5), and Malawi 2023 (A1_rows at 1e-3).",
+            "for_or_against": "neutral",
+            "numbers": "country setting, log10 alpha: A1 1.0 (all 6); A1c 1.5-2.0; GL 2.0-2.5; GLc 3.0-3.5. Edge fits at home: A1 2/36, GLc 2/36, A1_rows 5/36."
+          },
+          {
+            "test": "(b) One common X preparation (raw-median fill, raw 1-99% clip, total-spread divisor for both targets; c head centred after that)",
+            "result": "The interaction survives. Pooled mean over 9 data sets: A1 +0.065 [0.039, 0.090], GL +0.058 [0.028, 0.086], against 06's +0.056 [0.031, 0.078] and +0.057 [0.028, 0.084]. Positive in 8/9 data sets for both. Note that the tonnes head under this rule equals 06's tonnes head, so only the c head's preparation changed. Its rank moved little: A1c abroad 0.237 -> 0.239, GLc abroad 0.293 -> 0.297.",
+            "for_or_against": "for",
+            "numbers": "median interaction (median of per-data-set values): A1 0.048, GL 0.046. Pooled p 0.001 for both. Holm-clear above 0: 1/9 for each."
+          },
+          {
+            "test": "(b) Same rows, same inner folds, same fill/clip/divisor (tonnes head trained only on rows in cells with 3 or more train fields, vs c 'tot')",
+            "result": "The interaction survives with a small drop: A1 +0.054 [0.030, 0.078], GL +0.051 [0.022, 0.076]. Restricting the tonnes head to these rows lowers A1 tonnes at home (median 0.227 -> 0.206) and raises tonnes abroad a little (A1 0.179 -> 0.189, GL 0.199 -> 0.207).",
+            "for_or_against": "for",
+            "numbers": "positive in 8/9 (A1) and 7/9 (GL) data sets. Median interaction: A1 0.044, GL 0.033. Holm-clear: 1/9 each."
+          },
+          {
+            "test": "(b) Complete rows only and share of empty values",
+            "result": "Empty values are almost absent, so the fill rule cannot drive the result. A1 is missing for 1 of 25,648 open fields and GL for 6 (5 in Rwanda, 0.5%; 1 in Kenya). Refitting on complete rows gives the same answer as the common rule: A1 +0.065 [0.039, 0.090], GL +0.058 [0.028, 0.085]. Scoring 06's own predictions on complete rows gives A1 +0.056 and GL +0.058.",
+            "for_or_against": "neutral",
+            "numbers": "share of rows with an empty value: A1 0.00004 overall; GL 0.0002 overall, Rwanda 0.005, Kenya 0.0001, all others 0."
+          },
+          {
+            "test": "Per-data-set strength of the interaction (06 heads, 2,000 village re-draws, Holm over 9)",
+            "result": "The pooled effect is clear, but the per-data-set evidence is weak and concentrated. After Holm, it is clear only in Malawi OAF 2020, Malawi 2022 and Zimbabwe 2024 for A1 (3/9), and in Malawi OAF 2020 for GL (1/9). The largest values are in the three Malawi data sets, Zimbabwe 2024 (A1) and Zambia (GL). Kenya is about 0 (A1 +0.009, GL -0.009) and Rwanda A1 is negative (-0.029). Zimbabwe Lacuna is about 0 (+0.020, +0.005).",
+            "for_or_against": "mixed",
+            "numbers": "06 interaction per data set. A1: KEN 0.009, MW20 0.054, MW22 0.095, MW23 0.122, ZW24 0.155, LAC 0.020, TZA 0.045, ZMB 0.036, RWA -0.029. GL: -0.009, 0.100, 0.084, 0.187, 0.007, 0.005, 0.017, 0.088, 0.038."
+          },
+          {
+            "test": "Does a head on tonnes lose skill abroad, and does c abroad reach home skill?",
+            "result": "Tonnes loses skill abroad even with oracle penalties: A1 median 0.195 abroad vs 0.229 at home, GL 0.200 vs 0.253. For c abroad reaching home skill, the result is mixed when the home heads also get oracle penalties. A1c abroad is below the best home head in 7 of 9 data sets (median about -0.015). GLc abroad is above it in 6 of 9 (median about +0.006; Malawi OAF 2020 -0.072, Rwanda +0.063). Not controlled here: training size (10-25k fields abroad vs 0.15-11k at home).",
+            "for_or_against": "mixed",
+            "numbers": "GLc abroad chosen minus best home head: KEN 0.004, MW22 0.006, MW23 0.059, MW20 -0.072, RWA 0.063, TZA 0.007, ZMB 0.032, ZW24 -0.025, LAC -0.020. A1c: KEN -0.006, MW22 -0.014, MW23 -0.037, MW20 0.016, RWA -0.023, TZA -0.018, ZMB 0.014, ZW24 -0.015, LAC -0.001."
+          },
+          {
+            "test": "(c) Variance components per data set (one-way random-effects ANOVA on cells, unbalanced, all open cells)",
+            "result": "The observed between-cell share s is inflated by small cells. The ANOVA-corrected s* is 0.02-0.22 lower; median over the 9 scored data sets is 0.321 vs 0.487 observed. The gap is largest where cells are small: Zimbabwe 2024 (mean cell size 2.5) has s 0.680 vs s* 0.462, and Rwanda 0.487 vs 0.321. Most of the per-field spread is inside cells (s* 0.18-0.55). The ceiling of R2_between set by finite cell sizes is 0.567 (Malawi 2023) to 0.896 (Tanzania), median 0.791.",
+            "for_or_against": "neutral",
+            "numbers": "s_observed / s* / ceiling_R2_between / mean cell size. KEN 0.389/0.308/0.791/8.5. MW20 0.201/0.182/0.851/27.3. MW22 0.631/0.552/0.869/5.4. MW23 0.381/0.221/0.567/4.7. ZW24 0.680/0.462/0.679/2.5. LAC 0.562/0.487/0.861/6.6. TZA 0.518/0.469/0.896/9.9. ZMB 0.390/0.290/0.731/6.8. RWA 0.487/0.321/0.653/4.0."
+          },
+          {
+            "test": "(c) Is the interaction larger where the between-cell share is larger? (n = 9, descriptive only)",
+            "result": "There is no positive link. For A1 the rank correlation of the interaction with s* is about 0 (-0.03). For GL it is negative (-0.55 with s*, -0.50 with s). These are post-hoc numbers from the saved CSVs, not saved in the results, and not a test.",
+            "for_or_against": "neutral",
+            "numbers": "Spearman(interaction, s*): A1 -0.03, GL -0.55. With s_observed: A1 0.20, GL -0.50. With ceiling_R2_between: A1 -0.07, GL -0.30."
+          },
+          {
+            "test": "(c) Within-village reliability of the two crop cuts (open rows only, cells of 3+ fields, cell means removed)",
+            "result": "Label noise is small inside villages. Reliability is 0.873 [0.835, 0.903] in Zimbabwe 2024 (label = mean of 2 boxes; 1,176 fields, 176 cells) and 0.888 [0.857, 0.917] in Malawi 2023 (label = first cut; 183 fields, 31 cells). This leaves a noise ceiling of about 0.93-0.94 on a Pearson correlation inside villages. The observed ranks inside villages (0.2-0.4) are far below that, so measurement noise does not explain the low within skill. Only 2 of 9 data sets have two cuts.",
+            "for_or_against": "neutral",
+            "numbers": "inside r: ZW24 0.774, MW23 0.888. Reliability: 0.873, 0.888. Noise share of within spread: 0.127, 0.112. All-fields reliability: 0.929, 0.900 (same as 08)."
+          }
+        ],
+        "caveats": [
+          "M and Mc were not refit (the claim also names M): with the machine shared by about 10 other heavy scripts, an SVD of 24k x 180 took about 7 s. The task names A1 and GL for (a), so (a) and (b) cover A1 and GL only.",
+          "The 'best penalty' in (a) is chosen on the test fields. It is an oracle upper bound for both heads, not a model. The oracle interaction numbers are point values with no re-draw intervals.",
+          "In (b), the tonnes head under the common rule is the same as 06's tonnes rule (raw median fill, raw clip, total spread). So the 'tot' test changes only the c head's preparation. The 'rows' variant is the strict test: same rows, same inner folds, same fill, clip and divisor.",
+          "The complete-rows check is weak by construction: almost nothing is missing (A1 1 field, GL 6 fields of 25,648).",
+          "The new (b) heads use Ridge from the eigenvectors of Z'Z instead of the SVD of Z. On models.prepare tables this was checked against models.ridge_predict to 3.2e-13.",
+          "The pooled means use each data set's own re-draws with seed SEED (the re-draws of scores.rank_table), not seed [SEED, i] as in 12b/13. The data sets differ in villages, so the draws are not the same samples, but they are not fully independent random streams either.",
+          "'Median interaction' in the outputs is the median of the per-data-set interactions: A1 0.045, GL 0.038 for the 06 heads. The advisor's ~+0.06 matches the pooled mean (0.056 / 0.057) and the difference of the medians.",
+          "Training-set size is not controlled: abroad 10,320-24,648 fields, at home about 150-11,000. This may affect the 'c abroad reaches home skill' comparison, and possibly the interaction too.",
+          "Variance components use all open fields (fold 0 and its 2 km gap are excluded by load_fields). Uganda (train only, 16 cells) has tau^2 intervals that include negative values.",
+          "Never opened team_data_full_v1.duckdb or full_year.parquet; never loaded fold 0; created only experiments/17_artefacts.py and results/17_artefacts/. Nothing is committed.",
+          "Not run: the repository's tests and the user's /verify-change step."
+        ],
+        "run_minutes": 61
+      }
+    },
+    {
+      "test": "fold0-power",
+      "result": {
+        "files": [
+          "C:\\Dev\\DSC291DSSD\\experiments\\18_fold0_power.py",
+          "C:\\Dev\\DSC291DSSD\\results\\18_fold0_power\\reproduce.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\18_fold0_power\\fold0_size.csv",
+          "C:\\Dev\\DSC291DSSD\\results\\18_fold0_power\\power.csv"
+        ],
+        "reproduced_06": "YES. I refit the 6 heads A1, A1z, A1c, GL, GLz, GLc with 06's code (copied) in both settings, country and village. All 295,440 of 295,440 predictions matched predictions.parquet with a gap of 0.0. On 108 head x setting x data-set lines from ranks.csv, the largest gap was 9.8e-17 for rank_inside and 1.0e-16 for low/high. On 72 pair lines from families.csv (GLc-GL, A1c-A1, GLz-GL, A1z-A1, both settings), the largest gap was 9.8e-17 for the difference and 1.0e-16 for low/high, and 1.1e-16 for p and p_holm. The medians I computed match the task text: GL home 0.247, GLz home 0.248, GLc home 0.236, A1c home 0.222. The pooled interaction is +0.056 for A1 and +0.057 for GL. Fold 0 was never loaded with yields. The only query was `folds where fold = 0` for field_season_id, data_set, village, season_year and season. I asserted that no fold-0 id is among the open fields.",
+        "findings": [
+          {
+            "test": "Fold-0 size (counts only, no yields)",
+            "result": "Fold 0 is about one quarter of the open test fields in each data set. Several data sets have very few fold-0 villages, so per-data-set tests at fold 0 are weak by construction.",
+            "for_or_against": "neutral",
+            "numbers": "Fields in cells of 3+, fold 0 vs open (fold-0 villages): kenya 4338/14456 (576); malawi_oaf_2020 342/1369 (12 villages, only 8 with a 3+ cell); malawi_2022 101/393 (19); malawi_2023 52/183 (9); zimbabwe_2024 306/1203 (199); zimbabwe_lacuna 386/1544 (87); tanzania 378/1505 (32); zambia 237/933 (27); rwanda 198/810 (42)."
+          },
+          {
+            "test": "H1 pooled, A1: (A1c - A1) abroad > 0, one-sided alpha 0.05, mean over 9 data sets",
+            "result": "Power is near 80 % only if the true effect equals the folds 1-4 estimate. The MDE (smallest effect with 80 % power) is about the same size as the effect, so the test has no slack. At half the effect, power falls to 0.34.",
+            "for_or_against": "mixed",
+            "numbers": "Effect on folds 1-4 0.056 (95% CI 0.037 to 0.076). SE at fold-0 size: re-draw 0.023, scaled 0.019. Power: re-draw 0.82, scaled 0.90. Assurance (power averaged over the doubt in the effect) 0.78. Power at half effect 0.34. MDE80: re-draw 0.056, scaled 0.048. With alpha 0.025 (Bonferroni over A1 and GL): 0.70 / 0.83."
+          },
+          {
+            "test": "H1 pooled, GL: (GLc - GL) abroad > 0",
+            "result": "This is the best-powered test, but the margin is thin. Power at half the effect is 0.39.",
+            "for_or_against": "mixed",
+            "numbers": "Effect 0.068 (CI 0.046 to 0.090). SE: re-draw 0.025, scaled 0.022. Power: re-draw 0.87, scaled 0.93. Assurance 0.84. Power at half effect 0.39. MDE80: re-draw 0.062, scaled 0.054. With alpha 0.025: 0.79 / 0.88."
+          },
+          {
+            "test": "H1 per data set (A1 and GL), one-sided alpha 0.05",
+            "result": "None of the 9 data sets reaches 80 % power for either input. With Bonferroni over 9 data sets (a lower bound for Holm), every power is 0.34 or less. Kenya's effect is below its per-data-set MDE. Tanzania and Rwanda (A1) have effects of about 0.005, so they cannot be detected.",
+            "for_or_against": "against",
+            "numbers": "Re-draw power, A1: KEN 0.38, MWI20 0.28, MWI22 0.49, MWI23 0.10, ZWE24 0.71, LAC 0.52, TZA 0.06, ZMB 0.22, RWA 0.07. GL: KEN 0.48, MWI20 0.47, MWI22 0.40, MWI23 0.15, ZWE24 0.17, LAC 0.66, TZA 0.23, ZMB 0.59, RWA 0.10. Per-data-set MDE80 runs from 0.029 to 0.035 (KEN) up to 0.35 to 0.39 (MWI23)."
+          },
+          {
+            "test": "H2 pooled non-inferiority: c abroad - best home head of the same input > -0.03 (best = highest median on folds 1-4: A1z for A1, GLz for GL)",
+            "result": "On folds 1-4, non-inferiority holds: the one-sided 95 % lower bound is above -0.03 for both inputs. But fold 0 is underpowered to confirm it, with power 0.54 to 0.69. H2 has a larger SE than H1 because it compares two different settings, which are less correlated.",
+            "for_or_against": "mixed",
+            "numbers": "A1: effect 0.009 (CI -0.011 to 0.028), lower bound -0.008. SE re-draw 0.023, scaled 0.019. Power: re-draw 0.54, scaled 0.64. Assurance 0.52. The true difference must be >= +0.027 (re-draw) or +0.018 (scaled) for 80 % power. GL: effect 0.040 (CI 0.007 to 0.074), lower bound 0.012. SE 0.035 / 0.033. Power 0.68 / 0.69. Assurance 0.63. The true difference must be >= +0.058 / +0.052 for 80 % power."
+          },
+          {
+            "test": "H2s strict: c abroad vs the best home head of each data set (per-data-set max of tonnes / z / c on folds 1-4)",
+            "result": "Power is low. For A1, the pooled point estimate is below zero: A1c abroad does not quite reach the best home A1 head.",
+            "for_or_against": "against",
+            "numbers": "A1: effect -0.003 (CI -0.022 to 0.015). Power: re-draw 0.30, scaled 0.43. GL: effect 0.018 (CI -0.014 to 0.050). Power 0.46 / 0.44."
+          },
+          {
+            "test": "H2 per data set",
+            "result": "Only Kenya (and Lacuna for GL) is powered. In malawi_oaf_2020, GLc abroad is clearly worse than GLz at home, which goes against within-slope invariance for that data set.",
+            "for_or_against": "mixed",
+            "numbers": "GL re-draw power: KEN 0.99 (effect +0.036), LAC 0.88 (+0.040), MWI20 0.008 (effect -0.065, CI -0.143 to 0.005), others 0.13 to 0.30. A1: KEN 0.82, LAC 0.67, MWI20 0.55, ZMB 0.50, others <= 0.17. Count with power >= 0.8: A1 1/9, GL 2/9."
+          },
+          {
+            "test": "H3 (extra) interaction (c - tonnes) abroad - (c - tonnes) home > 0, pooled",
+            "result": "This is the advisor's key contrast, and fold 0 is underpowered for it: power 0.49 to 0.77. The interaction is absent in Kenya for GL.",
+            "for_or_against": "mixed",
+            "numbers": "A1: effect 0.056 (CI 0.033 to 0.080). Power: re-draw 0.61, scaled 0.77. MDE80 0.069 / 0.059. GL: effect 0.057 (CI 0.030 to 0.085). Power 0.49 / 0.69. MDE80 0.079 / 0.067. GL Kenya interaction -0.009 (CI -0.033 to 0.014). Per data set, only ZWE24 for A1 reaches 0.83."
+          }
+        ],
+        "caveats": [
+          "Power is computed at the folds 1-4 effect. The hypothesis was formed after looking at these same numbers, so the effects are likely too high (winner's curse). That makes the 'observed power' an upper end. Assurance and the half-effect columns in power.csv show the downside: pooled H1 power is 0.34 to 0.39 at half the effect.",
+          "The two ways to get the SE disagree by up to about 20 %. The re-draw method (m0 villages with replacement from the open villages) gives a larger SE for data sets with few villages (MWI23 9, MWI20 12): Spearman over few clusters plus duplicated villages adds noise. Its size match is imperfect: the mean number of fields in 3+ cells over the draws versus fold 0 is Lacuna 515 vs 386, MWI23 37 vs 52, TZA 338 vs 378. The scaled method assumes the SE goes as 1/sqrt(fields in 3+ cells) and ignores clustering. For the pooled tests, re-draw is the conservative number.",
+          "The power is a normal approximation that uses the spread of the draws as the fold-0 test's SE. There is no nested double bootstrap. The real fold-0 test would use its own village re-draws (and 06's p_value is two-sided). The per-data-set Bonferroni power (alpha 0.05/9) is a lower bound for Holm.",
+          "At fold 0, the home heads would be trained on all 4 open folds, not 3 as in the folds 1-4 CV. Home skill may rise a little, which would shrink the H2 and H3 effects at fold 0. The abroad heads would be the same models as in 06.",
+          "The pooled SE on folds 1-4 assumes the data sets are independent. 06's re-draws use one seed for every data set, so I combined the per-data-set variances, and the pooled CI is the normal one. The fold-0-size re-draws use their own seeds, [SEED, 18, i].",
+          "I assume every fold-0 row in the folds table has a yield in the locked file. For folds 1-4, all 25,648 open fold rows join labels, but I could not check fold 0 without touching labels.",
+          "The best home head (A1z, GLz) wins over tonnes by only 0.001 in median. In the home setting, z is almost an affine copy of tonnes, so H2 against the tonnes home head gives about the same result.",
+          "Runtime was 32 min because the machine was at 100 % CPU with other scripts. Peak memory was about 0.9 GB."
+        ],
+        "run_minutes": 32
+      }
+    }
+  ],
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Tests"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "test:null-sim",
+      "phaseIndex": 1,
+      "phaseTitle": "Tests",
+      "agentId": "abc23dd9104e78105",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795934474979,
+      "queuedAt": 1795934466683,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "YES, exactly. Column 0 of the simulation table holds the re…",
+      "promptPreview": "PROJECT: field-level maize yield from Sentinel-2, C:\\Dev\\DSC291DSSD (minimal codebase; read CODE.md, crop/*.py, experiments/04_ladder.py for the style, and experiments/06_targets.py COMPLETELY: it defines the leave-one-country-out (\"country\") and in-country (\"village\") protocols, the three targets tonnes / z (z-score per data set) / c (difference from the village-season mean, \"cell\"), the inputs A…",
+      "promptFramed": true,
+      "lastProgressAt": 1795938448524,
+      "tokens": 228271,
+      "toolCalls": 45,
+      "durationMs": 3973540,
+      "resultPreview": "{\"files\":[\"C:\\\\Dev\\\\DSC291DSSD\\\\experiments\\\\14_semi_synthetic.py\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\14_semi_synthetic\\\\reproduce.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\14_semi_synthetic\\\\ridge_check.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\14_semi_synthetic\\\\world.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\14_semi_synthetic\\\\truth.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\14_semi_synthetic\\\\ranks.csv\",\"C:\\\\Dev\\\\DSC291DS…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "test:size-matched",
+      "phaseIndex": 1,
+      "phaseTitle": "Tests",
+      "agentId": "ad577760b429b3f5b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795934474980,
+      "queuedAt": 1795934466684,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Yes, to far better than 1e-9. My code reruns 06 two ways: \"…",
+      "promptPreview": "PROJECT: field-level maize yield from Sentinel-2, C:\\Dev\\DSC291DSSD (minimal codebase; read CODE.md, crop/*.py, experiments/04_ladder.py for the style, and experiments/06_targets.py COMPLETELY: it defines the leave-one-country-out (\"country\") and in-country (\"village\") protocols, the three targets tonnes / z (z-score per data set) / c (difference from the village-season mean, \"cell\"), the inputs A…",
+      "promptFramed": true,
+      "lastProgressAt": 1795943174792,
+      "tokens": 305636,
+      "toolCalls": 94,
+      "durationMs": 8694791,
+      "resultPreview": "{\"files\":[\"C:\\\\Dev\\\\DSC291DSSD\\\\experiments\\\\15_size_matched.py\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\15_size_matched\\\\reproduce.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\15_size_matched\\\\matched.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\15_size_matched\\\\paired.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\15_size_matched\\\\pooled.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\15_size_matched\\\\curves.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "test:transfer-matrix",
+      "phaseIndex": 1,
+      "phaseTitle": "Tests",
+      "agentId": "a4029ec654c7d9688",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795934474981,
+      "queuedAt": 1795934466686,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "Yes, exactly. My home heads (06's village setting) and my c…",
+      "promptPreview": "PROJECT: field-level maize yield from Sentinel-2, C:\\Dev\\DSC291DSSD (minimal codebase; read CODE.md, crop/*.py, experiments/04_ladder.py for the style, and experiments/06_targets.py COMPLETELY: it defines the leave-one-country-out (\"country\") and in-country (\"village\") protocols, the three targets tonnes / z (z-score per data set) / c (difference from the village-season mean, \"cell\"), the inputs A…",
+      "promptFramed": true,
+      "lastProgressAt": 1795940025745,
+      "tokens": 204604,
+      "toolCalls": 41,
+      "durationMs": 5545567,
+      "resultPreview": "{\"files\":[\"C:\\\\Dev\\\\DSC291DSSD\\\\experiments\\\\16_transfer_matrix.py\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\16_transfer_matrix\\\\check_06.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\16_transfer_matrix\\\\predictions.parquet\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\16_transfer_matrix\\\\matrix.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\16_transfer_matrix\\\\settings.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\16_transfer_matrix\\\\cosines.csv\",\"C:…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "test:artefacts",
+      "phaseIndex": 1,
+      "phaseTitle": "Tests",
+      "agentId": "a4b9c146651df6dea",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795934474981,
+      "queuedAt": 1795934466686,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "YES, exactly. A1, A1c, GL and GLc were refit in both settin…",
+      "promptPreview": "PROJECT: field-level maize yield from Sentinel-2, C:\\Dev\\DSC291DSSD (minimal codebase; read CODE.md, crop/*.py, experiments/04_ladder.py for the style, and experiments/06_targets.py COMPLETELY: it defines the leave-one-country-out (\"country\") and in-country (\"village\") protocols, the three targets tonnes / z (z-score per data set) / c (difference from the village-season mean, \"cell\"), the inputs A…",
+      "promptFramed": true,
+      "lastProgressAt": 1795940918284,
+      "tokens": 261089,
+      "toolCalls": 50,
+      "durationMs": 6437879,
+      "resultPreview": "{\"files\":[\"C:\\\\Dev\\\\DSC291DSSD\\\\experiments\\\\17_artefacts.py\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\17_artefacts\\\\reproduce.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\17_artefacts\\\\penalty_path.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\17_artefacts\\\\penalty_summary.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\17_artefacts\\\\penalty_chosen.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\17_artefacts\\\\penalty_medians.csv\",\"C:\\\\Dev\\\\DSC291DS…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "test:fold0-power",
+      "phaseIndex": 1,
+      "phaseTitle": "Tests",
+      "agentId": "a0e6937bf46a9f575",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1795934474982,
+      "queuedAt": 1795934466687,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "YES. I refit the 6 heads A1, A1z, A1c, GL, GLz, GLc with 06…",
+      "promptPreview": "PROJECT: field-level maize yield from Sentinel-2, C:\\Dev\\DSC291DSSD (minimal codebase; read CODE.md, crop/*.py, experiments/04_ladder.py for the style, and experiments/06_targets.py COMPLETELY: it defines the leave-one-country-out (\"country\") and in-country (\"village\") protocols, the three targets tonnes / z (z-score per data set) / c (difference from the village-season mean, \"cell\"), the inputs A…",
+      "promptFramed": true,
+      "lastProgressAt": 1795937109778,
+      "tokens": 169251,
+      "toolCalls": 34,
+      "durationMs": 2629160,
+      "resultPreview": "{\"files\":[\"C:\\\\Dev\\\\DSC291DSSD\\\\experiments\\\\18_fold0_power.py\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\18_fold0_power\\\\reproduce.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\18_fold0_power\\\\fold0_size.csv\",\"C:\\\\Dev\\\\DSC291DSSD\\\\results\\\\18_fold0_power\\\\power.csv\"],\"reproduced_06\":\"YES. I refit the 6 heads A1, A1z, A1c, GL, GLz, GLc with 06's code (copied) in both settings, country and village. All 295,440 of 295,4…"
+    }
+  ],
+  "totalTokens": 1168851,
+  "totalToolCalls": 264
+}

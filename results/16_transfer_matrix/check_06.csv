@@ -1,0 +1,15 @@
+what,setting,arm,n,missing_in_06,max_abs_difference
+prediction,country,A1,24620,0,0.0
+prediction,country,A1c,24620,0,0.0
+prediction,country,GL,24620,0,0.0
+prediction,country,GLc,24620,0,0.0
+prediction,village,A1,24620,0,0.0
+prediction,village,A1c,24620,0,0.0
+prediction,village,GL,24620,0,0.0
+prediction,village,GLc,24620,0,0.0
+rank_inside,both,all,72,0,9.020562075079397e-17
+rank_inside_low,both,all,72,0,9.71445146547012e-17
+rank_inside_high,both,all,72,0,8.326672684688674e-17
+r2,both,all,72,0,4.440892098500626e-16
+bias,both,all,72,0,4.440892098500626e-16
+rmse,both,all,72,0,8.881784197001252e-16
