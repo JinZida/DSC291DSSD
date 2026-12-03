@@ -1,0 +1,69 @@
+"""The RQ1 table: R2 of each rung of the ladder per survey, and what each satellite rung adds (paired RMSE change).
+
+Reads the saved results (piece 14); fits nothing.
+Writes report/generated/tab_rq1.tex.   Run from the repository folder:   python scripts/6_tables/62_make_rq1_table.py   (or: python run_all.py paper)
+"""
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]            # the repository folder
+RESULTS = ROOT / "results" / "14_ladder"
+OUT = ROOT / "report" / "generated" / "tab_rq1.tex"
+NAMES = {"kenya_oaf": "Kenya", "malawi_oaf_2020": "Malawi 2020", "malawi_2022": "Malawi 2022",
+         "malawi_2023": "Malawi 2023", "zimbabwe_2024": "Zimbabwe 2024", "zimbabwe_lacuna": "Zimbabwe Lacuna",
+         "tanzania_oaf": "Tanzania", "zambia_oaf": "Zambia", "rwanda_oaf": "Rwanda"}
+STEPS = ["L0", "L1", "L2", "L3", "L4"]
+ADDS = [("L2", "L1"), ("L3", "L2"), ("L4", "L3")]
+
+
+def minus(text):
+    return text.replace("-", "$-$")
+
+
+def change(row):
+    """-4.1 [-6.0, -2.3] in %, bold when clear after Holm."""
+    text = minus(f"{row.rmse_change_percent:+.1f} [{row.rmse_change_percent_low:+.1f}, {row.rmse_change_percent_high:+.1f}]")
+    return f"\\textbf{{{text}}}" if row.rmse_p_holm < 0.05 else text
+
+
+def main():
+    metrics = pd.read_csv(RESULTS / "metrics.csv").set_index(["data_set", "arm"])
+    steps = pd.read_csv(RESULTS / "steps.csv").set_index(["data_set", "a", "b"])
+    pooled = pd.read_csv(RESULTS / "pooled.csv").set_index(["a", "b"])
+
+    lines = [r"\begin{table*}[!htbp]",
+             r"\caption{RQ1. The ladder on unseen villages: out-of-sample $R^2$ of the stack of each rung, and the change "
+             r"in RMSE (\%, negative is better) when spectral features, frozen foundation models and the fine-tuned "
+             r"foundation model join. 95\,\% intervals from 2,000 paired re-draws of villages. \have}",
+             r"\label{tab:rq1}", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3.5pt}",
+             r"\begin{tabular}{@{}lrrrrrrlll@{}}", r"\toprule",
+             r" & & \multicolumn{5}{c}{$R^2$ of the stack of the rung} & \multicolumn{3}{c}{RMSE change against the rung below (\%)} \\",
+             r"\cmidrule(lr){3-7}\cmidrule(l){8-10}",
+             r"Survey & Fields & \texttt{L0} place & \texttt{L1} + year & \texttt{L2} + spectral & \texttt{L3} + frozen "
+             r"FM$^\dagger$ & \texttt{L4} + fine-tuned & + spectral & + frozen FM$^\dagger$ & + fine-tuned \\",
+             r"\midrule"]
+    for data_set, name in NAMES.items():
+        r2 = " & ".join(minus(f"{metrics.loc[(data_set, step), 'r2']:.3f}") for step in STEPS)
+        adds = " & ".join(change(steps.loc[(data_set, a, b)]) for a, b in ADDS)
+        lines.append(f"{name} & {int(metrics.loc[(data_set, 'L0'), 'n_fields']):,} & {r2} & {adds} \\\\")
+    median = " & ".join(f"{metrics.xs(step, level='arm').r2.median():.3f}" for step in STEPS)
+    pooled_adds = []
+    for a, b in ADDS:
+        row = pooled.loc[(a, b)]
+        text = minus(f"{row.percent:+.1f} [{row.low:+.1f}, {row.high:+.1f}]")
+        pooled_adds.append(f"\\textbf{{{text}}}" if (row.high < 0 or row.low > 0) else text)
+    lines += [r"\midrule", f"Median / pooled & & {median} & {' & '.join(pooled_adds)} \\\\", r"\bottomrule",
+              r"\end{tabular}",
+              r"\par\smallskip\parbox{\linewidth}{\scriptsize Bold = a clear gain or loss: Holm-corrected $p<0.05$ over the nine surveys, "
+              r"or, in the last row, a pooled interval that excludes zero. Last row: the median $R^2$ of the nine surveys, "
+              r"and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding products "
+              r"that cover months after the harvest. Source: piece 14 of the team repository "
+              r"(\texttt{scripts/1\_rq1\_value/14\_ladder.py}).}",
+              r"\end{table*}"]
+    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("wrote", OUT)
+
+
+if __name__ == "__main__":
+    main()

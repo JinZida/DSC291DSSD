@@ -1,0 +1,2719 @@
+part,where,fold,size,draw,fields,cells,fields_in_cells_of_3,local_fields,local_cells,local_fields_in_cells_of_3
+matched,kenya_oaf,1.0,local n,0,10010,1695,8773,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,1,10010,1717,8751,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,2,10010,1719,8748,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,3,10010,1574,8894,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,4,10010,1674,8793,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,5,10010,1696,8771,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,6,10010,1668,8800,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,7,10010,1718,8748,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,8,10010,1719,8748,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,9,10010,1719,8748,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,10,10010,1719,8748,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,11,10010,1714,8754,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,12,10010,1544,8924,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,13,10010,1674,8793,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,14,10010,1635,8832,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,15,10010,1719,8748,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,16,10010,1643,8824,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,17,10010,1666,8802,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,18,10010,1672,8795,10010.0,1252.0,9382.0
+matched,kenya_oaf,1.0,local n,19,10010,1635,8832,10010.0,1252.0,9382.0
+matched,kenya_oaf,2.0,local n,0,9652,1680,8426,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,1,9652,1495,8613,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,2,9652,1602,8503,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,3,9652,1463,8644,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,4,9652,1562,8544,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,5,9652,1555,8553,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,6,9652,1610,8497,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,7,9652,1682,8424,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,8,9652,1560,8546,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,9,9652,1603,8502,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,10,9652,1584,8522,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,11,9652,1590,8517,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,12,9652,1606,8500,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,13,9652,1660,8445,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,14,9652,1669,8437,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,15,9652,1510,8598,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,16,9652,1532,8575,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,17,9652,1643,8464,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,18,9652,1512,8595,9652.0,1309.0,8989.0
+matched,kenya_oaf,2.0,local n,19,9652,1610,8497,9652.0,1309.0,8989.0
+matched,kenya_oaf,3.0,local n,0,9595,1622,8427,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,1,9595,1647,8403,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,2,9595,1627,8422,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,3,9595,1645,8405,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,4,9595,1427,8623,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,5,9595,1492,8558,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,6,9595,1659,8390,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,7,9595,1491,8559,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,8,9595,1604,8445,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,9,9595,1613,8437,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,10,9595,1547,8502,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,11,9595,1589,8461,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,12,9595,1635,8415,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,13,9595,1561,8489,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,14,9595,1606,8444,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,15,9595,1495,8555,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,16,9595,1573,8476,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,17,9595,1471,8580,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,18,9595,1699,8350,9595.0,1274.0,8953.0
+matched,kenya_oaf,3.0,local n,19,9595,1662,8387,9595.0,1274.0,8953.0
+matched,kenya_oaf,4.0,local n,0,9858,1624,8691,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,1,9858,1613,8701,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,2,9858,1567,8748,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,3,9858,1763,8551,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,4,9858,1613,8701,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,5,9858,1619,8695,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,6,9858,1612,8702,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,7,9858,1607,8707,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,8,9858,1641,8673,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,9,9858,1658,8656,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,10,9858,1603,8711,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,11,9858,1709,8605,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,12,9858,1644,8670,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,13,9858,1725,8588,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,14,9858,1607,8707,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,15,9858,1686,8628,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,16,9858,1607,8707,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,17,9858,1483,8832,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,18,9858,1528,8787,9858.0,1257.0,9238.0
+matched,kenya_oaf,4.0,local n,19,9858,1556,8759,9858.0,1257.0,9238.0
+local,kenya_oaf,1.0,25%,0,2420,313,2271,,,
+local,kenya_oaf,1.0,25%,1,2600,313,2455,,,
+local,kenya_oaf,1.0,25%,2,2444,313,2285,,,
+local,kenya_oaf,1.0,25%,3,2281,313,2110,,,
+local,kenya_oaf,1.0,25%,4,2691,313,2527,,,
+local,kenya_oaf,1.0,25%,5,2489,313,2337,,,
+local,kenya_oaf,1.0,25%,6,2768,313,2624,,,
+local,kenya_oaf,1.0,25%,7,2588,313,2444,,,
+local,kenya_oaf,1.0,25%,8,2648,313,2495,,,
+local,kenya_oaf,1.0,25%,9,2600,313,2454,,,
+local,kenya_oaf,1.0,25%,10,2150,313,1995,,,
+local,kenya_oaf,1.0,25%,11,2528,313,2364,,,
+local,kenya_oaf,1.0,25%,12,2421,313,2270,,,
+local,kenya_oaf,1.0,25%,13,2321,313,2183,,,
+local,kenya_oaf,1.0,25%,14,2610,313,2452,,,
+local,kenya_oaf,1.0,25%,15,2607,313,2452,,,
+local,kenya_oaf,1.0,25%,16,2148,313,1991,,,
+local,kenya_oaf,1.0,25%,17,2283,313,2132,,,
+local,kenya_oaf,1.0,25%,18,2047,313,1863,,,
+local,kenya_oaf,1.0,25%,19,2698,313,2554,,,
+local,kenya_oaf,1.0,50%,0,4862,626,4547,,,
+local,kenya_oaf,1.0,50%,1,5037,626,4734,,,
+local,kenya_oaf,1.0,50%,2,5166,626,4825,,,
+local,kenya_oaf,1.0,50%,3,4694,626,4376,,,
+local,kenya_oaf,1.0,50%,4,5031,626,4725,,,
+local,kenya_oaf,1.0,50%,5,4956,626,4643,,,
+local,kenya_oaf,1.0,50%,6,5269,626,4961,,,
+local,kenya_oaf,1.0,50%,7,5178,626,4859,,,
+local,kenya_oaf,1.0,50%,8,4827,626,4501,,,
+local,kenya_oaf,1.0,50%,9,5148,626,4833,,,
+local,kenya_oaf,1.0,50%,10,4970,626,4659,,,
+local,kenya_oaf,1.0,50%,11,5028,626,4704,,,
+local,kenya_oaf,1.0,50%,12,5208,626,4896,,,
+local,kenya_oaf,1.0,50%,13,4872,626,4538,,,
+local,kenya_oaf,1.0,50%,14,4918,626,4591,,,
+local,kenya_oaf,1.0,50%,15,5050,626,4720,,,
+local,kenya_oaf,1.0,50%,16,4594,626,4278,,,
+local,kenya_oaf,1.0,50%,17,4613,626,4290,,,
+local,kenya_oaf,1.0,50%,18,4873,626,4568,,,
+local,kenya_oaf,1.0,50%,19,5086,626,4763,,,
+local,kenya_oaf,2.0,25%,0,2481,327,2316,,,
+local,kenya_oaf,2.0,25%,1,2281,327,2111,,,
+local,kenya_oaf,2.0,25%,2,3040,327,2892,,,
+local,kenya_oaf,2.0,25%,3,2255,327,2090,,,
+local,kenya_oaf,2.0,25%,4,2693,327,2527,,,
+local,kenya_oaf,2.0,25%,5,2509,327,2340,,,
+local,kenya_oaf,2.0,25%,6,1992,327,1805,,,
+local,kenya_oaf,2.0,25%,7,2359,327,2192,,,
+local,kenya_oaf,2.0,25%,8,2391,327,2229,,,
+local,kenya_oaf,2.0,25%,9,2621,327,2457,,,
+local,kenya_oaf,2.0,25%,10,2435,327,2281,,,
+local,kenya_oaf,2.0,25%,11,2311,327,2147,,,
+local,kenya_oaf,2.0,25%,12,2681,327,2520,,,
+local,kenya_oaf,2.0,25%,13,2142,327,1967,,,
+local,kenya_oaf,2.0,25%,14,2567,327,2410,,,
+local,kenya_oaf,2.0,25%,15,2265,327,2112,,,
+local,kenya_oaf,2.0,25%,16,2543,327,2379,,,
+local,kenya_oaf,2.0,25%,17,2377,327,2211,,,
+local,kenya_oaf,2.0,25%,18,2133,327,1976,,,
+local,kenya_oaf,2.0,25%,19,2582,327,2416,,,
+local,kenya_oaf,2.0,50%,0,4549,654,4210,,,
+local,kenya_oaf,2.0,50%,1,4423,654,4072,,,
+local,kenya_oaf,2.0,50%,2,4978,654,4647,,,
+local,kenya_oaf,2.0,50%,3,4449,654,4101,,,
+local,kenya_oaf,2.0,50%,4,4974,654,4635,,,
+local,kenya_oaf,2.0,50%,5,4959,654,4628,,,
+local,kenya_oaf,2.0,50%,6,4869,654,4543,,,
+local,kenya_oaf,2.0,50%,7,4589,654,4253,,,
+local,kenya_oaf,2.0,50%,8,4921,654,4584,,,
+local,kenya_oaf,2.0,50%,9,5442,654,5118,,,
+local,kenya_oaf,2.0,50%,10,5118,654,4786,,,
+local,kenya_oaf,2.0,50%,11,4410,654,4054,,,
+local,kenya_oaf,2.0,50%,12,4855,654,4542,,,
+local,kenya_oaf,2.0,50%,13,5335,654,5035,,,
+local,kenya_oaf,2.0,50%,14,4963,654,4631,,,
+local,kenya_oaf,2.0,50%,15,4656,654,4322,,,
+local,kenya_oaf,2.0,50%,16,4964,654,4619,,,
+local,kenya_oaf,2.0,50%,17,4479,654,4147,,,
+local,kenya_oaf,2.0,50%,18,4760,654,4427,,,
+local,kenya_oaf,2.0,50%,19,5112,654,4782,,,
+local,kenya_oaf,3.0,25%,0,2496,318,2343,,,
+local,kenya_oaf,3.0,25%,1,2324,318,2163,,,
+local,kenya_oaf,3.0,25%,2,2241,318,2076,,,
+local,kenya_oaf,3.0,25%,3,2181,318,2025,,,
+local,kenya_oaf,3.0,25%,4,2323,318,2158,,,
+local,kenya_oaf,3.0,25%,5,2488,318,2331,,,
+local,kenya_oaf,3.0,25%,6,2192,318,2044,,,
+local,kenya_oaf,3.0,25%,7,2059,318,1907,,,
+local,kenya_oaf,3.0,25%,8,2636,318,2490,,,
+local,kenya_oaf,3.0,25%,9,2650,318,2499,,,
+local,kenya_oaf,3.0,25%,10,2516,318,2357,,,
+local,kenya_oaf,3.0,25%,11,2297,318,2154,,,
+local,kenya_oaf,3.0,25%,12,2431,318,2272,,,
+local,kenya_oaf,3.0,25%,13,2312,318,2150,,,
+local,kenya_oaf,3.0,25%,14,2240,318,2079,,,
+local,kenya_oaf,3.0,25%,15,2302,318,2143,,,
+local,kenya_oaf,3.0,25%,16,2499,318,2325,,,
+local,kenya_oaf,3.0,25%,17,2468,318,2298,,,
+local,kenya_oaf,3.0,25%,18,2457,318,2315,,,
+local,kenya_oaf,3.0,25%,19,2197,318,2028,,,
+local,kenya_oaf,3.0,50%,0,4579,637,4274,,,
+local,kenya_oaf,3.0,50%,1,4849,637,4546,,,
+local,kenya_oaf,3.0,50%,2,4720,637,4403,,,
+local,kenya_oaf,3.0,50%,3,4734,637,4416,,,
+local,kenya_oaf,3.0,50%,4,4930,637,4611,,,
+local,kenya_oaf,3.0,50%,5,5046,637,4734,,,
+local,kenya_oaf,3.0,50%,6,5018,637,4718,,,
+local,kenya_oaf,3.0,50%,7,4818,637,4497,,,
+local,kenya_oaf,3.0,50%,8,4842,637,4504,,,
+local,kenya_oaf,3.0,50%,9,4743,637,4424,,,
+local,kenya_oaf,3.0,50%,10,4590,637,4246,,,
+local,kenya_oaf,3.0,50%,11,4801,637,4455,,,
+local,kenya_oaf,3.0,50%,12,4780,637,4458,,,
+local,kenya_oaf,3.0,50%,13,4345,637,4040,,,
+local,kenya_oaf,3.0,50%,14,4962,637,4673,,,
+local,kenya_oaf,3.0,50%,15,5117,637,4793,,,
+local,kenya_oaf,3.0,50%,16,4831,637,4539,,,
+local,kenya_oaf,3.0,50%,17,4617,637,4290,,,
+local,kenya_oaf,3.0,50%,18,4747,637,4450,,,
+local,kenya_oaf,3.0,50%,19,4806,637,4488,,,
+local,kenya_oaf,4.0,25%,0,2524,314,2345,,,
+local,kenya_oaf,4.0,25%,1,2769,314,2629,,,
+local,kenya_oaf,4.0,25%,2,2354,314,2215,,,
+local,kenya_oaf,4.0,25%,3,2216,314,2050,,,
+local,kenya_oaf,4.0,25%,4,2680,314,2511,,,
+local,kenya_oaf,4.0,25%,5,2404,314,2252,,,
+local,kenya_oaf,4.0,25%,6,2414,314,2253,,,
+local,kenya_oaf,4.0,25%,7,2155,314,1970,,,
+local,kenya_oaf,4.0,25%,8,2189,314,2011,,,
+local,kenya_oaf,4.0,25%,9,2239,314,2073,,,
+local,kenya_oaf,4.0,25%,10,2151,314,1962,,,
+local,kenya_oaf,4.0,25%,11,2501,314,2347,,,
+local,kenya_oaf,4.0,25%,12,2431,314,2267,,,
+local,kenya_oaf,4.0,25%,13,2556,314,2414,,,
+local,kenya_oaf,4.0,25%,14,2255,314,2090,,,
+local,kenya_oaf,4.0,25%,15,2466,314,2320,,,
+local,kenya_oaf,4.0,25%,16,2533,314,2399,,,
+local,kenya_oaf,4.0,25%,17,2818,314,2670,,,
+local,kenya_oaf,4.0,25%,18,2011,314,1857,,,
+local,kenya_oaf,4.0,25%,19,2545,314,2417,,,
+local,kenya_oaf,4.0,50%,0,5055,628,4751,,,
+local,kenya_oaf,4.0,50%,1,4793,628,4492,,,
+local,kenya_oaf,4.0,50%,2,4547,628,4230,,,
+local,kenya_oaf,4.0,50%,3,4890,628,4552,,,
+local,kenya_oaf,4.0,50%,4,5006,628,4714,,,
+local,kenya_oaf,4.0,50%,5,4634,628,4321,,,
+local,kenya_oaf,4.0,50%,6,4861,628,4553,,,
+local,kenya_oaf,4.0,50%,7,4881,628,4581,,,
+local,kenya_oaf,4.0,50%,8,5073,628,4763,,,
+local,kenya_oaf,4.0,50%,9,4756,628,4435,,,
+local,kenya_oaf,4.0,50%,10,5112,628,4819,,,
+local,kenya_oaf,4.0,50%,11,4742,628,4446,,,
+local,kenya_oaf,4.0,50%,12,4752,628,4417,,,
+local,kenya_oaf,4.0,50%,13,5091,628,4774,,,
+local,kenya_oaf,4.0,50%,14,4273,628,3969,,,
+local,kenya_oaf,4.0,50%,15,5260,628,4962,,,
+local,kenya_oaf,4.0,50%,16,5004,628,4701,,,
+local,kenya_oaf,4.0,50%,17,4947,628,4630,,,
+local,kenya_oaf,4.0,50%,18,5020,628,4711,,,
+local,kenya_oaf,4.0,50%,19,4711,628,4382,,,
+abroad,KEN,,5000,0,5000,906,4313,,,
+abroad,KEN,,5000,1,5000,1000,4252,,,
+abroad,KEN,,5000,2,5000,879,4358,,,
+abroad,KEN,,5000,3,5000,844,4400,,,
+abroad,KEN,,5000,4,5000,867,4365,,,
+abroad,KEN,,5000,5,5000,895,4327,,,
+abroad,KEN,,5000,6,5000,839,4383,,,
+abroad,KEN,,5000,7,5000,890,4335,,,
+abroad,KEN,,5000,8,5000,902,4310,,,
+abroad,KEN,,5000,9,5000,854,4388,,,
+abroad,KEN,,5000,10,5000,816,4390,,,
+abroad,KEN,,5000,11,5000,937,4328,,,
+abroad,KEN,,5000,12,5000,862,4353,,,
+abroad,KEN,,5000,13,5000,991,4245,,,
+abroad,KEN,,5000,14,5000,943,4290,,,
+abroad,KEN,,5000,15,5000,844,4361,,,
+abroad,KEN,,5000,16,5000,862,4366,,,
+abroad,KEN,,5000,17,5000,976,4249,,,
+abroad,KEN,,5000,18,5000,920,4316,,,
+abroad,KEN,,5000,19,5000,862,4353,,,
+abroad,MWI,,5000,0,5000,824,4465,,,
+abroad,MWI,,5000,1,5000,739,4529,,,
+abroad,MWI,,5000,2,5000,674,4571,,,
+abroad,MWI,,5000,3,5000,727,4533,,,
+abroad,MWI,,5000,4,5000,697,4564,,,
+abroad,MWI,,5000,5,5000,794,4471,,,
+abroad,MWI,,5000,6,5000,662,4599,,,
+abroad,MWI,,5000,7,5000,694,4592,,,
+abroad,MWI,,5000,8,5000,802,4499,,,
+abroad,MWI,,5000,9,5000,763,4506,,,
+abroad,MWI,,5000,10,5000,734,4552,,,
+abroad,MWI,,5000,11,5000,669,4610,,,
+abroad,MWI,,5000,12,5000,729,4535,,,
+abroad,MWI,,5000,13,5000,700,4564,,,
+abroad,MWI,,5000,14,5000,717,4554,,,
+abroad,MWI,,5000,15,5000,742,4506,,,
+abroad,MWI,,5000,16,5000,690,4555,,,
+abroad,MWI,,5000,17,5000,635,4622,,,
+abroad,MWI,,5000,18,5000,725,4567,,,
+abroad,MWI,,5000,19,5000,792,4497,,,
+abroad,ZWE,,5000,0,5000,568,4721,,,
+abroad,ZWE,,5000,1,5000,515,4764,,,
+abroad,ZWE,,5000,2,5000,584,4693,,,
+abroad,ZWE,,5000,3,5000,626,4664,,,
+abroad,ZWE,,5000,4,5000,639,4640,,,
+abroad,ZWE,,5000,5,5000,652,4656,,,
+abroad,ZWE,,5000,6,5000,622,4663,,,
+abroad,ZWE,,5000,7,5000,523,4717,,,
+abroad,ZWE,,5000,8,5000,569,4720,,,
+abroad,ZWE,,5000,9,5000,605,4728,,,
+abroad,ZWE,,5000,10,5000,622,4682,,,
+abroad,ZWE,,5000,11,5000,655,4614,,,
+abroad,ZWE,,5000,12,5000,528,4723,,,
+abroad,ZWE,,5000,13,5000,536,4723,,,
+abroad,ZWE,,5000,14,5000,623,4676,,,
+abroad,ZWE,,5000,15,5000,527,4750,,,
+abroad,ZWE,,5000,16,5000,549,4735,,,
+abroad,ZWE,,5000,17,5000,552,4746,,,
+abroad,ZWE,,5000,18,5000,628,4671,,,
+abroad,ZWE,,5000,19,5000,655,4643,,,
+abroad,TZA,,5000,0,5000,765,4515,,,
+abroad,TZA,,5000,1,5000,695,4581,,,
+abroad,TZA,,5000,2,5000,725,4548,,,
+abroad,TZA,,5000,3,5000,706,4584,,,
+abroad,TZA,,5000,4,5000,726,4565,,,
+abroad,TZA,,5000,5,5000,739,4550,,,
+abroad,TZA,,5000,6,5000,726,4563,,,
+abroad,TZA,,5000,7,5000,743,4526,,,
+abroad,TZA,,5000,8,5000,704,4555,,,
+abroad,TZA,,5000,9,5000,730,4541,,,
+abroad,TZA,,5000,10,5000,687,4618,,,
+abroad,TZA,,5000,11,5000,748,4541,,,
+abroad,TZA,,5000,12,5000,695,4568,,,
+abroad,TZA,,5000,13,5000,682,4545,,,
+abroad,TZA,,5000,14,5000,677,4587,,,
+abroad,TZA,,5000,15,5000,667,4579,,,
+abroad,TZA,,5000,16,5000,794,4496,,,
+abroad,TZA,,5000,17,5000,755,4522,,,
+abroad,TZA,,5000,18,5000,676,4581,,,
+abroad,TZA,,5000,19,5000,735,4553,,,
+abroad,ZMB,,5000,0,5000,724,4569,,,
+abroad,ZMB,,5000,1,5000,665,4586,,,
+abroad,ZMB,,5000,2,5000,728,4536,,,
+abroad,ZMB,,5000,3,5000,686,4612,,,
+abroad,ZMB,,5000,4,5000,659,4618,,,
+abroad,ZMB,,5000,5,5000,774,4526,,,
+abroad,ZMB,,5000,6,5000,713,4575,,,
+abroad,ZMB,,5000,7,5000,708,4551,,,
+abroad,ZMB,,5000,8,5000,619,4657,,,
+abroad,ZMB,,5000,9,5000,692,4583,,,
+abroad,ZMB,,5000,10,5000,720,4555,,,
+abroad,ZMB,,5000,11,5000,696,4575,,,
+abroad,ZMB,,5000,12,5000,674,4597,,,
+abroad,ZMB,,5000,13,5000,689,4612,,,
+abroad,ZMB,,5000,14,5000,697,4604,,,
+abroad,ZMB,,5000,15,5000,715,4574,,,
+abroad,ZMB,,5000,16,5000,728,4555,,,
+abroad,ZMB,,5000,17,5000,687,4564,,,
+abroad,ZMB,,5000,18,5000,680,4540,,,
+abroad,ZMB,,5000,19,5000,655,4603,,,
+abroad,RWA,,5000,0,5000,626,4645,,,
+abroad,RWA,,5000,1,5000,660,4624,,,
+abroad,RWA,,5000,2,5000,736,4528,,,
+abroad,RWA,,5000,3,5000,653,4605,,,
+abroad,RWA,,5000,4,5000,727,4552,,,
+abroad,RWA,,5000,5,5000,647,4615,,,
+abroad,RWA,,5000,6,5000,723,4566,,,
+abroad,RWA,,5000,7,5000,671,4603,,,
+abroad,RWA,,5000,8,5000,670,4597,,,
+abroad,RWA,,5000,9,5000,773,4488,,,
+abroad,RWA,,5000,10,5000,787,4489,,,
+abroad,RWA,,5000,11,5000,668,4608,,,
+abroad,RWA,,5000,12,5000,660,4606,,,
+abroad,RWA,,5000,13,5000,764,4551,,,
+abroad,RWA,,5000,14,5000,668,4601,,,
+abroad,RWA,,5000,15,5000,637,4619,,,
+abroad,RWA,,5000,16,5000,628,4633,,,
+abroad,RWA,,5000,17,5000,713,4567,,,
+abroad,RWA,,5000,18,5000,680,4599,,,
+abroad,RWA,,5000,19,5000,615,4631,,,
+abroad,RWA,,all,0,24648,3375,22601,,,
+abroad,ZMB,,all,0,24611,3471,22478,,,
+abroad,TZA,,all,0,24068,3464,21906,,,
+abroad,MWI,,all,0,23637,3452,21466,,,
+abroad,ZWE,,all,0,21984,2575,20664,,,
+abroad,KEN,,2000,0,2000,323,1776,,,
+abroad,KEN,,2000,1,2000,388,1697,,,
+abroad,KEN,,2000,2,2000,413,1689,,,
+abroad,KEN,,2000,3,2000,339,1744,,,
+abroad,KEN,,2000,4,2000,362,1731,,,
+abroad,KEN,,2000,5,2000,345,1749,,,
+abroad,KEN,,2000,6,2000,344,1749,,,
+abroad,KEN,,2000,7,2000,305,1765,,,
+abroad,KEN,,2000,8,2000,296,1784,,,
+abroad,KEN,,2000,9,2000,321,1776,,,
+abroad,KEN,,2000,10,2000,370,1715,,,
+abroad,KEN,,2000,11,2000,330,1757,,,
+abroad,KEN,,2000,12,2000,355,1720,,,
+abroad,KEN,,2000,13,2000,345,1734,,,
+abroad,KEN,,2000,14,2000,337,1738,,,
+abroad,KEN,,2000,15,2000,326,1755,,,
+abroad,KEN,,2000,16,2000,324,1773,,,
+abroad,KEN,,2000,17,2000,396,1721,,,
+abroad,KEN,,2000,18,2000,354,1733,,,
+abroad,KEN,,2000,19,2000,347,1760,,,
+abroad,MWI,,2000,0,2000,311,1789,,,
+abroad,MWI,,2000,1,2000,300,1818,,,
+abroad,MWI,,2000,2,2000,260,1847,,,
+abroad,MWI,,2000,3,2000,257,1840,,,
+abroad,MWI,,2000,4,2000,310,1798,,,
+abroad,MWI,,2000,5,2000,325,1786,,,
+abroad,MWI,,2000,6,2000,288,1821,,,
+abroad,MWI,,2000,7,2000,326,1801,,,
+abroad,MWI,,2000,8,2000,292,1804,,,
+abroad,MWI,,2000,9,2000,296,1805,,,
+abroad,MWI,,2000,10,2000,312,1807,,,
+abroad,MWI,,2000,11,2000,298,1841,,,
+abroad,MWI,,2000,12,2000,309,1801,,,
+abroad,MWI,,2000,13,2000,333,1800,,,
+abroad,MWI,,2000,14,2000,303,1796,,,
+abroad,MWI,,2000,15,2000,328,1798,,,
+abroad,MWI,,2000,16,2000,259,1849,,,
+abroad,MWI,,2000,17,2000,328,1778,,,
+abroad,MWI,,2000,18,2000,282,1829,,,
+abroad,MWI,,2000,19,2000,336,1786,,,
+abroad,ZWE,,2000,0,2000,186,1915,,,
+abroad,ZWE,,2000,1,2000,198,1907,,,
+abroad,ZWE,,2000,2,2000,224,1878,,,
+abroad,ZWE,,2000,3,2000,235,1879,,,
+abroad,ZWE,,2000,4,2000,222,1880,,,
+abroad,ZWE,,2000,5,2000,215,1896,,,
+abroad,ZWE,,2000,6,2000,219,1908,,,
+abroad,ZWE,,2000,7,2000,257,1845,,,
+abroad,ZWE,,2000,8,2000,236,1873,,,
+abroad,ZWE,,2000,9,2000,255,1883,,,
+abroad,ZWE,,2000,10,2000,270,1841,,,
+abroad,ZWE,,2000,11,2000,292,1843,,,
+abroad,ZWE,,2000,12,2000,245,1864,,,
+abroad,ZWE,,2000,13,2000,183,1899,,,
+abroad,ZWE,,2000,14,2000,260,1868,,,
+abroad,ZWE,,2000,15,2000,220,1888,,,
+abroad,ZWE,,2000,16,2000,222,1881,,,
+abroad,ZWE,,2000,17,2000,274,1856,,,
+abroad,ZWE,,2000,18,2000,300,1827,,,
+abroad,ZWE,,2000,19,2000,254,1865,,,
+abroad,TZA,,2000,0,2000,251,1845,,,
+abroad,TZA,,2000,1,2000,313,1813,,,
+abroad,TZA,,2000,2,2000,241,1861,,,
+abroad,TZA,,2000,3,2000,286,1798,,,
+abroad,TZA,,2000,4,2000,178,1880,,,
+abroad,TZA,,2000,5,2000,341,1774,,,
+abroad,TZA,,2000,6,2000,302,1808,,,
+abroad,TZA,,2000,7,2000,297,1807,,,
+abroad,TZA,,2000,8,2000,280,1828,,,
+abroad,TZA,,2000,9,2000,253,1830,,,
+abroad,TZA,,2000,10,2000,296,1824,,,
+abroad,TZA,,2000,11,2000,288,1811,,,
+abroad,TZA,,2000,12,2000,297,1816,,,
+abroad,TZA,,2000,13,2000,222,1867,,,
+abroad,TZA,,2000,14,2000,325,1793,,,
+abroad,TZA,,2000,15,2000,272,1832,,,
+abroad,TZA,,2000,16,2000,190,1894,,,
+abroad,TZA,,2000,17,2000,231,1839,,,
+abroad,TZA,,2000,18,2000,285,1808,,,
+abroad,TZA,,2000,19,2000,293,1804,,,
+abroad,ZMB,,2000,0,2000,289,1816,,,
+abroad,ZMB,,2000,1,2000,330,1807,,,
+abroad,ZMB,,2000,2,2000,288,1807,,,
+abroad,ZMB,,2000,3,2000,226,1871,,,
+abroad,ZMB,,2000,4,2000,315,1814,,,
+abroad,ZMB,,2000,5,2000,283,1834,,,
+abroad,ZMB,,2000,6,2000,297,1822,,,
+abroad,ZMB,,2000,7,2000,246,1858,,,
+abroad,ZMB,,2000,8,2000,286,1806,,,
+abroad,ZMB,,2000,9,2000,262,1856,,,
+abroad,ZMB,,2000,10,2000,313,1802,,,
+abroad,ZMB,,2000,11,2000,230,1868,,,
+abroad,ZMB,,2000,12,2000,307,1804,,,
+abroad,ZMB,,2000,13,2000,255,1849,,,
+abroad,ZMB,,2000,14,2000,305,1790,,,
+abroad,ZMB,,2000,15,2000,332,1793,,,
+abroad,ZMB,,2000,16,2000,245,1846,,,
+abroad,ZMB,,2000,17,2000,248,1859,,,
+abroad,ZMB,,2000,18,2000,233,1867,,,
+abroad,ZMB,,2000,19,2000,281,1802,,,
+abroad,RWA,,2000,0,2000,303,1826,,,
+abroad,RWA,,2000,1,2000,259,1849,,,
+abroad,RWA,,2000,2,2000,289,1817,,,
+abroad,RWA,,2000,3,2000,242,1852,,,
+abroad,RWA,,2000,4,2000,301,1819,,,
+abroad,RWA,,2000,5,2000,305,1811,,,
+abroad,RWA,,2000,6,2000,230,1880,,,
+abroad,RWA,,2000,7,2000,243,1865,,,
+abroad,RWA,,2000,8,2000,247,1876,,,
+abroad,RWA,,2000,9,2000,329,1790,,,
+abroad,RWA,,2000,10,2000,316,1794,,,
+abroad,RWA,,2000,11,2000,278,1838,,,
+abroad,RWA,,2000,12,2000,242,1848,,,
+abroad,RWA,,2000,13,2000,295,1802,,,
+abroad,RWA,,2000,14,2000,288,1830,,,
+abroad,RWA,,2000,15,2000,243,1851,,,
+abroad,RWA,,2000,16,2000,245,1845,,,
+abroad,RWA,,2000,17,2000,215,1866,,,
+abroad,RWA,,2000,18,2000,224,1848,,,
+abroad,RWA,,2000,19,2000,354,1778,,,
+matched,zimbabwe_2024,1.0,local n,0,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,1,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,2,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,3,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,4,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,5,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,6,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,7,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,8,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,9,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,10,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,11,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,12,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,13,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,14,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,15,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,16,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,17,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,18,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,1.0,local n,19,1427,587,874,1427.0,587.0,874.0
+matched,zimbabwe_2024,2.0,local n,0,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,1,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,2,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,3,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,4,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,5,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,6,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,7,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,8,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,9,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,10,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,11,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,12,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,13,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,14,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,15,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,16,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,17,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,18,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,2.0,local n,19,1413,577,868,1413.0,577.0,868.0
+matched,zimbabwe_2024,3.0,local n,0,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,1,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,2,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,3,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,4,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,5,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,6,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,7,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,8,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,9,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,10,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,11,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,12,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,13,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,14,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,15,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,16,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,17,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,18,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,3.0,local n,19,1415,581,868,1415.0,581.0,868.0
+matched,zimbabwe_2024,4.0,local n,0,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,1,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,2,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,3,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,4,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,5,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,6,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,7,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,8,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,9,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,10,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,11,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,12,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,13,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,14,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,15,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,16,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,17,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,18,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_2024,4.0,local n,19,1431,583,889,1431.0,583.0,889.0
+matched,zimbabwe_lacuna,1.0,local n,0,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,1,1171,188,1043,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,2,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,3,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,4,1171,188,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,5,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,6,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,7,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,8,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,9,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,10,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,11,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,12,1171,188,1045,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,13,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,14,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,15,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,16,1171,188,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,17,1171,189,1044,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,18,1171,188,1045,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,1.0,local n,19,1171,187,1046,1171.0,188.0,1045.0
+matched,zimbabwe_lacuna,2.0,local n,0,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,1,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,2,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,3,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,4,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,5,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,6,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,7,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,8,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,9,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,10,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,11,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,12,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,13,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,14,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,15,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,16,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,17,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,18,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,2.0,local n,19,1211,200,1070,1211.0,200.0,1070.0
+matched,zimbabwe_lacuna,3.0,local n,0,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,1,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,2,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,3,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,4,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,5,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,6,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,7,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,8,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,9,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,10,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,11,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,12,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,13,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,14,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,15,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,16,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,17,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,18,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,3.0,local n,19,1262,182,1144,1262.0,182.0,1144.0
+matched,zimbabwe_lacuna,4.0,local n,0,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,1,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,2,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,3,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,4,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,5,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,6,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,7,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,8,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,9,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,10,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,11,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,12,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,13,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,14,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,15,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,16,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,17,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,18,1232,200,1086,1232.0,200.0,1086.0
+matched,zimbabwe_lacuna,4.0,local n,19,1232,200,1086,1232.0,200.0,1086.0
+local,rwanda_oaf,1.0,100%,0,750,189,603,,,
+both,rwanda_oaf,1.0,all,0,25398,3564,23204,,,
+local,rwanda_oaf,2.0,100%,0,750,187,609,,,
+both,rwanda_oaf,2.0,all,0,25398,3562,23210,,,
+local,rwanda_oaf,3.0,100%,0,750,188,608,,,
+both,rwanda_oaf,3.0,all,0,25398,3563,23209,,,
+local,rwanda_oaf,4.0,100%,0,750,183,610,,,
+both,rwanda_oaf,4.0,all,0,25398,3558,23211,,,
+local,zambia_oaf,1.0,100%,0,777,118,694,,,
+both,zambia_oaf,1.0,all,0,25388,3589,23172,,,
+local,zambia_oaf,2.0,100%,0,778,114,707,,,
+both,zambia_oaf,2.0,all,0,25389,3585,23185,,,
+local,zambia_oaf,3.0,100%,0,778,116,698,,,
+both,zambia_oaf,3.0,all,0,25389,3587,23176,,,
+local,zambia_oaf,4.0,100%,0,778,111,700,,,
+both,zambia_oaf,4.0,all,0,25389,3582,23178,,,
+local,tanzania_oaf,1.0,100%,0,1185,122,1129,,,
+both,tanzania_oaf,1.0,all,0,25253,3586,23035,,,
+local,tanzania_oaf,2.0,100%,0,1185,120,1131,,,
+both,tanzania_oaf,2.0,all,0,25253,3584,23037,,,
+local,tanzania_oaf,3.0,100%,0,1185,120,1126,,,
+both,tanzania_oaf,3.0,all,0,25253,3584,23032,,,
+local,tanzania_oaf,4.0,100%,0,1185,118,1129,,,
+both,tanzania_oaf,4.0,all,0,25253,3582,23035,,,
+local,malawi_oaf_2020,1.0,100%,0,1042,38,1027,,,
+both,malawi_oaf_2020,1.0,all,0,24679,3490,22493,,,
+local,malawi_oaf_2020,2.0,100%,0,1042,38,1027,,,
+both,malawi_oaf_2020,2.0,all,0,24679,3490,22493,,,
+local,malawi_oaf_2020,3.0,100%,0,1043,38,1027,,,
+both,malawi_oaf_2020,3.0,all,0,24680,3490,22493,,,
+local,malawi_oaf_2020,4.0,100%,0,1043,39,1026,,,
+both,malawi_oaf_2020,4.0,all,0,24680,3491,22492,,,
+local,malawi_2022,1.0,100%,0,306,57,289,,,
+both,malawi_2022,1.0,all,0,23943,3509,21755,,,
+local,malawi_2022,2.0,100%,0,298,56,279,,,
+both,malawi_2022,2.0,all,0,23935,3508,21745,,,
+local,malawi_2022,3.0,100%,0,313,57,298,,,
+both,malawi_2022,3.0,all,0,23950,3509,21764,,,
+local,malawi_2022,4.0,100%,0,308,57,289,,,
+both,malawi_2022,4.0,all,0,23945,3509,21755,,,
+local,malawi_2023,1.0,100%,0,145,32,131,,,
+both,malawi_2023,1.0,all,0,23782,3484,21597,,,
+local,malawi_2023,2.0,100%,0,158,34,141,,,
+both,malawi_2023,2.0,all,0,23795,3486,21607,,,
+local,malawi_2023,3.0,100%,0,149,32,133,,,
+both,malawi_2023,3.0,all,0,23786,3484,21599,,,
+local,malawi_2023,4.0,100%,0,141,31,125,,,
+both,malawi_2023,4.0,all,0,23778,3483,21591,,,
+matched,tanzania_oaf,1.0,local n,0,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,1,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,2,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,3,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,4,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,5,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,6,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,7,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,8,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,9,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,10,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,11,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,12,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,13,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,14,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,15,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,16,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,17,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,18,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,1.0,local n,19,1185,123,1128,1185.0,122.0,1129.0
+matched,tanzania_oaf,2.0,local n,0,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,1,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,2,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,3,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,4,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,5,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,6,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,7,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,8,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,9,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,10,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,11,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,12,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,13,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,14,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,15,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,16,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,17,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,18,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,2.0,local n,19,1185,120,1131,1185.0,120.0,1131.0
+matched,tanzania_oaf,3.0,local n,0,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,1,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,2,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,3,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,4,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,5,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,6,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,7,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,8,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,9,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,10,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,11,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,12,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,13,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,14,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,15,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,16,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,17,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,18,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,3.0,local n,19,1185,121,1125,1185.0,120.0,1126.0
+matched,tanzania_oaf,4.0,local n,0,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,1,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,2,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,3,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,4,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,5,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,6,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,7,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,8,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,9,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,10,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,11,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,12,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,13,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,14,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,15,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,16,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,17,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,18,1185,119,1128,1185.0,118.0,1129.0
+matched,tanzania_oaf,4.0,local n,19,1185,119,1128,1185.0,118.0,1129.0
+local,zimbabwe_2024,1.0,100%,0,1427,587,874,,,
+both,zimbabwe_2024,1.0,all,0,23411,3162,21538,,,
+local,zimbabwe_2024,2.0,100%,0,1413,577,868,,,
+both,zimbabwe_2024,2.0,all,0,23397,3152,21532,,,
+local,zimbabwe_2024,3.0,100%,0,1415,581,868,,,
+both,zimbabwe_2024,3.0,all,0,23399,3156,21532,,,
+local,zimbabwe_2024,4.0,100%,0,1431,583,889,,,
+both,zimbabwe_2024,4.0,all,0,23415,3158,21553,,,
+local,zimbabwe_lacuna,1.0,100%,0,1171,188,1045,,,
+both,zimbabwe_lacuna,1.0,all,0,23155,2763,21709,,,
+local,zimbabwe_lacuna,2.0,100%,0,1211,200,1070,,,
+both,zimbabwe_lacuna,2.0,all,0,23195,2775,21734,,,
+local,zimbabwe_lacuna,3.0,100%,0,1262,182,1144,,,
+both,zimbabwe_lacuna,3.0,all,0,23246,2757,21808,,,
+local,zimbabwe_lacuna,4.0,100%,0,1232,200,1086,,,
+both,zimbabwe_lacuna,4.0,all,0,23216,2775,21750,,,
+local,zimbabwe_2024,1.0,25%,0,332,147,184,,,
+local,zimbabwe_2024,1.0,25%,1,386,147,264,,,
+local,zimbabwe_2024,1.0,25%,2,328,147,192,,,
+local,zimbabwe_2024,1.0,25%,3,353,147,215,,,
+local,zimbabwe_2024,1.0,25%,4,369,147,229,,,
+local,zimbabwe_2024,1.0,25%,5,376,147,243,,,
+local,zimbabwe_2024,1.0,25%,6,360,147,226,,,
+local,zimbabwe_2024,1.0,25%,7,430,147,308,,,
+local,zimbabwe_2024,1.0,25%,8,381,147,246,,,
+local,zimbabwe_2024,1.0,25%,9,306,147,157,,,
+local,zimbabwe_2024,1.0,25%,10,392,147,258,,,
+local,zimbabwe_2024,1.0,25%,11,316,147,186,,,
+local,zimbabwe_2024,1.0,25%,12,349,147,208,,,
+local,zimbabwe_2024,1.0,25%,13,402,147,264,,,
+local,zimbabwe_2024,1.0,25%,14,330,147,189,,,
+local,zimbabwe_2024,1.0,25%,15,307,147,161,,,
+local,zimbabwe_2024,1.0,25%,16,330,147,185,,,
+local,zimbabwe_2024,1.0,25%,17,374,147,235,,,
+local,zimbabwe_2024,1.0,25%,18,382,147,240,,,
+local,zimbabwe_2024,1.0,25%,19,339,147,203,,,
+local,zimbabwe_2024,1.0,50%,0,774,294,497,,,
+local,zimbabwe_2024,1.0,50%,1,695,294,419,,,
+local,zimbabwe_2024,1.0,50%,2,670,294,391,,,
+local,zimbabwe_2024,1.0,50%,3,712,294,444,,,
+local,zimbabwe_2024,1.0,50%,4,679,294,393,,,
+local,zimbabwe_2024,1.0,50%,5,705,294,429,,,
+local,zimbabwe_2024,1.0,50%,6,720,294,434,,,
+local,zimbabwe_2024,1.0,50%,7,708,294,437,,,
+local,zimbabwe_2024,1.0,50%,8,727,294,454,,,
+local,zimbabwe_2024,1.0,50%,9,734,294,454,,,
+local,zimbabwe_2024,1.0,50%,10,654,294,380,,,
+local,zimbabwe_2024,1.0,50%,11,737,294,460,,,
+local,zimbabwe_2024,1.0,50%,12,687,294,420,,,
+local,zimbabwe_2024,1.0,50%,13,777,294,511,,,
+local,zimbabwe_2024,1.0,50%,14,729,294,447,,,
+local,zimbabwe_2024,1.0,50%,15,726,294,453,,,
+local,zimbabwe_2024,1.0,50%,16,576,294,292,,,
+local,zimbabwe_2024,1.0,50%,17,713,294,426,,,
+local,zimbabwe_2024,1.0,50%,18,707,294,436,,,
+local,zimbabwe_2024,1.0,50%,19,721,294,453,,,
+local,zimbabwe_2024,2.0,25%,0,345,144,212,,,
+local,zimbabwe_2024,2.0,25%,1,338,144,199,,,
+local,zimbabwe_2024,2.0,25%,2,365,144,236,,,
+local,zimbabwe_2024,2.0,25%,3,351,144,218,,,
+local,zimbabwe_2024,2.0,25%,4,295,144,152,,,
+local,zimbabwe_2024,2.0,25%,5,404,144,275,,,
+local,zimbabwe_2024,2.0,25%,6,369,144,241,,,
+local,zimbabwe_2024,2.0,25%,7,404,144,264,,,
+local,zimbabwe_2024,2.0,25%,8,343,144,198,,,
+local,zimbabwe_2024,2.0,25%,9,282,144,138,,,
+local,zimbabwe_2024,2.0,25%,10,369,144,238,,,
+local,zimbabwe_2024,2.0,25%,11,390,144,249,,,
+local,zimbabwe_2024,2.0,25%,12,385,144,259,,,
+local,zimbabwe_2024,2.0,25%,13,444,144,322,,,
+local,zimbabwe_2024,2.0,25%,14,381,144,244,,,
+local,zimbabwe_2024,2.0,25%,15,296,144,162,,,
+local,zimbabwe_2024,2.0,25%,16,343,144,204,,,
+local,zimbabwe_2024,2.0,25%,17,368,144,229,,,
+local,zimbabwe_2024,2.0,25%,18,362,144,231,,,
+local,zimbabwe_2024,2.0,25%,19,333,144,193,,,
+local,zimbabwe_2024,2.0,50%,0,704,288,434,,,
+local,zimbabwe_2024,2.0,50%,1,701,288,430,,,
+local,zimbabwe_2024,2.0,50%,2,714,288,446,,,
+local,zimbabwe_2024,2.0,50%,3,611,288,328,,,
+local,zimbabwe_2024,2.0,50%,4,654,288,377,,,
+local,zimbabwe_2024,2.0,50%,5,630,288,347,,,
+local,zimbabwe_2024,2.0,50%,6,680,288,404,,,
+local,zimbabwe_2024,2.0,50%,7,705,288,432,,,
+local,zimbabwe_2024,2.0,50%,8,729,288,455,,,
+local,zimbabwe_2024,2.0,50%,9,700,288,431,,,
+local,zimbabwe_2024,2.0,50%,10,684,288,410,,,
+local,zimbabwe_2024,2.0,50%,11,760,288,497,,,
+local,zimbabwe_2024,2.0,50%,12,716,288,443,,,
+local,zimbabwe_2024,2.0,50%,13,659,288,374,,,
+local,zimbabwe_2024,2.0,50%,14,678,288,408,,,
+local,zimbabwe_2024,2.0,50%,15,739,288,480,,,
+local,zimbabwe_2024,2.0,50%,16,723,288,459,,,
+local,zimbabwe_2024,2.0,50%,17,621,288,336,,,
+local,zimbabwe_2024,2.0,50%,18,776,288,522,,,
+local,zimbabwe_2024,2.0,50%,19,715,288,447,,,
+local,zimbabwe_2024,3.0,25%,0,331,145,202,,,
+local,zimbabwe_2024,3.0,25%,1,336,145,197,,,
+local,zimbabwe_2024,3.0,25%,2,412,145,279,,,
+local,zimbabwe_2024,3.0,25%,3,364,145,228,,,
+local,zimbabwe_2024,3.0,25%,4,368,145,236,,,
+local,zimbabwe_2024,3.0,25%,5,370,145,240,,,
+local,zimbabwe_2024,3.0,25%,6,292,145,145,,,
+local,zimbabwe_2024,3.0,25%,7,355,145,209,,,
+local,zimbabwe_2024,3.0,25%,8,380,145,245,,,
+local,zimbabwe_2024,3.0,25%,9,286,145,153,,,
+local,zimbabwe_2024,3.0,25%,10,389,145,258,,,
+local,zimbabwe_2024,3.0,25%,11,319,145,181,,,
+local,zimbabwe_2024,3.0,25%,12,320,145,182,,,
+local,zimbabwe_2024,3.0,25%,13,416,145,287,,,
+local,zimbabwe_2024,3.0,25%,14,356,145,218,,,
+local,zimbabwe_2024,3.0,25%,15,390,145,266,,,
+local,zimbabwe_2024,3.0,25%,16,376,145,227,,,
+local,zimbabwe_2024,3.0,25%,17,412,145,276,,,
+local,zimbabwe_2024,3.0,25%,18,381,145,248,,,
+local,zimbabwe_2024,3.0,25%,19,312,145,166,,,
+local,zimbabwe_2024,3.0,50%,0,718,290,439,,,
+local,zimbabwe_2024,3.0,50%,1,652,290,380,,,
+local,zimbabwe_2024,3.0,50%,2,646,290,358,,,
+local,zimbabwe_2024,3.0,50%,3,720,290,449,,,
+local,zimbabwe_2024,3.0,50%,4,640,290,364,,,
+local,zimbabwe_2024,3.0,50%,5,688,290,410,,,
+local,zimbabwe_2024,3.0,50%,6,717,290,448,,,
+local,zimbabwe_2024,3.0,50%,7,763,290,497,,,
+local,zimbabwe_2024,3.0,50%,8,690,290,411,,,
+local,zimbabwe_2024,3.0,50%,9,736,290,462,,,
+local,zimbabwe_2024,3.0,50%,10,743,290,468,,,
+local,zimbabwe_2024,3.0,50%,11,697,290,428,,,
+local,zimbabwe_2024,3.0,50%,12,650,290,377,,,
+local,zimbabwe_2024,3.0,50%,13,695,290,435,,,
+local,zimbabwe_2024,3.0,50%,14,746,290,479,,,
+local,zimbabwe_2024,3.0,50%,15,740,290,465,,,
+local,zimbabwe_2024,3.0,50%,16,704,290,431,,,
+local,zimbabwe_2024,3.0,50%,17,750,290,478,,,
+local,zimbabwe_2024,3.0,50%,18,684,290,410,,,
+local,zimbabwe_2024,3.0,50%,19,730,290,458,,,
+local,zimbabwe_2024,4.0,25%,0,390,146,260,,,
+local,zimbabwe_2024,4.0,25%,1,327,146,187,,,
+local,zimbabwe_2024,4.0,25%,2,355,146,216,,,
+local,zimbabwe_2024,4.0,25%,3,356,146,209,,,
+local,zimbabwe_2024,4.0,25%,4,320,146,184,,,
+local,zimbabwe_2024,4.0,25%,5,355,146,230,,,
+local,zimbabwe_2024,4.0,25%,6,372,146,232,,,
+local,zimbabwe_2024,4.0,25%,7,321,146,175,,,
+local,zimbabwe_2024,4.0,25%,8,380,146,242,,,
+local,zimbabwe_2024,4.0,25%,9,347,146,211,,,
+local,zimbabwe_2024,4.0,25%,10,331,146,194,,,
+local,zimbabwe_2024,4.0,25%,11,402,146,270,,,
+local,zimbabwe_2024,4.0,25%,12,312,146,161,,,
+local,zimbabwe_2024,4.0,25%,13,322,146,180,,,
+local,zimbabwe_2024,4.0,25%,14,307,146,165,,,
+local,zimbabwe_2024,4.0,25%,15,321,146,170,,,
+local,zimbabwe_2024,4.0,25%,16,380,146,245,,,
+local,zimbabwe_2024,4.0,25%,17,341,146,192,,,
+local,zimbabwe_2024,4.0,25%,18,414,146,290,,,
+local,zimbabwe_2024,4.0,25%,19,351,146,213,,,
+local,zimbabwe_2024,4.0,50%,0,742,292,464,,,
+local,zimbabwe_2024,4.0,50%,1,696,292,416,,,
+local,zimbabwe_2024,4.0,50%,2,624,292,336,,,
+local,zimbabwe_2024,4.0,50%,3,775,292,508,,,
+local,zimbabwe_2024,4.0,50%,4,702,292,416,,,
+local,zimbabwe_2024,4.0,50%,5,762,292,497,,,
+local,zimbabwe_2024,4.0,50%,6,698,292,428,,,
+local,zimbabwe_2024,4.0,50%,7,760,292,503,,,
+local,zimbabwe_2024,4.0,50%,8,712,292,434,,,
+local,zimbabwe_2024,4.0,50%,9,674,292,393,,,
+local,zimbabwe_2024,4.0,50%,10,753,292,491,,,
+local,zimbabwe_2024,4.0,50%,11,826,292,559,,,
+local,zimbabwe_2024,4.0,50%,12,675,292,402,,,
+local,zimbabwe_2024,4.0,50%,13,705,292,426,,,
+local,zimbabwe_2024,4.0,50%,14,795,292,539,,,
+local,zimbabwe_2024,4.0,50%,15,745,292,479,,,
+local,zimbabwe_2024,4.0,50%,16,761,292,499,,,
+local,zimbabwe_2024,4.0,50%,17,719,292,445,,,
+local,zimbabwe_2024,4.0,50%,18,743,292,479,,,
+local,zimbabwe_2024,4.0,50%,19,752,292,486,,,
+local,kenya_oaf,1.0,100%,0,10010,1252,9382,,,
+both,kenya_oaf,1.0,all,0,20330,3075,18337,,,
+local,kenya_oaf,2.0,100%,0,9652,1309,8989,,,
+both,kenya_oaf,2.0,all,0,19972,3132,17944,,,
+local,kenya_oaf,3.0,100%,0,9595,1274,8953,,,
+both,kenya_oaf,3.0,all,0,19915,3097,17908,,,
+local,kenya_oaf,4.0,100%,0,9858,1257,9238,,,
+both,kenya_oaf,4.0,all,0,20178,3080,18193,,,
+matched,malawi_oaf_2020,1.0,local n,0,1042,37,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,1,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,2,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,3,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,4,1042,31,1030,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,5,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,6,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,7,1042,37,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,8,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,9,1042,33,1029,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,10,1042,37,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,11,1042,32,1031,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,12,1042,36,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,13,1042,36,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,14,1042,36,1029,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,15,1042,33,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,16,1042,33,1030,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,17,1042,34,1030,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,18,1042,31,1031,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,1.0,local n,19,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,0,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,1,1042,36,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,2,1042,36,1029,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,3,1042,36,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,4,1042,33,1030,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,5,1042,34,1031,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,6,1042,37,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,7,1042,33,1029,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,8,1042,36,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,9,1042,36,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,10,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,11,1042,37,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,12,1042,37,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,13,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,14,1042,33,1031,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,15,1042,35,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,16,1042,37,1028,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,17,1042,37,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,18,1042,38,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,2.0,local n,19,1042,37,1027,1042.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,0,1043,32,1029,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,1,1043,31,1032,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,2,1043,40,1025,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,3,1043,39,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,4,1043,41,1025,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,5,1043,39,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,6,1043,37,1029,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,7,1043,40,1026,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,8,1043,39,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,9,1043,33,1028,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,10,1043,40,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,11,1043,35,1030,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,12,1043,35,1030,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,13,1043,29,1033,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,14,1043,35,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,15,1043,40,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,16,1043,33,1032,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,17,1043,38,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,18,1043,42,1025,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,3.0,local n,19,1043,38,1027,1043.0,38.0,1027.0
+matched,malawi_oaf_2020,4.0,local n,0,1043,37,1028,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,1,1043,43,1023,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,2,1043,36,1028,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,3,1043,41,1025,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,4,1043,35,1027,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,5,1043,44,1021,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,6,1043,42,1022,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,7,1043,39,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,8,1043,42,1025,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,9,1043,37,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,10,1043,31,1030,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,11,1043,40,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,12,1043,34,1028,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,13,1043,37,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,14,1043,44,1024,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,15,1043,36,1029,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,16,1043,38,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,17,1043,40,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,18,1043,41,1026,1043.0,39.0,1026.0
+matched,malawi_oaf_2020,4.0,local n,19,1043,41,1024,1043.0,39.0,1026.0
+abroad,KEN,,all,0,10320,1823,8955,,,
+abroad,KEN,,1000,0,1000,193,866,,,
+abroad,KEN,,1000,1,1000,207,858,,,
+abroad,KEN,,1000,2,1000,174,872,,,
+abroad,KEN,,1000,3,1000,226,823,,,
+abroad,KEN,,1000,4,1000,189,853,,,
+abroad,KEN,,1000,5,1000,187,855,,,
+abroad,KEN,,1000,6,1000,163,872,,,
+abroad,KEN,,1000,7,1000,210,847,,,
+abroad,KEN,,1000,8,1000,201,847,,,
+abroad,KEN,,1000,9,1000,209,857,,,
+abroad,KEN,,1000,10,1000,191,860,,,
+abroad,KEN,,1000,11,1000,162,879,,,
+abroad,KEN,,1000,12,1000,196,863,,,
+abroad,KEN,,1000,13,1000,189,859,,,
+abroad,KEN,,1000,14,1000,168,872,,,
+abroad,KEN,,1000,15,1000,102,926,,,
+abroad,KEN,,1000,16,1000,153,887,,,
+abroad,KEN,,1000,17,1000,193,858,,,
+abroad,KEN,,1000,18,1000,212,840,,,
+abroad,KEN,,1000,19,1000,191,850,,,
+abroad,MWI,,1000,0,1000,144,906,,,
+abroad,MWI,,1000,1,1000,133,922,,,
+abroad,MWI,,1000,2,1000,182,883,,,
+abroad,MWI,,1000,3,1000,130,933,,,
+abroad,MWI,,1000,4,1000,140,909,,,
+abroad,MWI,,1000,5,1000,171,886,,,
+abroad,MWI,,1000,6,1000,131,919,,,
+abroad,MWI,,1000,7,1000,184,876,,,
+abroad,MWI,,1000,8,1000,156,892,,,
+abroad,MWI,,1000,9,1000,156,892,,,
+abroad,MWI,,1000,10,1000,155,902,,,
+abroad,MWI,,1000,11,1000,160,897,,,
+abroad,MWI,,1000,12,1000,212,868,,,
+abroad,MWI,,1000,13,1000,155,899,,,
+abroad,MWI,,1000,14,1000,170,895,,,
+abroad,MWI,,1000,15,1000,191,881,,,
+abroad,MWI,,1000,16,1000,124,937,,,
+abroad,MWI,,1000,17,1000,158,898,,,
+abroad,MWI,,1000,18,1000,142,916,,,
+abroad,MWI,,1000,19,1000,133,920,,,
+abroad,ZWE,,1000,0,1000,105,943,,,
+abroad,ZWE,,1000,1,1000,148,920,,,
+abroad,ZWE,,1000,2,1000,95,957,,,
+abroad,ZWE,,1000,3,1000,119,941,,,
+abroad,ZWE,,1000,4,1000,134,920,,,
+abroad,ZWE,,1000,5,1000,129,924,,,
+abroad,ZWE,,1000,6,1000,111,942,,,
+abroad,ZWE,,1000,7,1000,82,963,,,
+abroad,ZWE,,1000,8,1000,106,955,,,
+abroad,ZWE,,1000,9,1000,124,945,,,
+abroad,ZWE,,1000,10,1000,104,947,,,
+abroad,ZWE,,1000,11,1000,123,929,,,
+abroad,ZWE,,1000,12,1000,124,932,,,
+abroad,ZWE,,1000,13,1000,122,942,,,
+abroad,ZWE,,1000,14,1000,158,913,,,
+abroad,ZWE,,1000,15,1000,119,929,,,
+abroad,ZWE,,1000,16,1000,128,923,,,
+abroad,ZWE,,1000,17,1000,111,931,,,
+abroad,ZWE,,1000,18,1000,80,967,,,
+abroad,ZWE,,1000,19,1000,122,929,,,
+abroad,TZA,,1000,0,1000,141,912,,,
+abroad,TZA,,1000,1,1000,117,936,,,
+abroad,TZA,,1000,2,1000,152,895,,,
+abroad,TZA,,1000,3,1000,135,915,,,
+abroad,TZA,,1000,4,1000,150,903,,,
+abroad,TZA,,1000,5,1000,138,914,,,
+abroad,TZA,,1000,6,1000,163,886,,,
+abroad,TZA,,1000,7,1000,135,916,,,
+abroad,TZA,,1000,8,1000,117,926,,,
+abroad,TZA,,1000,9,1000,133,917,,,
+abroad,TZA,,1000,10,1000,159,918,,,
+abroad,TZA,,1000,11,1000,134,906,,,
+abroad,TZA,,1000,12,1000,127,911,,,
+abroad,TZA,,1000,13,1000,107,924,,,
+abroad,TZA,,1000,14,1000,182,864,,,
+abroad,TZA,,1000,15,1000,156,909,,,
+abroad,TZA,,1000,16,1000,157,901,,,
+abroad,TZA,,1000,17,1000,132,923,,,
+abroad,TZA,,1000,18,1000,162,904,,,
+abroad,TZA,,1000,19,1000,81,958,,,
+abroad,ZMB,,1000,0,1000,136,923,,,
+abroad,ZMB,,1000,1,1000,141,928,,,
+abroad,ZMB,,1000,2,1000,174,890,,,
+abroad,ZMB,,1000,3,1000,152,897,,,
+abroad,ZMB,,1000,4,1000,152,892,,,
+abroad,ZMB,,1000,5,1000,170,875,,,
+abroad,ZMB,,1000,6,1000,130,921,,,
+abroad,ZMB,,1000,7,1000,113,935,,,
+abroad,ZMB,,1000,8,1000,133,924,,,
+abroad,ZMB,,1000,9,1000,149,905,,,
+abroad,ZMB,,1000,10,1000,141,911,,,
+abroad,ZMB,,1000,11,1000,134,904,,,
+abroad,ZMB,,1000,12,1000,174,885,,,
+abroad,ZMB,,1000,13,1000,187,868,,,
+abroad,ZMB,,1000,14,1000,159,903,,,
+abroad,ZMB,,1000,15,1000,183,878,,,
+abroad,ZMB,,1000,16,1000,118,933,,,
+abroad,ZMB,,1000,17,1000,152,907,,,
+abroad,ZMB,,1000,18,1000,183,884,,,
+abroad,ZMB,,1000,19,1000,123,924,,,
+abroad,RWA,,1000,0,1000,127,928,,,
+abroad,RWA,,1000,1,1000,166,892,,,
+abroad,RWA,,1000,2,1000,134,917,,,
+abroad,RWA,,1000,3,1000,136,920,,,
+abroad,RWA,,1000,4,1000,124,938,,,
+abroad,RWA,,1000,5,1000,152,925,,,
+abroad,RWA,,1000,6,1000,128,923,,,
+abroad,RWA,,1000,7,1000,148,919,,,
+abroad,RWA,,1000,8,1000,184,882,,,
+abroad,RWA,,1000,9,1000,126,926,,,
+abroad,RWA,,1000,10,1000,137,916,,,
+abroad,RWA,,1000,11,1000,129,936,,,
+abroad,RWA,,1000,12,1000,180,891,,,
+abroad,RWA,,1000,13,1000,146,886,,,
+abroad,RWA,,1000,14,1000,99,935,,,
+abroad,RWA,,1000,15,1000,128,921,,,
+abroad,RWA,,1000,16,1000,159,909,,,
+abroad,RWA,,1000,17,1000,149,907,,,
+abroad,RWA,,1000,18,1000,168,893,,,
+abroad,RWA,,1000,19,1000,155,919,,,
+local,zimbabwe_lacuna,1.0,25%,0,378,47,350,,,
+local,zimbabwe_lacuna,1.0,25%,1,276,47,242,,,
+local,zimbabwe_lacuna,1.0,25%,2,270,47,237,,,
+local,zimbabwe_lacuna,1.0,25%,3,166,47,130,,,
+local,zimbabwe_lacuna,1.0,25%,4,279,47,246,,,
+local,zimbabwe_lacuna,1.0,25%,5,307,47,277,,,
+local,zimbabwe_lacuna,1.0,25%,6,324,47,288,,,
+local,zimbabwe_lacuna,1.0,25%,7,219,47,182,,,
+local,zimbabwe_lacuna,1.0,25%,8,219,47,186,,,
+local,zimbabwe_lacuna,1.0,25%,9,212,47,183,,,
+local,zimbabwe_lacuna,1.0,25%,10,411,47,375,,,
+local,zimbabwe_lacuna,1.0,25%,11,349,47,317,,,
+local,zimbabwe_lacuna,1.0,25%,12,286,47,250,,,
+local,zimbabwe_lacuna,1.0,25%,13,193,47,161,,,
+local,zimbabwe_lacuna,1.0,25%,14,310,47,288,,,
+local,zimbabwe_lacuna,1.0,25%,15,310,47,282,,,
+local,zimbabwe_lacuna,1.0,25%,16,215,47,181,,,
+local,zimbabwe_lacuna,1.0,25%,17,269,47,239,,,
+local,zimbabwe_lacuna,1.0,25%,18,216,47,182,,,
+local,zimbabwe_lacuna,1.0,25%,19,419,47,396,,,
+local,zimbabwe_lacuna,1.0,50%,0,631,94,573,,,
+local,zimbabwe_lacuna,1.0,50%,1,546,94,482,,,
+local,zimbabwe_lacuna,1.0,50%,2,612,94,546,,,
+local,zimbabwe_lacuna,1.0,50%,3,482,94,406,,,
+local,zimbabwe_lacuna,1.0,50%,4,700,94,642,,,
+local,zimbabwe_lacuna,1.0,50%,5,464,94,396,,,
+local,zimbabwe_lacuna,1.0,50%,6,682,94,624,,,
+local,zimbabwe_lacuna,1.0,50%,7,546,94,479,,,
+local,zimbabwe_lacuna,1.0,50%,8,555,94,487,,,
+local,zimbabwe_lacuna,1.0,50%,9,662,94,596,,,
+local,zimbabwe_lacuna,1.0,50%,10,476,94,402,,,
+local,zimbabwe_lacuna,1.0,50%,11,571,94,508,,,
+local,zimbabwe_lacuna,1.0,50%,12,681,94,627,,,
+local,zimbabwe_lacuna,1.0,50%,13,493,94,431,,,
+local,zimbabwe_lacuna,1.0,50%,14,450,94,381,,,
+local,zimbabwe_lacuna,1.0,50%,15,562,94,509,,,
+local,zimbabwe_lacuna,1.0,50%,16,615,94,552,,,
+local,zimbabwe_lacuna,1.0,50%,17,709,94,654,,,
+local,zimbabwe_lacuna,1.0,50%,18,517,94,451,,,
+local,zimbabwe_lacuna,1.0,50%,19,756,94,693,,,
+local,zimbabwe_lacuna,2.0,25%,0,415,50,381,,,
+local,zimbabwe_lacuna,2.0,25%,1,309,50,270,,,
+local,zimbabwe_lacuna,2.0,25%,2,304,50,263,,,
+local,zimbabwe_lacuna,2.0,25%,3,219,50,191,,,
+local,zimbabwe_lacuna,2.0,25%,4,247,50,213,,,
+local,zimbabwe_lacuna,2.0,25%,5,301,50,262,,,
+local,zimbabwe_lacuna,2.0,25%,6,325,50,291,,,
+local,zimbabwe_lacuna,2.0,25%,7,185,50,148,,,
+local,zimbabwe_lacuna,2.0,25%,8,224,50,179,,,
+local,zimbabwe_lacuna,2.0,25%,9,311,50,276,,,
+local,zimbabwe_lacuna,2.0,25%,10,263,50,220,,,
+local,zimbabwe_lacuna,2.0,25%,11,229,50,192,,,
+local,zimbabwe_lacuna,2.0,25%,12,343,50,313,,,
+local,zimbabwe_lacuna,2.0,25%,13,354,50,318,,,
+local,zimbabwe_lacuna,2.0,25%,14,327,50,291,,,
+local,zimbabwe_lacuna,2.0,25%,15,249,50,211,,,
+local,zimbabwe_lacuna,2.0,25%,16,278,50,245,,,
+local,zimbabwe_lacuna,2.0,25%,17,318,50,273,,,
+local,zimbabwe_lacuna,2.0,25%,18,233,50,197,,,
+local,zimbabwe_lacuna,2.0,25%,19,316,50,283,,,
+local,zimbabwe_lacuna,2.0,50%,0,477,100,399,,,
+local,zimbabwe_lacuna,2.0,50%,1,582,100,516,,,
+local,zimbabwe_lacuna,2.0,50%,2,637,100,566,,,
+local,zimbabwe_lacuna,2.0,50%,3,607,100,534,,,
+local,zimbabwe_lacuna,2.0,50%,4,601,100,530,,,
+local,zimbabwe_lacuna,2.0,50%,5,628,100,560,,,
+local,zimbabwe_lacuna,2.0,50%,6,638,100,565,,,
+local,zimbabwe_lacuna,2.0,50%,7,446,100,366,,,
+local,zimbabwe_lacuna,2.0,50%,8,724,100,651,,,
+local,zimbabwe_lacuna,2.0,50%,9,671,100,601,,,
+local,zimbabwe_lacuna,2.0,50%,10,539,100,462,,,
+local,zimbabwe_lacuna,2.0,50%,11,565,100,493,,,
+local,zimbabwe_lacuna,2.0,50%,12,733,100,668,,,
+local,zimbabwe_lacuna,2.0,50%,13,625,100,553,,,
+local,zimbabwe_lacuna,2.0,50%,14,676,100,607,,,
+local,zimbabwe_lacuna,2.0,50%,15,734,100,672,,,
+local,zimbabwe_lacuna,2.0,50%,16,484,100,403,,,
+local,zimbabwe_lacuna,2.0,50%,17,680,100,607,,,
+local,zimbabwe_lacuna,2.0,50%,18,638,100,580,,,
+local,zimbabwe_lacuna,2.0,50%,19,424,100,349,,,
+local,zimbabwe_lacuna,3.0,25%,0,352,46,320,,,
+local,zimbabwe_lacuna,3.0,25%,1,294,46,266,,,
+local,zimbabwe_lacuna,3.0,25%,2,350,46,318,,,
+local,zimbabwe_lacuna,3.0,25%,3,406,46,376,,,
+local,zimbabwe_lacuna,3.0,25%,4,458,46,433,,,
+local,zimbabwe_lacuna,3.0,25%,5,351,46,328,,,
+local,zimbabwe_lacuna,3.0,25%,6,379,46,357,,,
+local,zimbabwe_lacuna,3.0,25%,7,297,46,271,,,
+local,zimbabwe_lacuna,3.0,25%,8,305,46,275,,,
+local,zimbabwe_lacuna,3.0,25%,9,305,46,275,,,
+local,zimbabwe_lacuna,3.0,25%,10,196,46,160,,,
+local,zimbabwe_lacuna,3.0,25%,11,363,46,329,,,
+local,zimbabwe_lacuna,3.0,25%,12,303,46,269,,,
+local,zimbabwe_lacuna,3.0,25%,13,401,46,374,,,
+local,zimbabwe_lacuna,3.0,25%,14,368,46,339,,,
+local,zimbabwe_lacuna,3.0,25%,15,260,46,227,,,
+local,zimbabwe_lacuna,3.0,25%,16,354,46,321,,,
+local,zimbabwe_lacuna,3.0,25%,17,353,46,323,,,
+local,zimbabwe_lacuna,3.0,25%,18,313,46,285,,,
+local,zimbabwe_lacuna,3.0,25%,19,341,46,314,,,
+local,zimbabwe_lacuna,3.0,50%,0,652,91,586,,,
+local,zimbabwe_lacuna,3.0,50%,1,668,91,614,,,
+local,zimbabwe_lacuna,3.0,50%,2,722,91,655,,,
+local,zimbabwe_lacuna,3.0,50%,3,576,91,515,,,
+local,zimbabwe_lacuna,3.0,50%,4,662,91,604,,,
+local,zimbabwe_lacuna,3.0,50%,5,690,91,629,,,
+local,zimbabwe_lacuna,3.0,50%,6,669,91,615,,,
+local,zimbabwe_lacuna,3.0,50%,7,753,91,700,,,
+local,zimbabwe_lacuna,3.0,50%,8,601,91,549,,,
+local,zimbabwe_lacuna,3.0,50%,9,563,91,505,,,
+local,zimbabwe_lacuna,3.0,50%,10,631,91,569,,,
+local,zimbabwe_lacuna,3.0,50%,11,751,91,699,,,
+local,zimbabwe_lacuna,3.0,50%,12,695,91,640,,,
+local,zimbabwe_lacuna,3.0,50%,13,578,91,511,,,
+local,zimbabwe_lacuna,3.0,50%,14,616,91,548,,,
+local,zimbabwe_lacuna,3.0,50%,15,590,91,517,,,
+local,zimbabwe_lacuna,3.0,50%,16,516,91,450,,,
+local,zimbabwe_lacuna,3.0,50%,17,642,91,585,,,
+local,zimbabwe_lacuna,3.0,50%,18,663,91,604,,,
+local,zimbabwe_lacuna,3.0,50%,19,565,91,500,,,
+local,zimbabwe_lacuna,4.0,25%,0,467,50,440,,,
+local,zimbabwe_lacuna,4.0,25%,1,266,50,228,,,
+local,zimbabwe_lacuna,4.0,25%,2,276,50,243,,,
+local,zimbabwe_lacuna,4.0,25%,3,324,50,294,,,
+local,zimbabwe_lacuna,4.0,25%,4,359,50,323,,,
+local,zimbabwe_lacuna,4.0,25%,5,304,50,267,,,
+local,zimbabwe_lacuna,4.0,25%,6,306,50,274,,,
+local,zimbabwe_lacuna,4.0,25%,7,372,50,334,,,
+local,zimbabwe_lacuna,4.0,25%,8,411,50,382,,,
+local,zimbabwe_lacuna,4.0,25%,9,265,50,230,,,
+local,zimbabwe_lacuna,4.0,25%,10,370,50,337,,,
+local,zimbabwe_lacuna,4.0,25%,11,290,50,257,,,
+local,zimbabwe_lacuna,4.0,25%,12,234,50,201,,,
+local,zimbabwe_lacuna,4.0,25%,13,418,50,389,,,
+local,zimbabwe_lacuna,4.0,25%,14,353,50,317,,,
+local,zimbabwe_lacuna,4.0,25%,15,224,50,186,,,
+local,zimbabwe_lacuna,4.0,25%,16,293,50,254,,,
+local,zimbabwe_lacuna,4.0,25%,17,232,50,197,,,
+local,zimbabwe_lacuna,4.0,25%,18,324,50,285,,,
+local,zimbabwe_lacuna,4.0,25%,19,301,50,258,,,
+local,zimbabwe_lacuna,4.0,50%,0,533,100,458,,,
+local,zimbabwe_lacuna,4.0,50%,1,523,100,452,,,
+local,zimbabwe_lacuna,4.0,50%,2,703,100,631,,,
+local,zimbabwe_lacuna,4.0,50%,3,581,100,503,,,
+local,zimbabwe_lacuna,4.0,50%,4,609,100,534,,,
+local,zimbabwe_lacuna,4.0,50%,5,613,100,540,,,
+local,zimbabwe_lacuna,4.0,50%,6,671,100,600,,,
+local,zimbabwe_lacuna,4.0,50%,7,640,100,562,,,
+local,zimbabwe_lacuna,4.0,50%,8,649,100,579,,,
+local,zimbabwe_lacuna,4.0,50%,9,632,100,565,,,
+local,zimbabwe_lacuna,4.0,50%,10,682,100,612,,,
+local,zimbabwe_lacuna,4.0,50%,11,673,100,598,,,
+local,zimbabwe_lacuna,4.0,50%,12,589,100,506,,,
+local,zimbabwe_lacuna,4.0,50%,13,757,100,687,,,
+local,zimbabwe_lacuna,4.0,50%,14,512,100,435,,,
+local,zimbabwe_lacuna,4.0,50%,15,652,100,574,,,
+local,zimbabwe_lacuna,4.0,50%,16,668,100,598,,,
+local,zimbabwe_lacuna,4.0,50%,17,600,100,525,,,
+local,zimbabwe_lacuna,4.0,50%,18,699,100,629,,,
+local,zimbabwe_lacuna,4.0,50%,19,585,100,518,,,
+local,tanzania_oaf,1.0,25%,0,292,30,275,,,
+local,tanzania_oaf,1.0,25%,1,273,30,261,,,
+local,tanzania_oaf,1.0,25%,2,313,30,298,,,
+local,tanzania_oaf,1.0,25%,3,233,30,220,,,
+local,tanzania_oaf,1.0,25%,4,279,30,263,,,
+local,tanzania_oaf,1.0,25%,5,268,30,257,,,
+local,tanzania_oaf,1.0,25%,6,359,30,351,,,
+local,tanzania_oaf,1.0,25%,7,367,30,352,,,
+local,tanzania_oaf,1.0,25%,8,185,30,165,,,
+local,tanzania_oaf,1.0,25%,9,195,30,182,,,
+local,tanzania_oaf,1.0,25%,10,200,30,184,,,
+local,tanzania_oaf,1.0,25%,11,325,30,310,,,
+local,tanzania_oaf,1.0,25%,12,302,30,288,,,
+local,tanzania_oaf,1.0,25%,13,311,30,302,,,
+local,tanzania_oaf,1.0,25%,14,371,30,364,,,
+local,tanzania_oaf,1.0,25%,15,306,30,293,,,
+local,tanzania_oaf,1.0,25%,16,343,30,329,,,
+local,tanzania_oaf,1.0,25%,17,255,30,236,,,
+local,tanzania_oaf,1.0,25%,18,322,30,307,,,
+local,tanzania_oaf,1.0,25%,19,371,30,358,,,
+local,tanzania_oaf,1.0,50%,0,649,61,621,,,
+local,tanzania_oaf,1.0,50%,1,588,61,561,,,
+local,tanzania_oaf,1.0,50%,2,552,61,522,,,
+local,tanzania_oaf,1.0,50%,3,671,61,650,,,
+local,tanzania_oaf,1.0,50%,4,485,61,457,,,
+local,tanzania_oaf,1.0,50%,5,562,61,532,,,
+local,tanzania_oaf,1.0,50%,6,541,61,510,,,
+local,tanzania_oaf,1.0,50%,7,517,61,484,,,
+local,tanzania_oaf,1.0,50%,8,710,61,678,,,
+local,tanzania_oaf,1.0,50%,9,577,61,543,,,
+local,tanzania_oaf,1.0,50%,10,615,61,579,,,
+local,tanzania_oaf,1.0,50%,11,592,61,560,,,
+local,tanzania_oaf,1.0,50%,12,535,61,506,,,
+local,tanzania_oaf,1.0,50%,13,544,61,523,,,
+local,tanzania_oaf,1.0,50%,14,596,61,566,,,
+local,tanzania_oaf,1.0,50%,15,647,61,622,,,
+local,tanzania_oaf,1.0,50%,16,701,61,678,,,
+local,tanzania_oaf,1.0,50%,17,571,61,541,,,
+local,tanzania_oaf,1.0,50%,18,646,61,623,,,
+local,tanzania_oaf,1.0,50%,19,587,61,561,,,
+local,tanzania_oaf,2.0,25%,0,324,30,312,,,
+local,tanzania_oaf,2.0,25%,1,274,30,255,,,
+local,tanzania_oaf,2.0,25%,2,278,30,266,,,
+local,tanzania_oaf,2.0,25%,3,291,30,283,,,
+local,tanzania_oaf,2.0,25%,4,345,30,334,,,
+local,tanzania_oaf,2.0,25%,5,432,30,420,,,
+local,tanzania_oaf,2.0,25%,6,240,30,226,,,
+local,tanzania_oaf,2.0,25%,7,209,30,188,,,
+local,tanzania_oaf,2.0,25%,8,294,30,278,,,
+local,tanzania_oaf,2.0,25%,9,254,30,240,,,
+local,tanzania_oaf,2.0,25%,10,244,30,226,,,
+local,tanzania_oaf,2.0,25%,11,258,30,241,,,
+local,tanzania_oaf,2.0,25%,12,331,30,316,,,
+local,tanzania_oaf,2.0,25%,13,308,30,296,,,
+local,tanzania_oaf,2.0,25%,14,265,30,250,,,
+local,tanzania_oaf,2.0,25%,15,283,30,267,,,
+local,tanzania_oaf,2.0,25%,16,344,30,326,,,
+local,tanzania_oaf,2.0,25%,17,376,30,364,,,
+local,tanzania_oaf,2.0,25%,18,421,30,411,,,
+local,tanzania_oaf,2.0,25%,19,311,30,295,,,
+local,tanzania_oaf,2.0,50%,0,620,60,586,,,
+local,tanzania_oaf,2.0,50%,1,568,60,538,,,
+local,tanzania_oaf,2.0,50%,2,506,60,478,,,
+local,tanzania_oaf,2.0,50%,3,504,60,475,,,
+local,tanzania_oaf,2.0,50%,4,520,60,493,,,
+local,tanzania_oaf,2.0,50%,5,552,60,518,,,
+local,tanzania_oaf,2.0,50%,6,634,60,603,,,
+local,tanzania_oaf,2.0,50%,7,687,60,661,,,
+local,tanzania_oaf,2.0,50%,8,630,60,599,,,
+local,tanzania_oaf,2.0,50%,9,736,60,712,,,
+local,tanzania_oaf,2.0,50%,10,605,60,578,,,
+local,tanzania_oaf,2.0,50%,11,642,60,620,,,
+local,tanzania_oaf,2.0,50%,12,656,60,631,,,
+local,tanzania_oaf,2.0,50%,13,482,60,447,,,
+local,tanzania_oaf,2.0,50%,14,492,60,465,,,
+local,tanzania_oaf,2.0,50%,15,572,60,543,,,
+local,tanzania_oaf,2.0,50%,16,483,60,456,,,
+local,tanzania_oaf,2.0,50%,17,496,60,469,,,
+local,tanzania_oaf,2.0,50%,18,707,60,683,,,
+local,tanzania_oaf,2.0,50%,19,548,60,518,,,
+local,tanzania_oaf,3.0,25%,0,235,30,218,,,
+local,tanzania_oaf,3.0,25%,1,320,30,302,,,
+local,tanzania_oaf,3.0,25%,2,212,30,192,,,
+local,tanzania_oaf,3.0,25%,3,307,30,296,,,
+local,tanzania_oaf,3.0,25%,4,217,30,202,,,
+local,tanzania_oaf,3.0,25%,5,304,30,286,,,
+local,tanzania_oaf,3.0,25%,6,196,30,174,,,
+local,tanzania_oaf,3.0,25%,7,285,30,273,,,
+local,tanzania_oaf,3.0,25%,8,325,30,311,,,
+local,tanzania_oaf,3.0,25%,9,344,30,327,,,
+local,tanzania_oaf,3.0,25%,10,395,30,382,,,
+local,tanzania_oaf,3.0,25%,11,267,30,256,,,
+local,tanzania_oaf,3.0,25%,12,237,30,219,,,
+local,tanzania_oaf,3.0,25%,13,335,30,320,,,
+local,tanzania_oaf,3.0,25%,14,291,30,278,,,
+local,tanzania_oaf,3.0,25%,15,315,30,301,,,
+local,tanzania_oaf,3.0,25%,16,285,30,270,,,
+local,tanzania_oaf,3.0,25%,17,404,30,390,,,
+local,tanzania_oaf,3.0,25%,18,339,30,325,,,
+local,tanzania_oaf,3.0,25%,19,355,30,342,,,
+local,tanzania_oaf,3.0,50%,0,673,60,649,,,
+local,tanzania_oaf,3.0,50%,1,624,60,597,,,
+local,tanzania_oaf,3.0,50%,2,545,60,520,,,
+local,tanzania_oaf,3.0,50%,3,482,60,451,,,
+local,tanzania_oaf,3.0,50%,4,704,60,679,,,
+local,tanzania_oaf,3.0,50%,5,492,60,461,,,
+local,tanzania_oaf,3.0,50%,6,536,60,501,,,
+local,tanzania_oaf,3.0,50%,7,564,60,531,,,
+local,tanzania_oaf,3.0,50%,8,602,60,570,,,
+local,tanzania_oaf,3.0,50%,9,496,60,462,,,
+local,tanzania_oaf,3.0,50%,10,433,60,400,,,
+local,tanzania_oaf,3.0,50%,11,534,60,505,,,
+local,tanzania_oaf,3.0,50%,12,830,60,808,,,
+local,tanzania_oaf,3.0,50%,13,563,60,530,,,
+local,tanzania_oaf,3.0,50%,14,721,60,689,,,
+local,tanzania_oaf,3.0,50%,15,648,60,617,,,
+local,tanzania_oaf,3.0,50%,16,611,60,581,,,
+local,tanzania_oaf,3.0,50%,17,523,60,495,,,
+local,tanzania_oaf,3.0,50%,18,692,60,665,,,
+local,tanzania_oaf,3.0,50%,19,525,60,486,,,
+local,tanzania_oaf,4.0,25%,0,326,30,310,,,
+local,tanzania_oaf,4.0,25%,1,392,30,378,,,
+local,tanzania_oaf,4.0,25%,2,272,30,260,,,
+local,tanzania_oaf,4.0,25%,3,261,30,249,,,
+local,tanzania_oaf,4.0,25%,4,378,30,364,,,
+local,tanzania_oaf,4.0,25%,5,211,30,194,,,
+local,tanzania_oaf,4.0,25%,6,298,30,282,,,
+local,tanzania_oaf,4.0,25%,7,453,30,437,,,
+local,tanzania_oaf,4.0,25%,8,314,30,299,,,
+local,tanzania_oaf,4.0,25%,9,437,30,421,,,
+local,tanzania_oaf,4.0,25%,10,286,30,271,,,
+local,tanzania_oaf,4.0,25%,11,363,30,354,,,
+local,tanzania_oaf,4.0,25%,12,395,30,385,,,
+local,tanzania_oaf,4.0,25%,13,230,30,218,,,
+local,tanzania_oaf,4.0,25%,14,318,30,305,,,
+local,tanzania_oaf,4.0,25%,15,319,30,308,,,
+local,tanzania_oaf,4.0,25%,16,185,30,161,,,
+local,tanzania_oaf,4.0,25%,17,364,30,355,,,
+local,tanzania_oaf,4.0,25%,18,203,30,189,,,
+local,tanzania_oaf,4.0,25%,19,239,30,226,,,
+local,tanzania_oaf,4.0,50%,0,662,59,637,,,
+local,tanzania_oaf,4.0,50%,1,564,59,543,,,
+local,tanzania_oaf,4.0,50%,2,488,59,461,,,
+local,tanzania_oaf,4.0,50%,3,541,59,506,,,
+local,tanzania_oaf,4.0,50%,4,534,59,504,,,
+local,tanzania_oaf,4.0,50%,5,452,59,424,,,
+local,tanzania_oaf,4.0,50%,6,727,59,702,,,
+local,tanzania_oaf,4.0,50%,7,630,59,598,,,
+local,tanzania_oaf,4.0,50%,8,549,59,526,,,
+local,tanzania_oaf,4.0,50%,9,597,59,567,,,
+local,tanzania_oaf,4.0,50%,10,542,59,508,,,
+local,tanzania_oaf,4.0,50%,11,485,59,456,,,
+local,tanzania_oaf,4.0,50%,12,716,59,687,,,
+local,tanzania_oaf,4.0,50%,13,578,59,544,,,
+local,tanzania_oaf,4.0,50%,14,494,59,466,,,
+local,tanzania_oaf,4.0,50%,15,688,59,665,,,
+local,tanzania_oaf,4.0,50%,16,475,59,447,,,
+local,tanzania_oaf,4.0,50%,17,586,59,555,,,
+local,tanzania_oaf,4.0,50%,18,535,59,503,,,
+local,tanzania_oaf,4.0,50%,19,596,59,563,,,
+local,malawi_oaf_2020,1.0,25%,0,277,10,271,,,
+local,malawi_oaf_2020,1.0,25%,1,209,10,200,,,
+local,malawi_oaf_2020,1.0,25%,2,216,10,215,,,
+local,malawi_oaf_2020,1.0,25%,3,313,10,309,,,
+local,malawi_oaf_2020,1.0,25%,4,556,10,551,,,
+local,malawi_oaf_2020,1.0,25%,5,148,10,142,,,
+local,malawi_oaf_2020,1.0,25%,6,312,10,305,,,
+local,malawi_oaf_2020,1.0,25%,7,313,10,311,,,
+local,malawi_oaf_2020,1.0,25%,8,342,10,335,,,
+local,malawi_oaf_2020,1.0,25%,9,99,10,96,,,
+local,malawi_oaf_2020,1.0,25%,10,374,10,368,,,
+local,malawi_oaf_2020,1.0,25%,11,339,10,335,,,
+local,malawi_oaf_2020,1.0,25%,12,302,10,299,,,
+local,malawi_oaf_2020,1.0,25%,13,241,10,240,,,
+local,malawi_oaf_2020,1.0,25%,14,293,10,289,,,
+local,malawi_oaf_2020,1.0,25%,15,171,10,167,,,
+local,malawi_oaf_2020,1.0,25%,16,48,10,40,,,
+local,malawi_oaf_2020,1.0,25%,17,227,10,224,,,
+local,malawi_oaf_2020,1.0,25%,18,355,10,353,,,
+local,malawi_oaf_2020,1.0,25%,19,213,10,210,,,
+local,malawi_oaf_2020,1.0,50%,0,413,19,404,,,
+local,malawi_oaf_2020,1.0,50%,1,420,19,413,,,
+local,malawi_oaf_2020,1.0,50%,2,447,19,441,,,
+local,malawi_oaf_2020,1.0,50%,3,572,19,564,,,
+local,malawi_oaf_2020,1.0,50%,4,755,19,748,,,
+local,malawi_oaf_2020,1.0,50%,5,623,19,618,,,
+local,malawi_oaf_2020,1.0,50%,6,179,19,170,,,
+local,malawi_oaf_2020,1.0,50%,7,374,19,366,,,
+local,malawi_oaf_2020,1.0,50%,8,446,19,435,,,
+local,malawi_oaf_2020,1.0,50%,9,636,19,627,,,
+local,malawi_oaf_2020,1.0,50%,10,713,19,709,,,
+local,malawi_oaf_2020,1.0,50%,11,256,19,250,,,
+local,malawi_oaf_2020,1.0,50%,12,437,19,431,,,
+local,malawi_oaf_2020,1.0,50%,13,598,19,591,,,
+local,malawi_oaf_2020,1.0,50%,14,690,19,685,,,
+local,malawi_oaf_2020,1.0,50%,15,272,19,262,,,
+local,malawi_oaf_2020,1.0,50%,16,374,19,367,,,
+local,malawi_oaf_2020,1.0,50%,17,656,19,646,,,
+local,malawi_oaf_2020,1.0,50%,18,527,19,521,,,
+local,malawi_oaf_2020,1.0,50%,19,780,19,774,,,
+local,malawi_oaf_2020,2.0,25%,0,60,10,55,,,
+local,malawi_oaf_2020,2.0,25%,1,307,10,305,,,
+local,malawi_oaf_2020,2.0,25%,2,522,10,521,,,
+local,malawi_oaf_2020,2.0,25%,3,323,10,320,,,
+local,malawi_oaf_2020,2.0,25%,4,330,10,326,,,
+local,malawi_oaf_2020,2.0,25%,5,336,10,333,,,
+local,malawi_oaf_2020,2.0,25%,6,367,10,363,,,
+local,malawi_oaf_2020,2.0,25%,7,247,10,242,,,
+local,malawi_oaf_2020,2.0,25%,8,253,10,248,,,
+local,malawi_oaf_2020,2.0,25%,9,168,10,162,,,
+local,malawi_oaf_2020,2.0,25%,10,249,10,243,,,
+local,malawi_oaf_2020,2.0,25%,11,242,10,239,,,
+local,malawi_oaf_2020,2.0,25%,12,358,10,353,,,
+local,malawi_oaf_2020,2.0,25%,13,365,10,361,,,
+local,malawi_oaf_2020,2.0,25%,14,210,10,207,,,
+local,malawi_oaf_2020,2.0,25%,15,426,10,422,,,
+local,malawi_oaf_2020,2.0,25%,16,199,10,195,,,
+local,malawi_oaf_2020,2.0,25%,17,243,10,237,,,
+local,malawi_oaf_2020,2.0,25%,18,124,10,121,,,
+local,malawi_oaf_2020,2.0,25%,19,349,10,346,,,
+local,malawi_oaf_2020,2.0,50%,0,487,19,480,,,
+local,malawi_oaf_2020,2.0,50%,1,823,19,818,,,
+local,malawi_oaf_2020,2.0,50%,2,428,19,416,,,
+local,malawi_oaf_2020,2.0,50%,3,565,19,556,,,
+local,malawi_oaf_2020,2.0,50%,4,550,19,545,,,
+local,malawi_oaf_2020,2.0,50%,5,796,19,791,,,
+local,malawi_oaf_2020,2.0,50%,6,686,19,676,,,
+local,malawi_oaf_2020,2.0,50%,7,535,19,528,,,
+local,malawi_oaf_2020,2.0,50%,8,844,19,838,,,
+local,malawi_oaf_2020,2.0,50%,9,786,19,779,,,
+local,malawi_oaf_2020,2.0,50%,10,511,19,506,,,
+local,malawi_oaf_2020,2.0,50%,11,330,19,321,,,
+local,malawi_oaf_2020,2.0,50%,12,680,19,673,,,
+local,malawi_oaf_2020,2.0,50%,13,232,19,225,,,
+local,malawi_oaf_2020,2.0,50%,14,476,19,465,,,
+local,malawi_oaf_2020,2.0,50%,15,390,19,383,,,
+local,malawi_oaf_2020,2.0,50%,16,538,19,532,,,
+local,malawi_oaf_2020,2.0,50%,17,550,19,547,,,
+local,malawi_oaf_2020,2.0,50%,18,705,19,698,,,
+local,malawi_oaf_2020,2.0,50%,19,713,19,705,,,
+local,malawi_oaf_2020,3.0,25%,0,268,10,260,,,
+local,malawi_oaf_2020,3.0,25%,1,248,10,246,,,
+local,malawi_oaf_2020,3.0,25%,2,153,10,148,,,
+local,malawi_oaf_2020,3.0,25%,3,83,10,77,,,
+local,malawi_oaf_2020,3.0,25%,4,444,10,439,,,
+local,malawi_oaf_2020,3.0,25%,5,195,10,188,,,
+local,malawi_oaf_2020,3.0,25%,6,305,10,300,,,
+local,malawi_oaf_2020,3.0,25%,7,111,10,107,,,
+local,malawi_oaf_2020,3.0,25%,8,371,10,367,,,
+local,malawi_oaf_2020,3.0,25%,9,218,10,213,,,
+local,malawi_oaf_2020,3.0,25%,10,364,10,357,,,
+local,malawi_oaf_2020,3.0,25%,11,118,10,112,,,
+local,malawi_oaf_2020,3.0,25%,12,492,10,487,,,
+local,malawi_oaf_2020,3.0,25%,13,198,10,196,,,
+local,malawi_oaf_2020,3.0,25%,14,240,10,237,,,
+local,malawi_oaf_2020,3.0,25%,15,67,10,64,,,
+local,malawi_oaf_2020,3.0,25%,16,250,10,247,,,
+local,malawi_oaf_2020,3.0,25%,17,168,10,162,,,
+local,malawi_oaf_2020,3.0,25%,18,77,10,74,,,
+local,malawi_oaf_2020,3.0,25%,19,212,10,205,,,
+local,malawi_oaf_2020,3.0,50%,0,385,19,374,,,
+local,malawi_oaf_2020,3.0,50%,1,621,19,611,,,
+local,malawi_oaf_2020,3.0,50%,2,478,19,470,,,
+local,malawi_oaf_2020,3.0,50%,3,370,19,360,,,
+local,malawi_oaf_2020,3.0,50%,4,386,19,376,,,
+local,malawi_oaf_2020,3.0,50%,5,410,19,402,,,
+local,malawi_oaf_2020,3.0,50%,6,618,19,608,,,
+local,malawi_oaf_2020,3.0,50%,7,420,19,411,,,
+local,malawi_oaf_2020,3.0,50%,8,396,19,388,,,
+local,malawi_oaf_2020,3.0,50%,9,799,19,793,,,
+local,malawi_oaf_2020,3.0,50%,10,601,19,595,,,
+local,malawi_oaf_2020,3.0,50%,11,507,19,498,,,
+local,malawi_oaf_2020,3.0,50%,12,452,19,446,,,
+local,malawi_oaf_2020,3.0,50%,13,256,19,246,,,
+local,malawi_oaf_2020,3.0,50%,14,593,19,582,,,
+local,malawi_oaf_2020,3.0,50%,15,637,19,629,,,
+local,malawi_oaf_2020,3.0,50%,16,460,19,452,,,
+local,malawi_oaf_2020,3.0,50%,17,630,19,620,,,
+local,malawi_oaf_2020,3.0,50%,18,637,19,632,,,
+local,malawi_oaf_2020,3.0,50%,19,280,19,273,,,
+local,malawi_oaf_2020,4.0,25%,0,573,10,569,,,
+local,malawi_oaf_2020,4.0,25%,1,285,10,282,,,
+local,malawi_oaf_2020,4.0,25%,2,366,10,363,,,
+local,malawi_oaf_2020,4.0,25%,3,308,10,303,,,
+local,malawi_oaf_2020,4.0,25%,4,547,10,543,,,
+local,malawi_oaf_2020,4.0,25%,5,306,10,300,,,
+local,malawi_oaf_2020,4.0,25%,6,262,10,256,,,
+local,malawi_oaf_2020,4.0,25%,7,158,10,152,,,
+local,malawi_oaf_2020,4.0,25%,8,420,10,417,,,
+local,malawi_oaf_2020,4.0,25%,9,361,10,356,,,
+local,malawi_oaf_2020,4.0,25%,10,381,10,374,,,
+local,malawi_oaf_2020,4.0,25%,11,326,10,323,,,
+local,malawi_oaf_2020,4.0,25%,12,247,10,241,,,
+local,malawi_oaf_2020,4.0,25%,13,311,10,305,,,
+local,malawi_oaf_2020,4.0,25%,14,226,10,223,,,
+local,malawi_oaf_2020,4.0,25%,15,200,10,194,,,
+local,malawi_oaf_2020,4.0,25%,16,380,10,376,,,
+local,malawi_oaf_2020,4.0,25%,17,283,10,276,,,
+local,malawi_oaf_2020,4.0,25%,18,190,10,187,,,
+local,malawi_oaf_2020,4.0,25%,19,599,10,596,,,
+local,malawi_oaf_2020,4.0,50%,0,373,20,364,,,
+local,malawi_oaf_2020,4.0,50%,1,331,20,323,,,
+local,malawi_oaf_2020,4.0,50%,2,687,20,677,,,
+local,malawi_oaf_2020,4.0,50%,3,521,20,514,,,
+local,malawi_oaf_2020,4.0,50%,4,637,20,628,,,
+local,malawi_oaf_2020,4.0,50%,5,413,20,404,,,
+local,malawi_oaf_2020,4.0,50%,6,623,20,614,,,
+local,malawi_oaf_2020,4.0,50%,7,620,20,613,,,
+local,malawi_oaf_2020,4.0,50%,8,567,20,560,,,
+local,malawi_oaf_2020,4.0,50%,9,564,20,555,,,
+local,malawi_oaf_2020,4.0,50%,10,489,20,478,,,
+local,malawi_oaf_2020,4.0,50%,11,616,20,610,,,
+local,malawi_oaf_2020,4.0,50%,12,907,20,900,,,
+local,malawi_oaf_2020,4.0,50%,13,712,20,703,,,
+local,malawi_oaf_2020,4.0,50%,14,767,20,759,,,
+local,malawi_oaf_2020,4.0,50%,15,591,20,582,,,
+local,malawi_oaf_2020,4.0,50%,16,581,20,570,,,
+local,malawi_oaf_2020,4.0,50%,17,538,20,531,,,
+local,malawi_oaf_2020,4.0,50%,18,448,20,441,,,
+local,malawi_oaf_2020,4.0,50%,19,298,20,289,,,
+matched,zambia_oaf,1.0,local n,0,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,1,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,2,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,3,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,4,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,5,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,6,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,7,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,8,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,9,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,10,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,11,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,12,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,13,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,14,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,15,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,16,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,17,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,18,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,1.0,local n,19,777,118,694,777.0,118.0,694.0
+matched,zambia_oaf,2.0,local n,0,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,1,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,2,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,3,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,4,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,5,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,6,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,7,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,8,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,9,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,10,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,11,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,12,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,13,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,14,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,15,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,16,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,17,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,18,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,2.0,local n,19,778,114,707,778.0,114.0,707.0
+matched,zambia_oaf,3.0,local n,0,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,1,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,2,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,3,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,4,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,5,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,6,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,7,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,8,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,9,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,10,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,11,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,12,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,13,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,14,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,15,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,16,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,17,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,18,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,3.0,local n,19,778,116,698,778.0,116.0,698.0
+matched,zambia_oaf,4.0,local n,0,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,1,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,2,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,3,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,4,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,5,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,6,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,7,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,8,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,9,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,10,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,11,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,12,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,13,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,14,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,15,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,16,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,17,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,18,778,111,700,778.0,111.0,700.0
+matched,zambia_oaf,4.0,local n,19,778,111,700,778.0,111.0,700.0
+matched,rwanda_oaf,1.0,local n,0,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,1,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,2,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,3,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,4,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,5,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,6,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,7,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,8,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,9,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,10,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,11,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,12,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,13,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,14,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,15,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,16,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,17,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,18,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,1.0,local n,19,750,189,603,750.0,189.0,603.0
+matched,rwanda_oaf,2.0,local n,0,750,186,610,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,1,750,187,610,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,2,750,187,609,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,3,750,187,607,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,4,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,5,750,187,607,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,6,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,7,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,8,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,9,750,187,610,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,10,750,186,610,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,11,750,187,609,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,12,750,186,610,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,13,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,14,750,187,609,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,15,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,16,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,17,750,187,610,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,18,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,2.0,local n,19,750,188,608,750.0,187.0,609.0
+matched,rwanda_oaf,3.0,local n,0,750,189,607,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,1,750,189,607,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,2,750,189,607,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,3,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,4,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,5,750,188,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,6,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,7,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,8,750,188,608,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,9,750,188,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,10,750,189,607,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,11,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,12,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,13,750,188,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,14,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,15,750,187,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,16,750,189,607,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,17,750,188,608,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,18,750,188,609,750.0,188.0,608.0
+matched,rwanda_oaf,3.0,local n,19,750,189,607,750.0,188.0,608.0
+matched,rwanda_oaf,4.0,local n,0,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,1,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,2,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,3,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,4,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,5,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,6,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,7,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,8,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,9,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,10,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,11,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,12,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,13,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,14,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,15,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,16,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,17,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,18,750,183,610,750.0,183.0,610.0
+matched,rwanda_oaf,4.0,local n,19,750,183,610,750.0,183.0,610.0
+local,zambia_oaf,1.0,25%,0,213,30,184,,,
+local,zambia_oaf,1.0,25%,1,209,30,187,,,
+local,zambia_oaf,1.0,25%,2,279,30,259,,,
+local,zambia_oaf,1.0,25%,3,187,30,170,,,
+local,zambia_oaf,1.0,25%,4,189,30,168,,,
+local,zambia_oaf,1.0,25%,5,125,30,100,,,
+local,zambia_oaf,1.0,25%,6,198,30,176,,,
+local,zambia_oaf,1.0,25%,7,218,30,193,,,
+local,zambia_oaf,1.0,25%,8,219,30,200,,,
+local,zambia_oaf,1.0,25%,9,273,30,253,,,
+local,zambia_oaf,1.0,25%,10,227,30,210,,,
+local,zambia_oaf,1.0,25%,11,153,30,133,,,
+local,zambia_oaf,1.0,25%,12,210,30,187,,,
+local,zambia_oaf,1.0,25%,13,165,30,141,,,
+local,zambia_oaf,1.0,25%,14,205,30,181,,,
+local,zambia_oaf,1.0,25%,15,144,30,120,,,
+local,zambia_oaf,1.0,25%,16,256,30,236,,,
+local,zambia_oaf,1.0,25%,17,196,30,179,,,
+local,zambia_oaf,1.0,25%,18,199,30,180,,,
+local,zambia_oaf,1.0,25%,19,84,30,56,,,
+local,zambia_oaf,1.0,50%,0,364,59,324,,,
+local,zambia_oaf,1.0,50%,1,374,59,334,,,
+local,zambia_oaf,1.0,50%,2,446,59,402,,,
+local,zambia_oaf,1.0,50%,3,365,59,325,,,
+local,zambia_oaf,1.0,50%,4,407,59,370,,,
+local,zambia_oaf,1.0,50%,5,339,59,298,,,
+local,zambia_oaf,1.0,50%,6,320,59,273,,,
+local,zambia_oaf,1.0,50%,7,309,59,267,,,
+local,zambia_oaf,1.0,50%,8,383,59,340,,,
+local,zambia_oaf,1.0,50%,9,360,59,317,,,
+local,zambia_oaf,1.0,50%,10,379,59,337,,,
+local,zambia_oaf,1.0,50%,11,429,59,388,,,
+local,zambia_oaf,1.0,50%,12,426,59,381,,,
+local,zambia_oaf,1.0,50%,13,365,59,328,,,
+local,zambia_oaf,1.0,50%,14,388,59,344,,,
+local,zambia_oaf,1.0,50%,15,414,59,371,,,
+local,zambia_oaf,1.0,50%,16,295,59,253,,,
+local,zambia_oaf,1.0,50%,17,379,59,334,,,
+local,zambia_oaf,1.0,50%,18,402,59,355,,,
+local,zambia_oaf,1.0,50%,19,355,59,317,,,
+local,zambia_oaf,2.0,25%,0,139,28,119,,,
+local,zambia_oaf,2.0,25%,1,162,28,146,,,
+local,zambia_oaf,2.0,25%,2,151,28,131,,,
+local,zambia_oaf,2.0,25%,3,147,28,128,,,
+local,zambia_oaf,2.0,25%,4,129,28,107,,,
+local,zambia_oaf,2.0,25%,5,235,28,221,,,
+local,zambia_oaf,2.0,25%,6,188,28,176,,,
+local,zambia_oaf,2.0,25%,7,183,28,168,,,
+local,zambia_oaf,2.0,25%,8,209,28,197,,,
+local,zambia_oaf,2.0,25%,9,191,28,177,,,
+local,zambia_oaf,2.0,25%,10,248,28,232,,,
+local,zambia_oaf,2.0,25%,11,197,28,184,,,
+local,zambia_oaf,2.0,25%,12,183,28,166,,,
+local,zambia_oaf,2.0,25%,13,160,28,141,,,
+local,zambia_oaf,2.0,25%,14,196,28,179,,,
+local,zambia_oaf,2.0,25%,15,183,28,167,,,
+local,zambia_oaf,2.0,25%,16,199,28,178,,,
+local,zambia_oaf,2.0,25%,17,125,28,107,,,
+local,zambia_oaf,2.0,25%,18,278,28,263,,,
+local,zambia_oaf,2.0,25%,19,235,28,222,,,
+local,zambia_oaf,2.0,50%,0,364,57,322,,,
+local,zambia_oaf,2.0,50%,1,357,57,318,,,
+local,zambia_oaf,2.0,50%,2,467,57,433,,,
+local,zambia_oaf,2.0,50%,3,371,57,332,,,
+local,zambia_oaf,2.0,50%,4,475,57,443,,,
+local,zambia_oaf,2.0,50%,5,297,57,265,,,
+local,zambia_oaf,2.0,50%,6,426,57,386,,,
+local,zambia_oaf,2.0,50%,7,329,57,287,,,
+local,zambia_oaf,2.0,50%,8,392,57,349,,,
+local,zambia_oaf,2.0,50%,9,366,57,334,,,
+local,zambia_oaf,2.0,50%,10,400,57,366,,,
+local,zambia_oaf,2.0,50%,11,406,57,376,,,
+local,zambia_oaf,2.0,50%,12,390,57,355,,,
+local,zambia_oaf,2.0,50%,13,329,57,299,,,
+local,zambia_oaf,2.0,50%,14,419,57,384,,,
+local,zambia_oaf,2.0,50%,15,380,57,345,,,
+local,zambia_oaf,2.0,50%,16,299,57,259,,,
+local,zambia_oaf,2.0,50%,17,373,57,337,,,
+local,zambia_oaf,2.0,50%,18,473,57,438,,,
+local,zambia_oaf,2.0,50%,19,336,57,301,,,
+local,zambia_oaf,3.0,25%,0,235,29,215,,,
+local,zambia_oaf,3.0,25%,1,96,29,71,,,
+local,zambia_oaf,3.0,25%,2,254,29,237,,,
+local,zambia_oaf,3.0,25%,3,206,29,186,,,
+local,zambia_oaf,3.0,25%,4,109,29,88,,,
+local,zambia_oaf,3.0,25%,5,238,29,220,,,
+local,zambia_oaf,3.0,25%,6,130,29,108,,,
+local,zambia_oaf,3.0,25%,7,262,29,246,,,
+local,zambia_oaf,3.0,25%,8,211,29,194,,,
+local,zambia_oaf,3.0,25%,9,204,29,180,,,
+local,zambia_oaf,3.0,25%,10,209,29,189,,,
+local,zambia_oaf,3.0,25%,11,243,29,224,,,
+local,zambia_oaf,3.0,25%,12,200,29,173,,,
+local,zambia_oaf,3.0,25%,13,307,29,293,,,
+local,zambia_oaf,3.0,25%,14,227,29,215,,,
+local,zambia_oaf,3.0,25%,15,200,29,179,,,
+local,zambia_oaf,3.0,25%,16,208,29,185,,,
+local,zambia_oaf,3.0,25%,17,123,29,102,,,
+local,zambia_oaf,3.0,25%,18,161,29,139,,,
+local,zambia_oaf,3.0,25%,19,140,29,113,,,
+local,zambia_oaf,3.0,50%,0,405,58,366,,,
+local,zambia_oaf,3.0,50%,1,401,58,355,,,
+local,zambia_oaf,3.0,50%,2,419,58,376,,,
+local,zambia_oaf,3.0,50%,3,514,58,479,,,
+local,zambia_oaf,3.0,50%,4,383,58,346,,,
+local,zambia_oaf,3.0,50%,5,398,58,354,,,
+local,zambia_oaf,3.0,50%,6,478,58,443,,,
+local,zambia_oaf,3.0,50%,7,507,58,470,,,
+local,zambia_oaf,3.0,50%,8,495,58,457,,,
+local,zambia_oaf,3.0,50%,9,438,58,399,,,
+local,zambia_oaf,3.0,50%,10,422,58,384,,,
+local,zambia_oaf,3.0,50%,11,478,58,439,,,
+local,zambia_oaf,3.0,50%,12,326,58,284,,,
+local,zambia_oaf,3.0,50%,13,313,58,262,,,
+local,zambia_oaf,3.0,50%,14,278,58,235,,,
+local,zambia_oaf,3.0,50%,15,318,58,272,,,
+local,zambia_oaf,3.0,50%,16,313,58,268,,,
+local,zambia_oaf,3.0,50%,17,382,58,335,,,
+local,zambia_oaf,3.0,50%,18,292,58,245,,,
+local,zambia_oaf,3.0,50%,19,406,58,373,,,
+local,zambia_oaf,4.0,25%,0,314,28,295,,,
+local,zambia_oaf,4.0,25%,1,283,28,265,,,
+local,zambia_oaf,4.0,25%,2,162,28,141,,,
+local,zambia_oaf,4.0,25%,3,243,28,223,,,
+local,zambia_oaf,4.0,25%,4,166,28,145,,,
+local,zambia_oaf,4.0,25%,5,146,28,127,,,
+local,zambia_oaf,4.0,25%,6,296,28,280,,,
+local,zambia_oaf,4.0,25%,7,144,28,122,,,
+local,zambia_oaf,4.0,25%,8,154,28,132,,,
+local,zambia_oaf,4.0,25%,9,173,28,148,,,
+local,zambia_oaf,4.0,25%,10,260,28,246,,,
+local,zambia_oaf,4.0,25%,11,166,28,147,,,
+local,zambia_oaf,4.0,25%,12,290,28,272,,,
+local,zambia_oaf,4.0,25%,13,142,28,124,,,
+local,zambia_oaf,4.0,25%,14,301,28,281,,,
+local,zambia_oaf,4.0,25%,15,147,28,126,,,
+local,zambia_oaf,4.0,25%,16,107,28,85,,,
+local,zambia_oaf,4.0,25%,17,119,28,92,,,
+local,zambia_oaf,4.0,25%,18,133,28,115,,,
+local,zambia_oaf,4.0,25%,19,136,28,112,,,
+local,zambia_oaf,4.0,50%,0,365,56,319,,,
+local,zambia_oaf,4.0,50%,1,298,56,251,,,
+local,zambia_oaf,4.0,50%,2,457,56,420,,,
+local,zambia_oaf,4.0,50%,3,487,56,448,,,
+local,zambia_oaf,4.0,50%,4,400,56,355,,,
+local,zambia_oaf,4.0,50%,5,301,56,262,,,
+local,zambia_oaf,4.0,50%,6,507,56,471,,,
+local,zambia_oaf,4.0,50%,7,310,56,271,,,
+local,zambia_oaf,4.0,50%,8,445,56,415,,,
+local,zambia_oaf,4.0,50%,9,276,56,231,,,
+local,zambia_oaf,4.0,50%,10,414,56,378,,,
+local,zambia_oaf,4.0,50%,11,427,56,385,,,
+local,zambia_oaf,4.0,50%,12,275,56,240,,,
+local,zambia_oaf,4.0,50%,13,338,56,298,,,
+local,zambia_oaf,4.0,50%,14,410,56,375,,,
+local,zambia_oaf,4.0,50%,15,493,56,449,,,
+local,zambia_oaf,4.0,50%,16,357,56,319,,,
+local,zambia_oaf,4.0,50%,17,455,56,417,,,
+local,zambia_oaf,4.0,50%,18,461,56,420,,,
+local,zambia_oaf,4.0,50%,19,508,56,472,,,
+local,rwanda_oaf,1.0,25%,0,200,47,165,,,
+local,rwanda_oaf,1.0,25%,1,164,47,123,,,
+local,rwanda_oaf,1.0,25%,2,153,47,119,,,
+local,rwanda_oaf,1.0,25%,3,228,47,187,,,
+local,rwanda_oaf,1.0,25%,4,154,47,114,,,
+local,rwanda_oaf,1.0,25%,5,212,47,176,,,
+local,rwanda_oaf,1.0,25%,6,122,47,71,,,
+local,rwanda_oaf,1.0,25%,7,225,47,184,,,
+local,rwanda_oaf,1.0,25%,8,201,47,165,,,
+local,rwanda_oaf,1.0,25%,9,234,47,196,,,
+local,rwanda_oaf,1.0,25%,10,211,47,181,,,
+local,rwanda_oaf,1.0,25%,11,170,47,126,,,
+local,rwanda_oaf,1.0,25%,12,221,47,179,,,
+local,rwanda_oaf,1.0,25%,13,179,47,147,,,
+local,rwanda_oaf,1.0,25%,14,300,47,271,,,
+local,rwanda_oaf,1.0,25%,15,150,47,110,,,
+local,rwanda_oaf,1.0,25%,16,134,47,96,,,
+local,rwanda_oaf,1.0,25%,17,135,47,94,,,
+local,rwanda_oaf,1.0,25%,18,207,47,171,,,
+local,rwanda_oaf,1.0,25%,19,194,47,163,,,
+local,rwanda_oaf,1.0,50%,0,395,94,322,,,
+local,rwanda_oaf,1.0,50%,1,276,94,194,,,
+local,rwanda_oaf,1.0,50%,2,423,94,355,,,
+local,rwanda_oaf,1.0,50%,3,379,94,314,,,
+local,rwanda_oaf,1.0,50%,4,399,94,325,,,
+local,rwanda_oaf,1.0,50%,5,385,94,307,,,
+local,rwanda_oaf,1.0,50%,6,394,94,315,,,
+local,rwanda_oaf,1.0,50%,7,377,94,318,,,
+local,rwanda_oaf,1.0,50%,8,390,94,329,,,
+local,rwanda_oaf,1.0,50%,9,415,94,335,,,
+local,rwanda_oaf,1.0,50%,10,303,94,226,,,
+local,rwanda_oaf,1.0,50%,11,324,94,250,,,
+local,rwanda_oaf,1.0,50%,12,371,94,304,,,
+local,rwanda_oaf,1.0,50%,13,361,94,284,,,
+local,rwanda_oaf,1.0,50%,14,397,94,326,,,
+local,rwanda_oaf,1.0,50%,15,404,94,344,,,
+local,rwanda_oaf,1.0,50%,16,335,94,260,,,
+local,rwanda_oaf,1.0,50%,17,395,94,325,,,
+local,rwanda_oaf,1.0,50%,18,352,94,280,,,
+local,rwanda_oaf,1.0,50%,19,391,94,323,,,
+local,rwanda_oaf,2.0,25%,0,156,47,120,,,
+local,rwanda_oaf,2.0,25%,1,202,47,163,,,
+local,rwanda_oaf,2.0,25%,2,207,47,171,,,
+local,rwanda_oaf,2.0,25%,3,192,47,151,,,
+local,rwanda_oaf,2.0,25%,4,152,47,113,,,
+local,rwanda_oaf,2.0,25%,5,120,47,76,,,
+local,rwanda_oaf,2.0,25%,6,203,47,166,,,
+local,rwanda_oaf,2.0,25%,7,184,47,147,,,
+local,rwanda_oaf,2.0,25%,8,163,47,127,,,
+local,rwanda_oaf,2.0,25%,9,219,47,180,,,
+local,rwanda_oaf,2.0,25%,10,168,47,133,,,
+local,rwanda_oaf,2.0,25%,11,186,47,149,,,
+local,rwanda_oaf,2.0,25%,12,245,47,213,,,
+local,rwanda_oaf,2.0,25%,13,229,47,197,,,
+local,rwanda_oaf,2.0,25%,14,168,47,131,,,
+local,rwanda_oaf,2.0,25%,15,162,47,122,,,
+local,rwanda_oaf,2.0,25%,16,202,47,172,,,
+local,rwanda_oaf,2.0,25%,17,124,47,82,,,
+local,rwanda_oaf,2.0,25%,18,183,47,148,,,
+local,rwanda_oaf,2.0,25%,19,180,47,144,,,
+local,rwanda_oaf,2.0,50%,0,403,94,328,,,
+local,rwanda_oaf,2.0,50%,1,401,94,317,,,
+local,rwanda_oaf,2.0,50%,2,485,94,422,,,
+local,rwanda_oaf,2.0,50%,3,278,94,196,,,
+local,rwanda_oaf,2.0,50%,4,362,94,294,,,
+local,rwanda_oaf,2.0,50%,5,372,94,302,,,
+local,rwanda_oaf,2.0,50%,6,348,94,278,,,
+local,rwanda_oaf,2.0,50%,7,403,94,338,,,
+local,rwanda_oaf,2.0,50%,8,383,94,315,,,
+local,rwanda_oaf,2.0,50%,9,372,94,301,,,
+local,rwanda_oaf,2.0,50%,10,448,94,380,,,
+local,rwanda_oaf,2.0,50%,11,476,94,409,,,
+local,rwanda_oaf,2.0,50%,12,349,94,275,,,
+local,rwanda_oaf,2.0,50%,13,381,94,320,,,
+local,rwanda_oaf,2.0,50%,14,366,94,298,,,
+local,rwanda_oaf,2.0,50%,15,363,94,286,,,
+local,rwanda_oaf,2.0,50%,16,477,94,407,,,
+local,rwanda_oaf,2.0,50%,17,432,94,368,,,
+local,rwanda_oaf,2.0,50%,18,359,94,286,,,
+local,rwanda_oaf,2.0,50%,19,420,94,340,,,
+local,rwanda_oaf,3.0,25%,0,160,47,123,,,
+local,rwanda_oaf,3.0,25%,1,127,47,89,,,
+local,rwanda_oaf,3.0,25%,2,164,47,128,,,
+local,rwanda_oaf,3.0,25%,3,179,47,147,,,
+local,rwanda_oaf,3.0,25%,4,248,47,216,,,
+local,rwanda_oaf,3.0,25%,5,164,47,128,,,
+local,rwanda_oaf,3.0,25%,6,172,47,140,,,
+local,rwanda_oaf,3.0,25%,7,205,47,170,,,
+local,rwanda_oaf,3.0,25%,8,171,47,131,,,
+local,rwanda_oaf,3.0,25%,9,129,47,90,,,
+local,rwanda_oaf,3.0,25%,10,127,47,86,,,
+local,rwanda_oaf,3.0,25%,11,186,47,147,,,
+local,rwanda_oaf,3.0,25%,12,146,47,114,,,
+local,rwanda_oaf,3.0,25%,13,199,47,172,,,
+local,rwanda_oaf,3.0,25%,14,125,47,89,,,
+local,rwanda_oaf,3.0,25%,15,262,47,229,,,
+local,rwanda_oaf,3.0,25%,16,126,47,91,,,
+local,rwanda_oaf,3.0,25%,17,189,47,157,,,
+local,rwanda_oaf,3.0,25%,18,146,47,110,,,
+local,rwanda_oaf,3.0,25%,19,182,47,142,,,
+local,rwanda_oaf,3.0,50%,0,345,94,279,,,
+local,rwanda_oaf,3.0,50%,1,417,94,343,,,
+local,rwanda_oaf,3.0,50%,2,406,94,343,,,
+local,rwanda_oaf,3.0,50%,3,363,94,284,,,
+local,rwanda_oaf,3.0,50%,4,371,94,298,,,
+local,rwanda_oaf,3.0,50%,5,353,94,288,,,
+local,rwanda_oaf,3.0,50%,6,385,94,321,,,
+local,rwanda_oaf,3.0,50%,7,403,94,337,,,
+local,rwanda_oaf,3.0,50%,8,377,94,312,,,
+local,rwanda_oaf,3.0,50%,9,450,94,390,,,
+local,rwanda_oaf,3.0,50%,10,341,94,268,,,
+local,rwanda_oaf,3.0,50%,11,469,94,401,,,
+local,rwanda_oaf,3.0,50%,12,374,94,307,,,
+local,rwanda_oaf,3.0,50%,13,360,94,284,,,
+local,rwanda_oaf,3.0,50%,14,415,94,353,,,
+local,rwanda_oaf,3.0,50%,15,347,94,272,,,
+local,rwanda_oaf,3.0,50%,16,427,94,360,,,
+local,rwanda_oaf,3.0,50%,17,291,94,216,,,
+local,rwanda_oaf,3.0,50%,18,421,94,348,,,
+local,rwanda_oaf,3.0,50%,19,386,94,316,,,
+local,rwanda_oaf,4.0,25%,0,145,46,109,,,
+local,rwanda_oaf,4.0,25%,1,212,46,172,,,
+local,rwanda_oaf,4.0,25%,2,162,46,121,,,
+local,rwanda_oaf,4.0,25%,3,218,46,182,,,
+local,rwanda_oaf,4.0,25%,4,199,46,157,,,
+local,rwanda_oaf,4.0,25%,5,179,46,138,,,
+local,rwanda_oaf,4.0,25%,6,228,46,193,,,
+local,rwanda_oaf,4.0,25%,7,315,46,282,,,
+local,rwanda_oaf,4.0,25%,8,247,46,209,,,
+local,rwanda_oaf,4.0,25%,9,177,46,143,,,
+local,rwanda_oaf,4.0,25%,10,196,46,167,,,
+local,rwanda_oaf,4.0,25%,11,183,46,142,,,
+local,rwanda_oaf,4.0,25%,12,216,46,179,,,
+local,rwanda_oaf,4.0,25%,13,254,46,218,,,
+local,rwanda_oaf,4.0,25%,14,161,46,124,,,
+local,rwanda_oaf,4.0,25%,15,188,46,153,,,
+local,rwanda_oaf,4.0,25%,16,172,46,139,,,
+local,rwanda_oaf,4.0,25%,17,194,46,152,,,
+local,rwanda_oaf,4.0,25%,18,144,46,109,,,
+local,rwanda_oaf,4.0,25%,19,195,46,162,,,
+local,rwanda_oaf,4.0,50%,0,364,92,289,,,
+local,rwanda_oaf,4.0,50%,1,414,92,346,,,
+local,rwanda_oaf,4.0,50%,2,435,92,363,,,
+local,rwanda_oaf,4.0,50%,3,456,92,386,,,
+local,rwanda_oaf,4.0,50%,4,423,92,356,,,
+local,rwanda_oaf,4.0,50%,5,439,92,378,,,
+local,rwanda_oaf,4.0,50%,6,405,92,343,,,
+local,rwanda_oaf,4.0,50%,7,362,92,298,,,
+local,rwanda_oaf,4.0,50%,8,364,92,298,,,
+local,rwanda_oaf,4.0,50%,9,359,92,285,,,
+local,rwanda_oaf,4.0,50%,10,335,92,266,,,
+local,rwanda_oaf,4.0,50%,11,360,92,289,,,
+local,rwanda_oaf,4.0,50%,12,388,92,323,,,
+local,rwanda_oaf,4.0,50%,13,324,92,254,,,
+local,rwanda_oaf,4.0,50%,14,293,92,212,,,
+local,rwanda_oaf,4.0,50%,15,410,92,346,,,
+local,rwanda_oaf,4.0,50%,16,491,92,430,,,
+local,rwanda_oaf,4.0,50%,17,457,92,390,,,
+local,rwanda_oaf,4.0,50%,18,325,92,256,,,
+local,rwanda_oaf,4.0,50%,19,282,92,201,,,
+abroad,KEN,,500,0,500,121,411,,,
+abroad,KEN,,500,1,500,95,430,,,
+abroad,KEN,,500,2,500,102,435,,,
+abroad,KEN,,500,3,500,94,422,,,
+abroad,KEN,,500,4,500,90,416,,,
+abroad,KEN,,500,5,500,92,438,,,
+abroad,KEN,,500,6,500,86,428,,,
+abroad,KEN,,500,7,500,66,457,,,
+abroad,KEN,,500,8,500,100,430,,,
+abroad,KEN,,500,9,500,127,407,,,
+abroad,KEN,,500,10,500,74,453,,,
+abroad,KEN,,500,11,500,75,432,,,
+abroad,KEN,,500,12,500,92,439,,,
+abroad,KEN,,500,13,500,138,402,,,
+abroad,KEN,,500,14,500,83,444,,,
+abroad,KEN,,500,15,500,80,435,,,
+abroad,KEN,,500,16,500,92,428,,,
+abroad,KEN,,500,17,500,111,420,,,
+abroad,KEN,,500,18,500,83,441,,,
+abroad,KEN,,500,19,500,83,443,,,
+abroad,MWI,,500,0,500,66,474,,,
+abroad,MWI,,500,1,500,67,459,,,
+abroad,MWI,,500,2,500,61,466,,,
+abroad,MWI,,500,3,500,76,451,,,
+abroad,MWI,,500,4,500,42,481,,,
+abroad,MWI,,500,5,500,66,461,,,
+abroad,MWI,,500,6,500,74,451,,,
+abroad,MWI,,500,7,500,83,444,,,
+abroad,MWI,,500,8,500,59,464,,,
+abroad,MWI,,500,9,500,87,453,,,
+abroad,MWI,,500,10,500,85,448,,,
+abroad,MWI,,500,11,500,59,463,,,
+abroad,MWI,,500,12,500,98,431,,,
+abroad,MWI,,500,13,500,91,443,,,
+abroad,MWI,,500,14,500,77,452,,,
+abroad,MWI,,500,15,500,69,459,,,
+abroad,MWI,,500,16,500,73,451,,,
+abroad,MWI,,500,17,500,70,454,,,
+abroad,MWI,,500,18,500,90,448,,,
+abroad,MWI,,500,19,500,54,469,,,
+abroad,ZWE,,500,0,500,82,463,,,
+abroad,ZWE,,500,1,500,75,459,,,
+abroad,ZWE,,500,2,500,60,468,,,
+abroad,ZWE,,500,3,500,56,467,,,
+abroad,ZWE,,500,4,500,84,439,,,
+abroad,ZWE,,500,5,500,84,452,,,
+abroad,ZWE,,500,6,500,29,489,,,
+abroad,ZWE,,500,7,500,73,457,,,
+abroad,ZWE,,500,8,500,75,452,,,
+abroad,ZWE,,500,9,500,38,477,,,
+abroad,ZWE,,500,10,500,77,454,,,
+abroad,ZWE,,500,11,500,54,480,,,
+abroad,ZWE,,500,12,500,67,458,,,
+abroad,ZWE,,500,13,500,58,476,,,
+abroad,ZWE,,500,14,500,56,473,,,
+abroad,ZWE,,500,15,500,76,459,,,
+abroad,ZWE,,500,16,500,61,463,,,
+abroad,ZWE,,500,17,500,14,493,,,
+abroad,ZWE,,500,18,500,39,478,,,
+abroad,ZWE,,500,19,500,88,445,,,
+abroad,TZA,,500,0,500,82,449,,,
+abroad,TZA,,500,1,500,62,464,,,
+abroad,TZA,,500,2,500,88,451,,,
+abroad,TZA,,500,3,500,60,462,,,
+abroad,TZA,,500,4,500,73,451,,,
+abroad,TZA,,500,5,500,93,443,,,
+abroad,TZA,,500,6,500,73,453,,,
+abroad,TZA,,500,7,500,101,438,,,
+abroad,TZA,,500,8,500,58,465,,,
+abroad,TZA,,500,9,500,85,449,,,
+abroad,TZA,,500,10,500,72,444,,,
+abroad,TZA,,500,11,500,80,450,,,
+abroad,TZA,,500,12,500,42,482,,,
+abroad,TZA,,500,13,500,99,436,,,
+abroad,TZA,,500,14,500,23,492,,,
+abroad,TZA,,500,15,500,87,450,,,
+abroad,TZA,,500,16,500,68,449,,,
+abroad,TZA,,500,17,500,108,433,,,
+abroad,TZA,,500,18,500,80,450,,,
+abroad,TZA,,500,19,500,85,444,,,
+abroad,ZMB,,500,0,500,59,456,,,
+abroad,ZMB,,500,1,500,78,442,,,
+abroad,ZMB,,500,2,500,111,433,,,
+abroad,ZMB,,500,3,500,67,468,,,
+abroad,ZMB,,500,4,500,89,440,,,
+abroad,ZMB,,500,5,500,89,443,,,
+abroad,ZMB,,500,6,500,74,444,,,
+abroad,ZMB,,500,7,500,85,440,,,
+abroad,ZMB,,500,8,500,61,466,,,
+abroad,ZMB,,500,9,500,104,433,,,
+abroad,ZMB,,500,10,500,82,458,,,
+abroad,ZMB,,500,11,500,77,455,,,
+abroad,ZMB,,500,12,500,91,449,,,
+abroad,ZMB,,500,13,500,59,462,,,
+abroad,ZMB,,500,14,500,63,461,,,
+abroad,ZMB,,500,15,500,76,462,,,
+abroad,ZMB,,500,16,500,69,454,,,
+abroad,ZMB,,500,17,500,81,451,,,
+abroad,ZMB,,500,18,500,67,465,,,
+abroad,ZMB,,500,19,500,56,467,,,
+abroad,RWA,,500,0,500,55,465,,,
+abroad,RWA,,500,1,500,64,465,,,
+abroad,RWA,,500,2,500,77,444,,,
+abroad,RWA,,500,3,500,77,453,,,
+abroad,RWA,,500,4,500,46,473,,,
+abroad,RWA,,500,5,500,81,456,,,
+abroad,RWA,,500,6,500,88,452,,,
+abroad,RWA,,500,7,500,72,465,,,
+abroad,RWA,,500,8,500,93,440,,,
+abroad,RWA,,500,9,500,85,455,,,
+abroad,RWA,,500,10,500,46,482,,,
+abroad,RWA,,500,11,500,40,479,,,
+abroad,RWA,,500,12,500,70,457,,,
+abroad,RWA,,500,13,500,66,467,,,
+abroad,RWA,,500,14,500,72,456,,,
+abroad,RWA,,500,15,500,79,455,,,
+abroad,RWA,,500,16,500,66,463,,,
+abroad,RWA,,500,17,500,71,456,,,
+abroad,RWA,,500,18,500,93,441,,,
+abroad,RWA,,500,19,500,92,432,,,
+matched,malawi_2022,1.0,local n,0,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,1,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,2,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,3,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,4,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,5,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,6,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,7,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,8,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,9,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,10,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,11,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,12,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,13,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,14,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,15,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,16,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,17,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,18,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,1.0,local n,19,306,57,289,306.0,57.0,289.0
+matched,malawi_2022,2.0,local n,0,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,1,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,2,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,3,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,4,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,5,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,6,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,7,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,8,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,9,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,10,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,11,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,12,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,13,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,14,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,15,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,16,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,17,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,18,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,2.0,local n,19,298,56,279,298.0,56.0,279.0
+matched,malawi_2022,3.0,local n,0,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,1,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,2,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,3,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,4,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,5,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,6,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,7,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,8,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,9,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,10,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,11,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,12,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,13,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,14,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,15,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,16,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,17,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,18,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,3.0,local n,19,313,57,298,313.0,57.0,298.0
+matched,malawi_2022,4.0,local n,0,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,1,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,2,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,3,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,4,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,5,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,6,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,7,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,8,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,9,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,10,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,11,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,12,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,13,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,14,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,15,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,16,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,17,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,18,308,57,289,308.0,57.0,289.0
+matched,malawi_2022,4.0,local n,19,308,57,289,308.0,57.0,289.0
+local,malawi_2022,1.0,25%,0,66,14,61,,,
+local,malawi_2022,1.0,25%,1,58,14,51,,,
+local,malawi_2022,1.0,25%,2,81,14,78,,,
+local,malawi_2022,1.0,25%,3,61,14,57,,,
+local,malawi_2022,1.0,25%,4,71,14,65,,,
+local,malawi_2022,1.0,25%,5,71,14,69,,,
+local,malawi_2022,1.0,25%,6,52,14,49,,,
+local,malawi_2022,1.0,25%,7,54,14,44,,,
+local,malawi_2022,1.0,25%,8,62,14,58,,,
+local,malawi_2022,1.0,25%,9,76,14,76,,,
+local,malawi_2022,1.0,25%,10,71,14,66,,,
+local,malawi_2022,1.0,25%,11,89,14,88,,,
+local,malawi_2022,1.0,25%,12,76,14,75,,,
+local,malawi_2022,1.0,25%,13,97,14,94,,,
+local,malawi_2022,1.0,25%,14,51,14,46,,,
+local,malawi_2022,1.0,25%,15,86,14,83,,,
+local,malawi_2022,1.0,25%,16,77,14,71,,,
+local,malawi_2022,1.0,25%,17,64,14,59,,,
+local,malawi_2022,1.0,25%,18,56,14,50,,,
+local,malawi_2022,1.0,25%,19,64,14,58,,,
+local,malawi_2022,1.0,50%,0,147,28,138,,,
+local,malawi_2022,1.0,50%,1,151,28,141,,,
+local,malawi_2022,1.0,50%,2,129,28,114,,,
+local,malawi_2022,1.0,50%,3,164,28,157,,,
+local,malawi_2022,1.0,50%,4,160,28,152,,,
+local,malawi_2022,1.0,50%,5,162,28,154,,,
+local,malawi_2022,1.0,50%,6,161,28,153,,,
+local,malawi_2022,1.0,50%,7,144,28,136,,,
+local,malawi_2022,1.0,50%,8,144,28,136,,,
+local,malawi_2022,1.0,50%,9,179,28,177,,,
+local,malawi_2022,1.0,50%,10,161,28,158,,,
+local,malawi_2022,1.0,50%,11,175,28,165,,,
+local,malawi_2022,1.0,50%,12,172,28,165,,,
+local,malawi_2022,1.0,50%,13,128,28,120,,,
+local,malawi_2022,1.0,50%,14,159,28,149,,,
+local,malawi_2022,1.0,50%,15,151,28,141,,,
+local,malawi_2022,1.0,50%,16,172,28,163,,,
+local,malawi_2022,1.0,50%,17,142,28,131,,,
+local,malawi_2022,1.0,50%,18,139,28,130,,,
+local,malawi_2022,1.0,50%,19,122,28,113,,,
+local,malawi_2022,2.0,25%,0,75,14,70,,,
+local,malawi_2022,2.0,25%,1,90,14,86,,,
+local,malawi_2022,2.0,25%,2,74,14,70,,,
+local,malawi_2022,2.0,25%,3,74,14,67,,,
+local,malawi_2022,2.0,25%,4,66,14,60,,,
+local,malawi_2022,2.0,25%,5,87,14,81,,,
+local,malawi_2022,2.0,25%,6,61,14,53,,,
+local,malawi_2022,2.0,25%,7,65,14,60,,,
+local,malawi_2022,2.0,25%,8,67,14,62,,,
+local,malawi_2022,2.0,25%,9,50,14,42,,,
+local,malawi_2022,2.0,25%,10,79,14,70,,,
+local,malawi_2022,2.0,25%,11,66,14,63,,,
+local,malawi_2022,2.0,25%,12,87,14,82,,,
+local,malawi_2022,2.0,25%,13,89,14,88,,,
+local,malawi_2022,2.0,25%,14,84,14,79,,,
+local,malawi_2022,2.0,25%,15,75,14,67,,,
+local,malawi_2022,2.0,25%,16,66,14,61,,,
+local,malawi_2022,2.0,25%,17,73,14,70,,,
+local,malawi_2022,2.0,25%,18,66,14,59,,,
+local,malawi_2022,2.0,25%,19,90,14,89,,,
+local,malawi_2022,2.0,50%,0,164,28,154,,,
+local,malawi_2022,2.0,50%,1,155,28,145,,,
+local,malawi_2022,2.0,50%,2,140,28,131,,,
+local,malawi_2022,2.0,50%,3,177,28,167,,,
+local,malawi_2022,2.0,50%,4,152,28,150,,,
+local,malawi_2022,2.0,50%,5,144,28,137,,,
+local,malawi_2022,2.0,50%,6,123,28,112,,,
+local,malawi_2022,2.0,50%,7,152,28,143,,,
+local,malawi_2022,2.0,50%,8,149,28,138,,,
+local,malawi_2022,2.0,50%,9,160,28,149,,,
+local,malawi_2022,2.0,50%,10,138,28,129,,,
+local,malawi_2022,2.0,50%,11,143,28,133,,,
+local,malawi_2022,2.0,50%,12,117,28,105,,,
+local,malawi_2022,2.0,50%,13,154,28,147,,,
+local,malawi_2022,2.0,50%,14,136,28,122,,,
+local,malawi_2022,2.0,50%,15,124,28,114,,,
+local,malawi_2022,2.0,50%,16,141,28,132,,,
+local,malawi_2022,2.0,50%,17,142,28,132,,,
+local,malawi_2022,2.0,50%,18,143,28,130,,,
+local,malawi_2022,2.0,50%,19,178,28,173,,,
+local,malawi_2022,3.0,25%,0,99,14,99,,,
+local,malawi_2022,3.0,25%,1,95,14,89,,,
+local,malawi_2022,3.0,25%,2,74,14,72,,,
+local,malawi_2022,3.0,25%,3,84,14,81,,,
+local,malawi_2022,3.0,25%,4,75,14,71,,,
+local,malawi_2022,3.0,25%,5,79,14,75,,,
+local,malawi_2022,3.0,25%,6,82,14,78,,,
+local,malawi_2022,3.0,25%,7,87,14,81,,,
+local,malawi_2022,3.0,25%,8,86,14,84,,,
+local,malawi_2022,3.0,25%,9,89,14,87,,,
+local,malawi_2022,3.0,25%,10,63,14,56,,,
+local,malawi_2022,3.0,25%,11,97,14,94,,,
+local,malawi_2022,3.0,25%,12,73,14,70,,,
+local,malawi_2022,3.0,25%,13,58,14,52,,,
+local,malawi_2022,3.0,25%,14,68,14,65,,,
+local,malawi_2022,3.0,25%,15,66,14,60,,,
+local,malawi_2022,3.0,25%,16,72,14,63,,,
+local,malawi_2022,3.0,25%,17,81,14,80,,,
+local,malawi_2022,3.0,25%,18,76,14,72,,,
+local,malawi_2022,3.0,25%,19,98,14,98,,,
+local,malawi_2022,3.0,50%,0,165,28,158,,,
+local,malawi_2022,3.0,50%,1,178,28,172,,,
+local,malawi_2022,3.0,50%,2,130,28,118,,,
+local,malawi_2022,3.0,50%,3,150,28,138,,,
+local,malawi_2022,3.0,50%,4,156,28,148,,,
+local,malawi_2022,3.0,50%,5,159,28,153,,,
+local,malawi_2022,3.0,50%,6,155,28,147,,,
+local,malawi_2022,3.0,50%,7,136,28,130,,,
+local,malawi_2022,3.0,50%,8,160,28,151,,,
+local,malawi_2022,3.0,50%,9,140,28,132,,,
+local,malawi_2022,3.0,50%,10,166,28,160,,,
+local,malawi_2022,3.0,50%,11,164,28,158,,,
+local,malawi_2022,3.0,50%,12,148,28,140,,,
+local,malawi_2022,3.0,50%,13,148,28,144,,,
+local,malawi_2022,3.0,50%,14,135,28,128,,,
+local,malawi_2022,3.0,50%,15,160,28,152,,,
+local,malawi_2022,3.0,50%,16,140,28,133,,,
+local,malawi_2022,3.0,50%,17,153,28,142,,,
+local,malawi_2022,3.0,50%,18,153,28,147,,,
+local,malawi_2022,3.0,50%,19,156,28,150,,,
+local,malawi_2022,4.0,25%,0,57,14,48,,,
+local,malawi_2022,4.0,25%,1,72,14,68,,,
+local,malawi_2022,4.0,25%,2,96,14,90,,,
+local,malawi_2022,4.0,25%,3,65,14,62,,,
+local,malawi_2022,4.0,25%,4,101,14,96,,,
+local,malawi_2022,4.0,25%,5,54,14,47,,,
+local,malawi_2022,4.0,25%,6,79,14,72,,,
+local,malawi_2022,4.0,25%,7,84,14,84,,,
+local,malawi_2022,4.0,25%,8,77,14,72,,,
+local,malawi_2022,4.0,25%,9,79,14,78,,,
+local,malawi_2022,4.0,25%,10,70,14,66,,,
+local,malawi_2022,4.0,25%,11,84,14,78,,,
+local,malawi_2022,4.0,25%,12,57,14,49,,,
+local,malawi_2022,4.0,25%,13,87,14,83,,,
+local,malawi_2022,4.0,25%,14,65,14,59,,,
+local,malawi_2022,4.0,25%,15,74,14,70,,,
+local,malawi_2022,4.0,25%,16,75,14,69,,,
+local,malawi_2022,4.0,25%,17,61,14,55,,,
+local,malawi_2022,4.0,25%,18,81,14,76,,,
+local,malawi_2022,4.0,25%,19,68,14,63,,,
+local,malawi_2022,4.0,50%,0,163,28,155,,,
+local,malawi_2022,4.0,50%,1,163,28,151,,,
+local,malawi_2022,4.0,50%,2,166,28,161,,,
+local,malawi_2022,4.0,50%,3,124,28,112,,,
+local,malawi_2022,4.0,50%,4,141,28,130,,,
+local,malawi_2022,4.0,50%,5,143,28,136,,,
+local,malawi_2022,4.0,50%,6,179,28,174,,,
+local,malawi_2022,4.0,50%,7,150,28,141,,,
+local,malawi_2022,4.0,50%,8,153,28,144,,,
+local,malawi_2022,4.0,50%,9,139,28,128,,,
+local,malawi_2022,4.0,50%,10,168,28,163,,,
+local,malawi_2022,4.0,50%,11,140,28,128,,,
+local,malawi_2022,4.0,50%,12,150,28,139,,,
+local,malawi_2022,4.0,50%,13,149,28,141,,,
+local,malawi_2022,4.0,50%,14,139,28,127,,,
+local,malawi_2022,4.0,50%,15,160,28,150,,,
+local,malawi_2022,4.0,50%,16,163,28,157,,,
+local,malawi_2022,4.0,50%,17,138,28,129,,,
+local,malawi_2022,4.0,50%,18,149,28,141,,,
+local,malawi_2022,4.0,50%,19,144,28,132,,,
+matched,malawi_2023,1.0,local n,0,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,1,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,2,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,3,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,4,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,5,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,6,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,7,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,8,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,9,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,10,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,11,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,12,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,13,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,14,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,15,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,16,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,17,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,18,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,1.0,local n,19,145,32,131,145.0,32.0,131.0
+matched,malawi_2023,2.0,local n,0,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,1,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,2,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,3,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,4,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,5,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,6,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,7,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,8,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,9,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,10,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,11,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,12,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,13,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,14,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,15,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,16,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,17,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,18,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,2.0,local n,19,158,34,141,158.0,34.0,141.0
+matched,malawi_2023,3.0,local n,0,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,1,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,2,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,3,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,4,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,5,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,6,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,7,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,8,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,9,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,10,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,11,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,12,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,13,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,14,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,15,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,16,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,17,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,18,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,3.0,local n,19,149,32,133,149.0,32.0,133.0
+matched,malawi_2023,4.0,local n,0,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,1,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,2,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,3,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,4,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,5,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,6,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,7,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,8,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,9,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,10,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,11,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,12,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,13,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,14,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,15,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,16,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,17,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,18,141,31,125,141.0,31.0,125.0
+matched,malawi_2023,4.0,local n,19,141,31,125,141.0,31.0,125.0
+local,malawi_2023,1.0,25%,0,37,8,33,,,
+local,malawi_2023,1.0,25%,1,41,8,36,,,
+local,malawi_2023,1.0,25%,2,38,8,35,,,
+local,malawi_2023,1.0,25%,3,34,8,28,,,
+local,malawi_2023,1.0,25%,4,46,8,46,,,
+local,malawi_2023,1.0,25%,5,47,8,45,,,
+local,malawi_2023,1.0,25%,6,24,8,18,,,
+local,malawi_2023,1.0,25%,7,37,8,32,,,
+local,malawi_2023,1.0,25%,8,35,8,30,,,
+local,malawi_2023,1.0,25%,9,27,8,22,,,
+local,malawi_2023,1.0,25%,10,47,8,47,,,
+local,malawi_2023,1.0,25%,11,41,8,38,,,
+local,malawi_2023,1.0,25%,12,46,8,46,,,
+local,malawi_2023,1.0,25%,13,33,8,29,,,
+local,malawi_2023,1.0,25%,14,30,8,24,,,
+local,malawi_2023,1.0,25%,15,23,8,18,,,
+local,malawi_2023,1.0,25%,16,36,8,32,,,
+local,malawi_2023,1.0,25%,17,39,8,34,,,
+local,malawi_2023,1.0,25%,18,40,8,36,,,
+local,malawi_2023,1.0,25%,19,28,8,24,,,
+local,malawi_2023,1.0,50%,0,56,16,46,,,
+local,malawi_2023,1.0,50%,1,69,16,62,,,
+local,malawi_2023,1.0,50%,2,86,16,81,,,
+local,malawi_2023,1.0,50%,3,64,16,57,,,
+local,malawi_2023,1.0,50%,4,77,16,72,,,
+local,malawi_2023,1.0,50%,5,81,16,72,,,
+local,malawi_2023,1.0,50%,6,74,16,69,,,
+local,malawi_2023,1.0,50%,7,78,16,68,,,
+local,malawi_2023,1.0,50%,8,68,16,62,,,
+local,malawi_2023,1.0,50%,9,91,16,85,,,
+local,malawi_2023,1.0,50%,10,68,16,60,,,
+local,malawi_2023,1.0,50%,11,76,16,68,,,
+local,malawi_2023,1.0,50%,12,66,16,57,,,
+local,malawi_2023,1.0,50%,13,78,16,74,,,
+local,malawi_2023,1.0,50%,14,79,16,77,,,
+local,malawi_2023,1.0,50%,15,68,16,61,,,
+local,malawi_2023,1.0,50%,16,64,16,57,,,
+local,malawi_2023,1.0,50%,17,79,16,75,,,
+local,malawi_2023,1.0,50%,18,73,16,65,,,
+local,malawi_2023,1.0,50%,19,80,16,72,,,
+local,malawi_2023,2.0,25%,0,50,8,47,,,
+local,malawi_2023,2.0,25%,1,30,8,26,,,
+local,malawi_2023,2.0,25%,2,46,8,43,,,
+local,malawi_2023,2.0,25%,3,44,8,38,,,
+local,malawi_2023,2.0,25%,4,34,8,31,,,
+local,malawi_2023,2.0,25%,5,28,8,24,,,
+local,malawi_2023,2.0,25%,6,42,8,41,,,
+local,malawi_2023,2.0,25%,7,36,8,34,,,
+local,malawi_2023,2.0,25%,8,48,8,48,,,
+local,malawi_2023,2.0,25%,9,32,8,26,,,
+local,malawi_2023,2.0,25%,10,40,8,37,,,
+local,malawi_2023,2.0,25%,11,34,8,26,,,
+local,malawi_2023,2.0,25%,12,34,8,32,,,
+local,malawi_2023,2.0,25%,13,35,8,32,,,
+local,malawi_2023,2.0,25%,14,37,8,34,,,
+local,malawi_2023,2.0,25%,15,52,8,50,,,
+local,malawi_2023,2.0,25%,16,51,8,49,,,
+local,malawi_2023,2.0,25%,17,45,8,43,,,
+local,malawi_2023,2.0,25%,18,30,8,23,,,
+local,malawi_2023,2.0,25%,19,35,8,31,,,
+local,malawi_2023,2.0,50%,0,79,17,67,,,
+local,malawi_2023,2.0,50%,1,64,17,55,,,
+local,malawi_2023,2.0,50%,2,71,17,59,,,
+local,malawi_2023,2.0,50%,3,97,17,90,,,
+local,malawi_2023,2.0,50%,4,73,17,66,,,
+local,malawi_2023,2.0,50%,5,62,17,52,,,
+local,malawi_2023,2.0,50%,6,94,17,87,,,
+local,malawi_2023,2.0,50%,7,59,17,47,,,
+local,malawi_2023,2.0,50%,8,72,17,65,,,
+local,malawi_2023,2.0,50%,9,69,17,61,,,
+local,malawi_2023,2.0,50%,10,81,17,71,,,
+local,malawi_2023,2.0,50%,11,92,17,89,,,
+local,malawi_2023,2.0,50%,12,81,17,73,,,
+local,malawi_2023,2.0,50%,13,66,17,52,,,
+local,malawi_2023,2.0,50%,14,81,17,75,,,
+local,malawi_2023,2.0,50%,15,78,17,67,,,
+local,malawi_2023,2.0,50%,16,70,17,62,,,
+local,malawi_2023,2.0,50%,17,71,17,62,,,
+local,malawi_2023,2.0,50%,18,68,17,59,,,
+local,malawi_2023,2.0,50%,19,87,17,79,,,
+local,malawi_2023,3.0,25%,0,49,8,45,,,
+local,malawi_2023,3.0,25%,1,27,8,23,,,
+local,malawi_2023,3.0,25%,2,46,8,43,,,
+local,malawi_2023,3.0,25%,3,49,8,45,,,
+local,malawi_2023,3.0,25%,4,31,8,28,,,
+local,malawi_2023,3.0,25%,5,39,8,35,,,
+local,malawi_2023,3.0,25%,6,26,8,23,,,
+local,malawi_2023,3.0,25%,7,29,8,24,,,
+local,malawi_2023,3.0,25%,8,39,8,36,,,
+local,malawi_2023,3.0,25%,9,37,8,33,,,
+local,malawi_2023,3.0,25%,10,27,8,23,,,
+local,malawi_2023,3.0,25%,11,37,8,33,,,
+local,malawi_2023,3.0,25%,12,36,8,33,,,
+local,malawi_2023,3.0,25%,13,33,8,30,,,
+local,malawi_2023,3.0,25%,14,47,8,46,,,
+local,malawi_2023,3.0,25%,15,34,8,32,,,
+local,malawi_2023,3.0,25%,16,41,8,37,,,
+local,malawi_2023,3.0,25%,17,30,8,27,,,
+local,malawi_2023,3.0,25%,18,28,8,19,,,
+local,malawi_2023,3.0,25%,19,31,8,28,,,
+local,malawi_2023,3.0,50%,0,75,16,66,,,
+local,malawi_2023,3.0,50%,1,78,16,70,,,
+local,malawi_2023,3.0,50%,2,63,16,53,,,
+local,malawi_2023,3.0,50%,3,73,16,63,,,
+local,malawi_2023,3.0,50%,4,60,16,46,,,
+local,malawi_2023,3.0,50%,5,82,16,74,,,
+local,malawi_2023,3.0,50%,6,73,16,67,,,
+local,malawi_2023,3.0,50%,7,91,16,86,,,
+local,malawi_2023,3.0,50%,8,53,16,39,,,
+local,malawi_2023,3.0,50%,9,76,16,69,,,
+local,malawi_2023,3.0,50%,10,61,16,49,,,
+local,malawi_2023,3.0,50%,11,90,16,86,,,
+local,malawi_2023,3.0,50%,12,54,16,42,,,
+local,malawi_2023,3.0,50%,13,80,16,70,,,
+local,malawi_2023,3.0,50%,14,89,16,83,,,
+local,malawi_2023,3.0,50%,15,62,16,51,,,
+local,malawi_2023,3.0,50%,16,75,16,65,,,
+local,malawi_2023,3.0,50%,17,69,16,63,,,
+local,malawi_2023,3.0,50%,18,64,16,58,,,
+local,malawi_2023,3.0,50%,19,71,16,60,,,
+local,malawi_2023,4.0,25%,0,38,8,34,,,
+local,malawi_2023,4.0,25%,1,38,8,34,,,
+local,malawi_2023,4.0,25%,2,41,8,41,,,
+local,malawi_2023,4.0,25%,3,38,8,32,,,
+local,malawi_2023,4.0,25%,4,36,8,34,,,
+local,malawi_2023,4.0,25%,5,34,8,29,,,
+local,malawi_2023,4.0,25%,6,43,8,38,,,
+local,malawi_2023,4.0,25%,7,50,8,45,,,
+local,malawi_2023,4.0,25%,8,33,8,26,,,
+local,malawi_2023,4.0,25%,9,38,8,35,,,
+local,malawi_2023,4.0,25%,10,46,8,44,,,
+local,malawi_2023,4.0,25%,11,28,8,21,,,
+local,malawi_2023,4.0,25%,12,43,8,38,,,
+local,malawi_2023,4.0,25%,13,31,8,24,,,
+local,malawi_2023,4.0,25%,14,45,8,41,,,
+local,malawi_2023,4.0,25%,15,29,8,25,,,
+local,malawi_2023,4.0,25%,16,27,8,20,,,
+local,malawi_2023,4.0,25%,17,45,8,40,,,
+local,malawi_2023,4.0,25%,18,33,8,27,,,
+local,malawi_2023,4.0,25%,19,52,8,50,,,
+local,malawi_2023,4.0,50%,0,85,16,80,,,
+local,malawi_2023,4.0,50%,1,61,16,52,,,
+local,malawi_2023,4.0,50%,2,70,16,64,,,
+local,malawi_2023,4.0,50%,3,84,16,80,,,
+local,malawi_2023,4.0,50%,4,79,16,71,,,
+local,malawi_2023,4.0,50%,5,66,16,59,,,
+local,malawi_2023,4.0,50%,6,86,16,82,,,
+local,malawi_2023,4.0,50%,7,75,16,67,,,
+local,malawi_2023,4.0,50%,8,73,16,62,,,
+local,malawi_2023,4.0,50%,9,84,16,78,,,
+local,malawi_2023,4.0,50%,10,89,16,82,,,
+local,malawi_2023,4.0,50%,11,70,16,59,,,
+local,malawi_2023,4.0,50%,12,79,16,71,,,
+local,malawi_2023,4.0,50%,13,70,16,60,,,
+local,malawi_2023,4.0,50%,14,81,16,73,,,
+local,malawi_2023,4.0,50%,15,81,16,76,,,
+local,malawi_2023,4.0,50%,16,76,16,63,,,
+local,malawi_2023,4.0,50%,17,69,16,60,,,
+local,malawi_2023,4.0,50%,18,64,16,55,,,
+local,malawi_2023,4.0,50%,19,58,16,46,,,

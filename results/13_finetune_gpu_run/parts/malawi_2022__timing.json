@@ -1,0 +1,23 @@
+{
+  "data_set": "malawi_2022",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX 5000 Ada Generation",
+  "fields": 416,
+  "stamp": {
+    "stage_code": "3df209e1b9bebfa842340d5d4ee4dec3f9c5d283ff5fc162322e83e21111ba2f",
+    "plan": "162895ee6076e4d2ef3ff98dc9babea06030c14e8e4e196e5575e49583fc5207",
+    "cuts": {
+      "kenya_half_villages": false,
+      "core_grid": false,
+      "epochs": 40
+    },
+    "cleaning": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f"
+  },
+  "P0_minutes": 0.0,
+  "PF_minutes": 0.0,
+  "PF_runs_made": 0,
+  "PF_runs_from_the_store": 480,
+  "torn_lines": 0,
+  "shuffled_minutes": 0.0,
+  "stacks_minutes": 0.3
+}

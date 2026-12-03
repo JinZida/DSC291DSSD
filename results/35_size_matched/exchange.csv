@@ -1,0 +1,145 @@
+data_set,arm,direction,at,level,local_fields,foreign_fields,sign,foreign_per_local_field
+kenya_oaf,A1,foreign fields for the local rank,local 25%,0.08745853295683001,2419.0,10320.0,>,4.266225713104589
+kenya_oaf,A1,foreign fields for the local rank,local 50%,0.09033672854756593,4868.35,10320.0,>,2.119814721620261
+kenya_oaf,A1,foreign fields for the local rank,local 100%,0.09223431606300245,9778.75,10320.0,>,1.0553496101239934
+kenya_oaf,A1,local fields for the rank of abroad all,abroad all,0.07743956516381909,2419.0,10320.0,>=,4.266225713104589
+kenya_oaf,A1c,foreign fields for the local rank,local 25%,0.08109601052207238,2419.0,500.0,<=,0.20669698222405952
+kenya_oaf,A1c,foreign fields for the local rank,local 50%,0.09469724525792665,4868.35,10320.0,>,2.119814721620261
+kenya_oaf,A1c,foreign fields for the local rank,local 100%,0.09931295241251814,9778.75,10320.0,>,1.0553496101239934
+kenya_oaf,A1c,local fields for the rank of abroad all,abroad all,0.09330662172927497,4532.377413063763,10320.0,=,2.2769507169139214
+kenya_oaf,GL,foreign fields for the local rank,local 25%,0.06151713562268153,2419.0,1012.0436822272839,=,0.4183727499906093
+kenya_oaf,GL,foreign fields for the local rank,local 50%,0.06872388103446293,4868.35,1403.3677977746709,=,0.2882635385242784
+kenya_oaf,GL,foreign fields for the local rank,local 100%,0.0737294037516643,9778.75,1761.0831536506114,=,0.1800928701163862
+kenya_oaf,GL,local fields for the rank of abroad all,abroad all,0.08621446077069847,9778.75,10320.0,<,1.0553496101239934
+kenya_oaf,GLc,foreign fields for the local rank,local 25%,0.07702001210481982,2419.0,862.1412357597125,=,0.35640398336490803
+kenya_oaf,GLc,foreign fields for the local rank,local 50%,0.09401192048752335,4868.35,2984.1065424937037,=,0.6129605600447181
+kenya_oaf,GLc,foreign fields for the local rank,local 100%,0.1060024201363477,9778.75,7765.828310322494,=,0.7941534767043328
+kenya_oaf,GLc,local fields for the rank of abroad all,abroad all,0.10964867547434674,9778.75,10320.0,<,1.0553496101239934
+malawi_oaf_2020,A1,foreign fields for the local rank,local 25%,0.22326600849257833,279.2125,23637.0,>,84.6559520078793
+malawi_oaf_2020,A1,foreign fields for the local rank,local 50%,0.24796157145292058,537.65,23637.0,>,43.96354505719334
+malawi_oaf_2020,A1,foreign fields for the local rank,local 100%,0.25892806028419896,1042.5,23637.0,>,22.673381294964027
+malawi_oaf_2020,A1,local fields for the rank of abroad all,abroad all,0.22129430409806924,279.2125,23637.0,>=,84.6559520078793
+malawi_oaf_2020,A1c,foreign fields for the local rank,local 25%,0.22143614126393993,279.2125,780.5871169884678,=,2.795673965128595
+malawi_oaf_2020,A1c,foreign fields for the local rank,local 50%,0.25285913904403645,537.65,2121.602270972447,=,3.946065788100897
+malawi_oaf_2020,A1c,foreign fields for the local rank,local 100%,0.264053448963255,1042.5,3833.347243701783,=,3.6770716965964345
+malawi_oaf_2020,A1c,local fields for the rank of abroad all,abroad all,0.28015690683128924,1042.5,23637.0,<,22.673381294964027
+malawi_oaf_2020,GL,foreign fields for the local rank,local 25%,0.26048279696882953,279.2125,23637.0,>,84.6559520078793
+malawi_oaf_2020,GL,foreign fields for the local rank,local 50%,0.3112795881924935,537.65,23637.0,>,43.96354505719334
+malawi_oaf_2020,GL,foreign fields for the local rank,local 100%,0.3578258912045176,1042.5,23637.0,>,22.673381294964027
+malawi_oaf_2020,GL,local fields for the rank of abroad all,abroad all,0.1990621687539466,279.2125,23637.0,>=,84.6559520078793
+malawi_oaf_2020,GLc,foreign fields for the local rank,local 25%,0.23800299584463408,279.2125,3068.429009451854,=,10.989583236609587
+malawi_oaf_2020,GLc,foreign fields for the local rank,local 50%,0.30078702292770904,537.65,23637.0,>,43.96354505719334
+malawi_oaf_2020,GLc,foreign fields for the local rank,local 100%,0.35138934037781094,1042.5,23637.0,>,22.673381294964027
+malawi_oaf_2020,GLc,local fields for the rank of abroad all,abroad all,0.2928396411546221,494.85575407507486,23637.0,=,47.7654342813078
+malawi_2022,A1,foreign fields for the local rank,local 25%,0.32753206827277914,74.4375,23637.0,>,317.5415617128464
+malawi_2022,A1,foreign fields for the local rank,local 50%,0.3485586811636754,150.8375,23637.0,>,156.70506339603878
+malawi_2022,A1,foreign fields for the local rank,local 100%,0.3712266562742455,306.25,23637.0,>,77.18204081632653
+malawi_2022,A1,local fields for the rank of abroad all,abroad all,0.2786043473715952,74.4375,23637.0,>=,317.5415617128464
+malawi_2022,A1c,foreign fields for the local rank,local 25%,0.3229770047821172,74.4375,1133.7805808548471,=,15.23130923062767
+malawi_2022,A1c,foreign fields for the local rank,local 50%,0.3604147447558285,150.8375,2718.4087513551035,=,18.022101608387196
+malawi_2022,A1c,foreign fields for the local rank,local 100%,0.3850583350652712,306.25,15572.919747367807,=,50.85035019548672
+malawi_2022,A1c,local fields for the rank of abroad all,abroad all,0.38722295137793555,306.25,23637.0,<,77.18204081632653
+malawi_2022,GL,foreign fields for the local rank,local 25%,0.24237312052256307,74.4375,23637.0,>,317.5415617128464
+malawi_2022,GL,foreign fields for the local rank,local 50%,0.27073213466230805,150.8375,23637.0,>,156.70506339603878
+malawi_2022,GL,foreign fields for the local rank,local 100%,0.2996137190886957,306.25,23637.0,>,77.18204081632653
+malawi_2022,GL,local fields for the rank of abroad all,abroad all,0.23618417427049615,74.4375,23637.0,>=,317.5415617128464
+malawi_2022,GLc,foreign fields for the local rank,local 25%,0.23113150825014336,74.4375,579.1879271423561,=,7.780862161442231
+malawi_2022,GLc,foreign fields for the local rank,local 50%,0.24867579364775638,150.8375,844.2789012850134,=,5.597274558945974
+malawi_2022,GLc,foreign fields for the local rank,local 100%,0.3516316297120268,306.25,11755.435420411517,=,38.385095250323324
+malawi_2022,GLc,local fields for the rank of abroad all,abroad all,0.37209297727909485,306.25,23637.0,<,77.18204081632653
+malawi_2023,A1,foreign fields for the local rank,local 25%,0.288771150352846,37.45,500.0,<=,13.351134846461948
+malawi_2023,A1,foreign fields for the local rank,local 50%,0.353768144610746,74.1125,23637.0,>,318.934052960027
+malawi_2023,A1,foreign fields for the local rank,local 100%,0.41042885200898505,148.25,23637.0,>,159.44013490725126
+malawi_2023,A1,local fields for the rank of abroad all,abroad all,0.32018508329496304,52.08649570969216,23637.0,=,453.802846168468
+malawi_2023,A1c,foreign fields for the local rank,local 25%,0.23787520389531808,37.45,500.0,<=,13.351134846461948
+malawi_2023,A1c,foreign fields for the local rank,local 50%,0.2806145227378555,74.1125,500.0,<=,6.746500252993759
+malawi_2023,A1c,foreign fields for the local rank,local 100%,0.3555950882105027,148.25,1327.2607024040922,=,8.952854653653235
+malawi_2023,A1c,local fields for the rank of abroad all,abroad all,0.38748044309435753,148.25,23637.0,<,159.44013490725126
+malawi_2023,GL,foreign fields for the local rank,local 25%,0.16293673840916045,37.45,500.0,<=,13.351134846461948
+malawi_2023,GL,foreign fields for the local rank,local 50%,0.2122651946720419,74.1125,500.0,<=,6.746500252993759
+malawi_2023,GL,foreign fields for the local rank,local 100%,0.277001266920652,148.25,23637.0,>,159.44013490725126
+malawi_2023,GL,local fields for the rank of abroad all,abroad all,0.27586065100762064,146.45001470484516,23637.0,=,161.39977894599687
+malawi_2023,GLc,foreign fields for the local rank,local 25%,0.15483787589191148,37.45,500.0,<=,13.351134846461948
+malawi_2023,GLc,foreign fields for the local rank,local 50%,0.17950944704425156,74.1125,500.0,<=,6.746500252993759
+malawi_2023,GLc,foreign fields for the local rank,local 100%,0.1824290321538304,148.25,500.0,<=,3.372681281618887
+malawi_2023,GLc,local fields for the rank of abroad all,abroad all,0.36805276793360175,148.25,23637.0,<,159.44013490725126
+zimbabwe_2024,A1,foreign fields for the local rank,local 25%,0.2019265139406441,355.975,21984.0,>,61.757145866985034
+zimbabwe_2024,A1,foreign fields for the local rank,local 50%,0.21827070864254597,709.725,21984.0,>,30.975377787171087
+zimbabwe_2024,A1,foreign fields for the local rank,local 100%,0.2270621988460136,1421.5,21984.0,>,15.465353499824129
+zimbabwe_2024,A1,local fields for the rank of abroad all,abroad all,0.07397130017988703,355.975,21984.0,>=,61.757145866985034
+zimbabwe_2024,A1c,foreign fields for the local rank,local 25%,0.19100091184780732,355.975,688.763009736623,=,1.9348634306808705
+zimbabwe_2024,A1c,foreign fields for the local rank,local 50%,0.20559203105123586,709.725,2825.538558165011,=,3.981173775990716
+zimbabwe_2024,A1c,foreign fields for the local rank,local 100%,0.21844145103431492,1421.5,4463.277567536342,=,3.139836487890497
+zimbabwe_2024,A1c,local fields for the rank of abroad all,abroad all,0.22047712589488921,1421.5,21984.0,<,15.465353499824129
+zimbabwe_2024,GL,foreign fields for the local rank,local 25%,0.18295105779199783,355.975,21984.0,>,61.757145866985034
+zimbabwe_2024,GL,foreign fields for the local rank,local 50%,0.1992841708755091,709.725,21984.0,>,30.975377787171087
+zimbabwe_2024,GL,foreign fields for the local rank,local 100%,0.21007365912628564,1421.5,21984.0,>,15.465353499824129
+zimbabwe_2024,GL,local fields for the rank of abroad all,abroad all,0.17822214816708976,355.975,21984.0,>=,61.757145866985034
+zimbabwe_2024,GLc,foreign fields for the local rank,local 25%,0.1580618273214457,355.975,4385.400023923697,=,12.319404519765984
+zimbabwe_2024,GLc,foreign fields for the local rank,local 50%,0.20019454193780586,709.725,15732.619077224317,=,22.167204307618185
+zimbabwe_2024,GLc,foreign fields for the local rank,local 100%,0.2357000576001192,1421.5,21984.0,>,15.465353499824129
+zimbabwe_2024,GLc,local fields for the rank of abroad all,abroad all,0.2110914758786968,878.356940307948,21984.0,=,25.028549318791185
+zimbabwe_lacuna,A1,foreign fields for the local rank,local 25%,0.2718801410550435,306.45,1407.6986383334574,=,4.593567101757081
+zimbabwe_lacuna,A1,foreign fields for the local rank,local 50%,0.290820896721918,614.9125,1963.0988078463859,=,3.1924847971807138
+zimbabwe_lacuna,A1,foreign fields for the local rank,local 100%,0.30462073092895053,1219.0,21984.0,>,18.03445447087777
+zimbabwe_lacuna,A1,local fields for the rank of abroad all,abroad all,0.28644997103739817,523.6204518440028,21984.0,=,41.9846091239948
+zimbabwe_lacuna,A1c,foreign fields for the local rank,local 25%,0.288856357395393,306.45,1103.9227647069288,=,3.602293244271264
+zimbabwe_lacuna,A1c,foreign fields for the local rank,local 50%,0.3133256918901469,614.9125,3628.5150992423396,=,5.900864105449702
+zimbabwe_lacuna,A1c,foreign fields for the local rank,local 100%,0.326243069267219,1219.0,17271.807030393717,=,14.168832674646199
+zimbabwe_lacuna,A1c,local fields for the rank of abroad all,abroad all,0.3276335952495735,1219.0,21984.0,<,18.03445447087777
+zimbabwe_lacuna,GL,foreign fields for the local rank,local 25%,0.2991942979906335,306.45,9891.00951255615,=,32.27609565200245
+zimbabwe_lacuna,GL,foreign fields for the local rank,local 50%,0.3258488866770264,614.9125,21984.0,>,35.75142804870612
+zimbabwe_lacuna,GL,foreign fields for the local rank,local 100%,0.34492872835883737,1219.0,21984.0,>,18.03445447087777
+zimbabwe_lacuna,GL,local fields for the rank of abroad all,abroad all,0.3198114106146009,525.1763456940363,21984.0,=,41.86022500870157
+zimbabwe_lacuna,GLc,foreign fields for the local rank,local 25%,0.34660879049453597,306.45,8978.935783610477,=,29.29983939830471
+zimbabwe_lacuna,GLc,foreign fields for the local rank,local 50%,0.3791044212792183,614.9125,19514.207445215183,=,31.734933742955594
+zimbabwe_lacuna,GLc,foreign fields for the local rank,local 100%,0.40420478371537366,1219.0,21984.0,>,18.03445447087777
+zimbabwe_lacuna,GLc,local fields for the rank of abroad all,abroad all,0.38409317041798763,704.4992373074862,21984.0,=,31.205143789821946
+tanzania_oaf,A1,foreign fields for the local rank,local 25%,0.07778601066192747,302.05,500.0,<=,1.6553550736633007
+tanzania_oaf,A1,foreign fields for the local rank,local 50%,0.08435613553191489,584.5375,24068.0,>,41.17443277805102
+tanzania_oaf,A1,foreign fields for the local rank,local 100%,0.10107516028970853,1185.0,24068.0,>,20.31054852320675
+tanzania_oaf,A1,local fields for the rank of abroad all,abroad all,0.07390068342423771,302.05,24068.0,>=,79.68217182585664
+tanzania_oaf,A1c,foreign fields for the local rank,local 25%,0.05351071583285555,302.05,500.0,<=,1.6553550736633007
+tanzania_oaf,A1c,foreign fields for the local rank,local 50%,0.050405838225869415,584.5375,500.0,<=,0.8553771143853046
+tanzania_oaf,A1c,foreign fields for the local rank,local 100%,0.060511392512838234,1185.0,500.0,<=,0.4219409282700422
+tanzania_oaf,A1c,local fields for the rank of abroad all,abroad all,0.07876161626328274,1185.0,24068.0,<,20.31054852320675
+tanzania_oaf,GL,foreign fields for the local rank,local 25%,0.04186312109268085,302.05,558.8360148897067,=,1.8501440651869117
+tanzania_oaf,GL,foreign fields for the local rank,local 50%,0.04265214426902353,584.5375,567.4430477583122,=,0.9707555935390154
+tanzania_oaf,GL,foreign fields for the local rank,local 100%,0.04664625309733139,1185.0,613.0895440686975,=,0.5173751426740063
+tanzania_oaf,GL,local fields for the rank of abroad all,abroad all,0.0666160491877731,1185.0,24068.0,<,20.31054852320675
+tanzania_oaf,GLc,foreign fields for the local rank,local 25%,0.03363355134986404,302.05,500.0,<=,1.6553550736633007
+tanzania_oaf,GLc,foreign fields for the local rank,local 50%,0.04595203967722322,584.5375,512.6628675356482,=,0.8770401685702768
+tanzania_oaf,GLc,foreign fields for the local rank,local 100%,0.0780957821416986,1185.0,853.1833253803384,=,0.7199859285910029
+tanzania_oaf,GLc,local fields for the rank of abroad all,abroad all,0.11514645554724266,1185.0,24068.0,<,20.31054852320675
+zambia_oaf,A1,foreign fields for the local rank,local 25%,0.16978325997742807,194.15,1267.8816298355882,=,6.530423022588659
+zambia_oaf,A1,foreign fields for the local rank,local 50%,0.17350087894332203,388.725,1720.400613744571,=,4.425752431010537
+zambia_oaf,A1,foreign fields for the local rank,local 100%,0.20078974026408558,777.75,24611.0,>,31.643844423015107
+zambia_oaf,A1,local fields for the rank of abroad all,abroad all,0.17914175735015045,448.6451672246033,24611.0,=,54.85626904720251
+zambia_oaf,A1c,foreign fields for the local rank,local 25%,0.1804493918857624,194.15,500.0,<=,2.5753283543651815
+zambia_oaf,A1c,foreign fields for the local rank,local 50%,0.2070362296012191,388.725,1108.1983672336194,=,2.850854375801966
+zambia_oaf,A1c,foreign fields for the local rank,local 100%,0.22242122653013147,777.75,2497.2054589524164,=,3.2108074046318436
+zambia_oaf,A1c,local fields for the rank of abroad all,abroad all,0.23699071429325733,777.75,24611.0,<,31.643844423015107
+zambia_oaf,GL,foreign fields for the local rank,local 25%,0.15879760802004084,194.15,1170.7880893738447,=,6.030327527034998
+zambia_oaf,GL,foreign fields for the local rank,local 50%,0.20838289684579792,388.725,22545.888481235696,=,57.99958449092725
+zambia_oaf,GL,foreign fields for the local rank,local 100%,0.24739381221154522,777.75,24611.0,>,31.643844423015107
+zambia_oaf,GL,local fields for the rank of abroad all,abroad all,0.20894449947718832,392.6255191547246,24611.0,=,62.683139020062974
+zambia_oaf,GLc,foreign fields for the local rank,local 25%,0.1896335884694227,194.15,1075.416680086438,=,5.539102137967746
+zambia_oaf,GLc,foreign fields for the local rank,local 50%,0.22770927022885787,388.725,2732.8851421527,=,7.030381740697665
+zambia_oaf,GLc,foreign fields for the local rank,local 100%,0.25259447465132207,777.75,5737.891135795871,=,7.377552087169233
+zambia_oaf,GLc,local fields for the rank of abroad all,abroad all,0.3026233777683711,777.75,24611.0,<,31.643844423015107
+rwanda_oaf,A1,foreign fields for the local rank,local 25%,0.021884818840522846,185.3875,500.0,<=,2.697053469085025
+rwanda_oaf,A1,foreign fields for the local rank,local 50%,0.027508254741212705,384.1375,500.0,<=,1.3016172594448603
+rwanda_oaf,A1,foreign fields for the local rank,local 100%,0.020834926175303248,750.0,500.0,<=,0.6666666666666666
+rwanda_oaf,A1,local fields for the rank of abroad all,abroad all,0.0436193441502835,750.0,24648.0,<,32.864
+rwanda_oaf,A1c,foreign fields for the local rank,local 25%,0.035233259804813254,185.3875,500.0,<=,2.697053469085025
+rwanda_oaf,A1c,foreign fields for the local rank,local 50%,0.05040349613100378,384.1375,872.7054693727106,=,2.271857002694896
+rwanda_oaf,A1c,foreign fields for the local rank,local 100%,0.055570965258847534,750.0,1889.8287404906673,=,2.5197716539875565
+rwanda_oaf,A1c,local fields for the rank of abroad all,abroad all,0.04898827344661588,358.8966020192225,24648.0,=,68.67716178232263
+rwanda_oaf,GL,foreign fields for the local rank,local 25%,0.0261826815198049,185.3875,500.0,<=,2.697053469085025
+rwanda_oaf,GL,foreign fields for the local rank,local 50%,0.034637031518446826,384.1375,500.0,<=,1.3016172594448603
+rwanda_oaf,GL,foreign fields for the local rank,local 100%,0.047977135060666455,750.0,500.0,<=,0.6666666666666666
+rwanda_oaf,GL,local fields for the rank of abroad all,abroad all,0.09093017359242027,750.0,24648.0,<,32.864
+rwanda_oaf,GLc,foreign fields for the local rank,local 25%,0.01082600612839062,185.3875,500.0,<=,2.697053469085025
+rwanda_oaf,GLc,foreign fields for the local rank,local 50%,0.030411691156993978,384.1375,500.0,<=,1.3016172594448603
+rwanda_oaf,GLc,foreign fields for the local rank,local 100%,0.0394425916295494,750.0,500.0,<=,0.6666666666666666
+rwanda_oaf,GLc,local fields for the rank of abroad all,abroad all,0.1200323397544321,750.0,24648.0,<,32.864

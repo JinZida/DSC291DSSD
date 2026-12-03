@@ -1,0 +1,10 @@
+data_set,open_fields,open_villages,open_cells,open_cells_of_3,open_fields_in_cells_of_3,open_villages_with_a_cell_of_3,open_median_cell_of_3,fold0_fields,fold0_villages,fold0_cells,fold0_cells_of_3,fold0_fields_in_cells_of_3,fold0_villages_with_a_cell_of_3,fold0_median_cell_of_3,small_draws_mean_fields_in_cells_of_3
+kenya_oaf,15328,1801,1801,1217,14456,1217,7.0,4608,576,576,387,4338,387,7.0,4618.317
+malawi_oaf_2020,1390,51,51,35,1369,35,17.0,348,12,12,8,342,8,17.0,321.1815
+malawi_2022,416,77,77,64,393,64,4.0,106,19,19,16,101,16,4.0,96.5215
+malawi_2023,205,44,44,31,183,31,4.0,53,9,9,8,52,8,4.0,37.46
+zimbabwe_2024,1944,788,788,180,1203,180,4.0,492,199,199,46,306,46,4.0,303.498
+zimbabwe_lacuna,1720,261,261,119,1544,119,7.0,451,87,87,34,386,34,5.0,515.165
+tanzania_oaf,1580,142,160,106,1505,97,10.0,395,32,35,22,378,21,10.0,338.0115
+zambia_oaf,1037,110,153,79,933,50,6.0,260,27,35,17,237,12,8.0,228.9005
+rwanda_oaf,1000,173,249,103,810,68,5.0,250,42,63,20,198,14,5.0,195.4555

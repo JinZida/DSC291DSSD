@@ -1,0 +1,35 @@
+data_set,measurement,unit,cut_number,fields
+burundi_oaf,yield_kg_ha_as_published,kg/ha as published,,104
+burundi_oaf,yield_kg_pa,kg/acre,,832
+burundi_oaf,yield_kg_ph,kg/ha,,832
+kenya_oaf,prev_season_yield,"farmer report, unit unstated",,1177
+kenya_oaf,yield_kg_ha_as_published,kg/ha as published,,4835
+kenya_oaf,yield_kg_pa,kg/acre,,15328
+kenya_oaf,yield_kg_ph,kg/ha,,15328
+malawi_2022,AVG_YLD,t/ha,,416
+malawi_2023,cc_ey_t,t/ha,,205
+malawi_2023,ff_ey_t,t/ha,,1
+malawi_2023,subc_ey_t,t/ha,,205
+malawi_oaf_2020,yield_kg_pa,kg/acre,,1390
+malawi_oaf_2020,yield_kg_ph,kg/ha,,1390
+rwanda_oaf,yield_kg_ha_as_published,kg/ha as published,,428
+rwanda_oaf,yield_kg_pa,kg/acre,,1000
+rwanda_oaf,yield_kg_ph,kg/ha,,1000
+tanzania_oaf,yield_kg_ha_as_published,kg/ha as published,,1311
+tanzania_oaf,yield_kg_pa,kg/acre,,1580
+tanzania_oaf,yield_kg_ph,kg/ha,,1580
+uganda_oaf,yield_kg_ha_as_published,kg/ha as published,,87
+uganda_oaf,yield_kg_pa,kg/acre,,196
+uganda_oaf,yield_kg_ph,kg/ha,,196
+zambia_oaf,yield_kg_ha_as_published,kg/ha as published,,531
+zambia_oaf,yield_kg_pa,kg/acre,,1037
+zambia_oaf,yield_kg_ph,kg/ha,,1037
+zimbabwe_2024,box1_dry_weight_confirmation,kg per box,1.0,1923
+zimbabwe_2024,box1_into_mt_ha,t/ha,1.0,1923
+zimbabwe_2024,box1_wet_weight_confirmation,kg per box,1.0,1926
+zimbabwe_2024,box2_dry_weight_confirmation,kg per box,2.0,1927
+zimbabwe_2024,box2_into_mt_ha,t/ha,2.0,1927
+zimbabwe_2024,box2_wet_weight_confirmation,kg per box,2.0,1926
+zimbabwe_lacuna,Dry_weight,kg per cut,1.0,1720
+zimbabwe_lacuna,Wet_Weight,kg per cut,1.0,1720
+zimbabwe_lacuna,Yield(Mt/H,t/ha,1.0,1720

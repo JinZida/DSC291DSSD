@@ -1,0 +1,19 @@
+{
+  "what": "the vector of the frozen Presto network for each open field (128 numbers)",
+  "pictures": "team_full_year_pictures.parquet",
+  "pictures_sha256": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f",
+  "months": "calendar",
+  "fields": 416,
+  "fields_with_no_month": 0,
+  "presto_code_sha256": "fb487a3a9ceb6040eaa8e97b9cd2dd9df8cb6c650ab889ac0868944ed55700df",
+  "presto_weights_sha256": "559c9d76f525bdf2dd3774da8b1e7f1510769b73baacac12e9e4d8d5c67fbe65",
+  "context": {
+    "data": "f3fa0c9813f6b7d149d1d46e27f7a65d730faeca0c9ce6681ea895f6e73562a6",
+    "cleaning": "83069b497936aa569aad448097f0478b7326ff6d2dafd187a3ee1f72b02df66f",
+    "build_code": "a159a9a2394f3c6793f73a1fe5eb312483a29abb766d7079475ea86632e66fa6",
+    "stage_code": "3df209e1b9bebfa842340d5d4ee4dec3f9c5d283ff5fc162322e83e21111ba2f",
+    "plan": "162895ee6076e4d2ef3ff98dc9babea06030c14e8e4e196e5575e49583fc5207",
+    "device": "cuda"
+  },
+  "made_utc": "2026-11-28T02:16:41+00:00"
+}

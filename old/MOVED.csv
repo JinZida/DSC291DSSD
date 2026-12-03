@@ -1,0 +1,136 @@
+from,to
+COPY C:/Dev/DSC291DSSD/experiments,old/code_before_cleanup_3dec/experiments
+COPY C:/Dev/DSC291DSSD/crop,old/code_before_cleanup_3dec/crop
+COPY C:/Dev/DSC291DSSD/tests,old/code_before_cleanup_3dec/tests
+COPY C:/Dev/DSC291DSSD/scripts,old/code_before_cleanup_3dec/scripts
+COPY C:/Dev/DSC291DSSD/run_all.py,old/code_before_cleanup_3dec/run_all.py
+COPY C:/Dev/DSC291DSSD/pyproject.toml,old/code_before_cleanup_3dec/pyproject.toml
+archive,old/archive
+checks,old/checks
+reports,old/reports
+research_notes,old/research_notes
+report,old/report_results_pdf_30nov
+THEORY.md,old/docs/THEORY.md
+TRANSFER_PRINCIPLE.md,old/docs/TRANSFER_PRINCIPLE.md
+GLOSSARY.md,old/docs/GLOSSARY.md
+CODE.md,old/docs/CODE.md
+run_all.py,old/docs/run_all_before_cleanup.py
+crop,src/cropyield
+COPY C:/Dev/DSC-291-Final-Project/_parked/src/cropyield/models/presto_single_file.py,src/cropyield/presto_single_file.py
+COPY C:/Dev/DSC-291-Final-Project/data/models/presto/default_model.pt,data/models/presto/default_model.pt
+COPY C:/Dev/DSC-291-Final-Project/data/models/presto/default_model.json,data/models/presto/default_model.json
+experiments/01_data.py,scripts/1_data/01_data.py
+experiments/02_folds.py,scripts/1_data/02_folds.py
+experiments/03_old_scores.py,old/experiments/03_old_scores.py
+experiments/04_ladder.py,scripts/2_rq1_value/04_ladder.py
+experiments/05_steps.py,old/experiments/05_steps.py
+experiments/05b_distance.py,old/experiments/05b_distance.py
+experiments/05c_new_year.py,old/experiments/05c_new_year.py
+experiments/06_targets.py,scripts/4_rq3_travel/06_targets.py
+experiments/07_foundation_models.py,scripts/2_rq1_value/07_foundation_models.py
+experiments/07b_extra_inputs.py,old/experiments/07b_extra_inputs.py
+experiments/08_why.py,scripts/3_rq2_where/08_why.py
+experiments/09_use.py,scripts/5_rq4_use/09_use.py
+experiments/11_finetune.py,scripts/2_rq1_value/11_finetune.py
+experiments/12_within_between.py,old/experiments/12_within_between.py
+experiments/12b_within_between.py,old/experiments/12b_within_between.py
+experiments/13_centring_scale.py,old/experiments/13_centring_scale.py
+experiments/14_semi_synthetic.py,old/experiments/14_semi_synthetic.py
+experiments/15_size_matched.py,scripts/4_rq3_travel/15_size_matched.py
+experiments/16_transfer_matrix.py,old/experiments/16_transfer_matrix.py
+experiments/17_artefacts.py,old/experiments/17_artefacts.py
+experiments/18_fold0_power.py,old/experiments/18_fold0_power.py
+experiments/19_shift_curve.py,old/experiments/19_shift_curve.py
+experiments/20_transfer_split.py,scripts/4_rq3_travel/20_transfer_split.py
+experiments/21_objective_everywhere.py,scripts/4_rq3_travel/21_objective_everywhere.py
+experiments/22_pool_heterogeneity.py,scripts/4_rq3_travel/22_pool_heterogeneity.py
+experiments/23_why_centring.py,scripts/4_rq3_travel/23_why_centring.py
+experiments/24_nonlinear_heads.py,scripts/4_rq3_travel/24_nonlinear_heads.py
+experiments/25_why_figures.py,scripts/6_paper/25_why_figures.py
+experiments/26_ladder.py,scripts/2_rq1_value/26_ladder.py
+experiments/27_ladder_figures.py,scripts/6_paper/27_ladder_figures.py
+experiments/28_visit_lists.py,scripts/5_rq4_use/28_visit_lists.py
+experiments/29_visit_figures.py,scripts/6_paper/29_visit_figures.py
+experiments/30_where.py,scripts/3_rq2_where/30_where.py
+experiments/31_where_figures.py,scripts/6_paper/31_where_figures.py
+experiments/32_finetune_facts.py,scripts/2_rq1_value/32_finetune_facts.py
+experiments/33_finetune_figures.py,scripts/6_paper/33_finetune_figures.py
+experiments/figures.py,old/experiments/figures.py
+scripts/curation_optics.py,scripts/1_data/curation_optics.py
+results/03_old_scores,old/results/03_old_scores
+results/05_steps,old/results/05_steps
+results/05b_distance,old/results/05b_distance
+results/05c_new_year,old/results/05c_new_year
+results/07b_extra_inputs,old/results/07b_extra_inputs
+results/12_within_between,old/results/12_within_between
+results/12b_within_between,old/results/12b_within_between
+results/13_centring_scale,old/results/13_centring_scale
+results/14_semi_synthetic,old/results/14_semi_synthetic
+results/16_transfer_matrix,old/results/16_transfer_matrix
+results/17_artefacts,old/results/17_artefacts
+results/18_fold0_power,old/results/18_fold0_power
+results/19_shift_curve,old/results/19_shift_curve
+results/23_run.log,results/logs/23_run.log
+results/24_run.log,results/logs/24_run.log
+results/24_run_GB.log,results/logs/24_run_GB.log
+results/24_run_GB_abroad.log,results/logs/24_run_GB_abroad.log
+results/24_run_GB_home.log,results/logs/24_run_GB_home.log
+results/24_run_NN.log,results/logs/24_run_NN.log
+results/24_score.log,results/logs/24_score.log
+results/26_rescore.log,results/logs/26_rescore.log
+results/26_run.log,results/logs/26_run.log
+results/26_side.log,results/logs/26_side.log
+results/28_run.log,results/logs/28_run.log
+results/30_run.log,results/logs/30_run.log
+results/32_run.log,results/logs/32_run.log
+results/advisor_reports,old/results/advisor_reports
+results/COMPARISON.md,old/results/COMPARISON.md
+results/old_build/chunks__team_full_year_pictures/piece_11,results/11_finetune_gpu_run
+results/old_build,old/results/old_build
+results/figures/10_harmonisation.png,old/results/figures/10_harmonisation.png
+results/figures/11_centring_scale.png,old/results/figures/11_centring_scale.png
+results/figures/12_identical_pixels.png,old/results/figures/12_identical_pixels.png
+results/figures/13_split_ladder.png,old/results/figures/13_split_ladder.png
+results/figures/14_concept_centring.png,old/results/figures/14_concept_centring.png
+results/figures/15_hypothesis_vs_observed.png,old/results/figures/15_hypothesis_vs_observed.png
+results/figures/16_between_inside_abroad.png,old/results/figures/16_between_inside_abroad.png
+results/figures/17_model1_vs_model2.png,old/results/figures/17_model1_vs_model2.png
+results/figures/18_training_pool.png,old/results/figures/18_training_pool.png
+results/figures/19_every_model.png,old/results/figures/19_every_model.png
+results/figures/1_pictures_add_to_place.png,old/results/figures/1_pictures_add_to_place.png
+results/figures/20_math_check.png,old/results/figures/20_math_check.png
+results/figures/2_r2_ladder.png,old/results/figures/2_r2_ladder.png
+results/figures/3_between_inside.png,old/results/figures/3_between_inside.png
+results/figures/4_gain_by_split.png,old/results/figures/4_gain_by_split.png
+results/figures/5_wrong_year.png,old/results/figures/5_wrong_year.png
+results/figures/7_visit_lists.png,old/results/figures/7_visit_lists.png
+results/figures/8_more_inputs.png,old/results/figures/8_more_inputs.png
+results/figures/9_r2_between_and_inside.png,old/results/figures/9_r2_between_and_inside.png
+results/figures/TABLES.md,old/results/figures/TABLES.md
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/main.tex,report/main.tex
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/dsc.bib,report/dsc.bib
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/main.pdf,report/main.pdf
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/sections,report/sections
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/generated,report/generated
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/21_bootstrap_main_test.png,report/figures/21_bootstrap_main_test.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/22_three_targets.png,report/figures/22_three_targets.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/24_what_travels.png,report/figures/24_what_travels.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/25_centre_what.png,report/figures/25_centre_what.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/26_bend.png,report/figures/26_bend.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/27_gl_is_mostly_where.png,report/figures/27_gl_is_mostly_where.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/28_trees_regularisation.png,report/figures/28_trees_regularisation.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/29_nets_weight_decay.png,report/figures/29_nets_weight_decay.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/30_every_family.png,report/figures/30_every_family.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/31_ladder.png,report/figures/31_ladder.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/32_members_and_weights.png,report/figures/32_members_and_weights.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/33_visit_curves.png,report/figures/33_visit_curves.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/34_pooling_schematic.png,report/figures/34_pooling_schematic.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/35_where_the_skill_lies.png,report/figures/35_where_the_skill_lies.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/36_finetune_curves.png,report/figures/36_finetune_curves.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/figures/37_network.png,report/figures/37_network.png
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/tools/make_model_tables.py,scripts/6_paper/make_model_tables.py
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/tools/make_rq1_table.py,scripts/6_paper/make_rq1_table.py
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/tools/make_rq2_tables.py,scripts/6_paper/make_rq2_tables.py
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/tools/make_rq3_family_table.py,scripts/6_paper/make_rq3_family_table.py
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/tools/make_rq3_table.py,scripts/6_paper/make_rq3_table.py
+COPY C:/Dev/DSC-291-Final-Project/report/draft_v4/archive,old/paper_full_proofs_3dec

@@ -1,0 +1,113 @@
+% DRAFT 4 (2 Dec 2026): the written paper. Introduction, related work and RQ3 are text; the rest is blank.
+% It is draft 2 (report/draft_v2, 24 Nov) after the check of a second outside review: see section 9 of
+% docs/plan/AUDIT_CHECK_AND_RQS.md. The LaTeX set-up is the one of the midterm (acmart, two columns).
+%
+%   1. in the repository folder: python run_all.py paper   (the charts and the tables, from saved results)
+%   2. in report/: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%
+% The tables in generated/ come from saved result files (scripts/6_tables); tab_data, tab_country and tab_weakest
+% are kept from the old project. The reference list dsc.bib is kept by hand.
+% One number is from field positions only (Section 5.1): report/draft_v3/tools/nearest_training_distance.py
+% of the old project.
+\PassOptionsToPackage{noupquote}{zi4} % upquote is not installed here, and the draft has no code
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{ragged2e}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{float}        % [H]: a column figure or table stays where it is written
+\providecommand{\FloatBarrier}{}
+\extrafloats{100}
+
+% One page per research question: end the page, but keep the wide floats that wait for the top of the next one.
+\makeatletter
+\newcommand{\nextpage}{\newpage\if@firstcolumn\else\null\newpage\fi}
+\makeatother
+
+\setcopyright{none}
+\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{2em}
+\setlist{nosep,topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=*}
+\renewcommand{\arraystretch}{0.95}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\setcounter{totalnumber}{8}
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{4}
+
+% ---------- colours ----------
+\definecolor{markmiss}{RGB}{176,32,32}
+\definecolor{markrun}{RGB}{31,90,166}
+\definecolor{marksolid}{RGB}{32,110,62}
+\definecolor{markfragile}{RGB}{168,92,0}
+\definecolor{markno}{RGB}{90,90,90}
+
+% ---------- marks used by the copied tables ----------
+\newcommand{\hc}{\ensuremath{\dagger}}
+\newcommand{\miss}{\textcolor{markmiss}{\textbf{open}}}
+\newcommand{\running}{\textcolor{markrun}{\textbf{run}}}
+\newcommand{\notrun}{\textcolor{markno}{not run}}
+
+% ---------- status of a figure or table: one small word ----------
+\DeclareRobustCommand{\have}{{\sffamily\scriptsize\bfseries\textcolor{marksolid}{[have]}}}
+\DeclareRobustCommand{\recompute}{{\sffamily\scriptsize\bfseries\textcolor{markfragile}{[have, to compute again]}}}
+\DeclareRobustCommand{\redraw}{{\sffamily\scriptsize\bfseries\textcolor{markrun}{[have, to redraw]}}}
+\DeclareRobustCommand{\tobuild}[1]{{\sffamily\scriptsize\bfseries\textcolor{markmiss}{[to build: piece #1]}}}
+
+% ---------- boxes ----------
+\newcommand{\draftbox}[3]{\par\smallskip\noindent
+  \fcolorbox{#1}{#1!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \small\sffamily\RaggedRight\textcolor{#1}{\textbf{#2}} #3}}\par\smallskip}
+% a research question: name, short name, question
+\newcommand{\RQ}[3]{\draftbox{markrun}{#1\quad #2.}{#3}}
+\newcommand{\NOTE}[1]{\draftbox{markno}{Draft note.}{#1}}
+% a figure that does not exist yet: height, title, what it shows
+\newcommand{\figbox}[3]{\fcolorbox{markno!50}{markno!5}{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  {\centering\sffamily\small\textbf{#2}\par}\smallskip{\sffamily\footnotesize\RaggedRight #3\par}}}}
+% run-in labels of a result section
+\newcommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Between villages or inside them? What satellite pictures can tell us about smallholder maize yield in Africa}
+\subtitle{DRAFT 4 of 2 December 2026. Written: abstract, introduction, related work, methods, RQ1 to RQ4. Blank: data, conclusion. All results are exploratory (development folds 1--4).}
+
+% The e-mail addresses of the midterm are left out of the draft on purpose.
+\author{Florian Saewert}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\country{USA}}
+\author{Felix Yu}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\country{USA}}
+\author{Liuan Lu}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\country{USA}}
+\author{Pamely Zantou}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\country{USA}}
+\author{Zida Jin}
+\affiliation{\institution{University of California San Diego}\city{La Jolla}\country{USA}}
+\renewcommand{\shortauthors}{Saewert et al.}
+
+\begin{document}
+
+\input{sections/00_abstract}
+\maketitle
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_data}
+\input{sections/04_methods}
+\input{sections/05_results}
+\input{sections/06_conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{dsc}
+
+\clearpage
+\input{sections/07_appendix}
+
+\end{document}

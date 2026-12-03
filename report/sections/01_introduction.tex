@@ -1,0 +1,72 @@
+\section{Introduction and motivation}
+\label{sec:intro}
+
+\subsection{Why the yield of a single field matters}
+Maize is the staple of eastern and southern Africa, and most of it grows on fields smaller than one hectare. For
+the programmes that serve these farms---input credit, extension, index insurance, impact evaluation---the yield
+of the individual field decides who receives support and whether an intervention worked. It is also hard to
+observe: farmer reports carry large errors, and crop cuts are accurate but
+costly~\cite{Lobell2020,kosmowski2021}. Since the first demonstrations in western
+Kenya~\cite{Burke2017,Jin2019}, satellite imagery has been proposed as the way to obtain field-level yields at
+scale, and Earth-observation foundation models~\cite{Tseng2024,tseng2025galileo,brown2025} promise features that
+transfer to new regions with few labels.
+
+\subsection{What a single score hides}
+A satellite yield model is usually reported with one $R^2$ on a random hold-out. Three things make such a score
+hard to read.
+\begin{description}
+\item[Place.] Neighbouring fields share soil, weather and practice, so a model that knows only where and when a
+field was grown already predicts part of its yield~\cite{roberts2017,ploton2020,meyer2018}. A good score can mean
+that the model has learned the map rather than the crop.
+\item[Two tasks in one number.] Finding the villages where yields are low and telling apart the fields of one
+village are different abilities, and different programmes need different ones. Satellite models of poverty rank
+communities far better than households within a community~\cite{aiken2023,fisker2026}; one $R^2$ cannot say
+which of the two a yield model delivers.
+\item[Noise.] A crop cut samples a few tens of square metres, two cuts in one field agree only in
+part~\cite{Lobell2020,lobell2021}, and six of the ten Sentinel-2 bands have 20\,m pixels. A low score inside
+villages can reflect the label and the pixel as much as the model.
+\end{description}
+
+\subsection{The case that matters most: a country with no labels}
+A satellite yield model is most valuable where no crop cuts exist, and this is where published models fail: in the
+one leave-one-country-out study of foundation-model embeddings for African maize, every held-out country returns
+a negative $R^2$~\cite{adjei2026}, and embeddings that work within the United States collapse when moved to
+Argentina~\cite{ma2026}. The usual reading is that nothing transfers. We argue that this reading follows from the
+single score, which conflates the yield \emph{level}, which differs between countries, with the \emph{order} of
+fields inside a village, which may not. Seen this way, the failure of transfer is a case of aggregation bias: a
+model fitted to pooled surveys learns a relation between villages and countries that need not hold between the
+fields of one village~\cite{robinson1950}. The question is then which part of a model's skill transfers, and
+whether the training target can be chosen so that this part is preserved.
+
+\subsection{Research questions}
+\RQ{RQ1}{Value}{How much do satellite features add to a model that knows only the place and the year?
+\emph{Test: a ladder from place to spectral features, frozen and fine-tuned foundation models and a learned
+combiner, each rung compared with the rung below on unseen villages.}}
+
+\RQ{RQ2}{Where}{Does the skill lie between villages or inside them, and is the within-village signal this
+season's crop or a lasting trait of the land? \emph{Test: the exact decomposition
+$R^2 = s\,R^2_{\text{between}} + (1-s)\,R^2_{\text{inside}}$; last season's imagery in place of this season's; two
+crop cuts of one field as a noise ceiling.}}
+
+\RQ{RQ3}{Travel}{Which part of the skill survives in a country the model never saw, and which training
+target---tonnes, a survey-wise z-score, or the deviation from the village mean---preserves it? \emph{Test: leave
+one country out, with an analysis of why the targets differ and tests of each of its predictions.}}
+
+\RQ{RQ4}{Use}{With a fixed number of field visits per village, what share of the lowest-yielding fields does a
+satellite list find, in the own country and in a country with no local labels? \emph{Test: recall and precision
+of visit lists against chance and against place alone.}}
+
+\subsection{Contributions}
+\begin{itemize}
+\item \textbf{A protocol} for field-level yield: whole villages held out with a 2\,km buffer, and a
+place-and-year model beside every result.
+\item \textbf{An exact between/within decomposition} of out-of-sample $R^2$ on nine crop-cut surveys. The identity
+is standard in multilevel statistics~\cite{snijders1994,rights2019}; to our knowledge it has not been applied to
+field-level smallholder yields.
+\item \textbf{A transfer result and its explanation.} In a held-out country the yield level and the order of
+villages do not transfer, but the order of fields inside villages does. We show why a model trained on pooled
+tonnes loses part of this order and why the village-centred target---the within
+transformation~\cite{mundlak1978,wooldridge2010}---restores it, and we test each step of the argument.
+\item \textbf{A harmonised evaluation dataset:} crop cuts of eight countries from four providers, with frozen
+village folds, a common feature layer and a locked test fold.
+\end{itemize}

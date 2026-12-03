@@ -1,14 +1,23 @@
-[project]
-name = "crop"
-version = "1.0"
-description = "DSC 291 maize yield study: the minimal code."
-requires-python = ">=3.11"
-dependencies = ["duckdb", "numpy", "pandas", "pyarrow", "scikit-learn", "scipy", "threadpoolctl"]
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
 
-[tool.setuptools]
-packages = ["crop"]
+[project]
+name = "cropyield"
+version = "1.0"
+description = "DSC 291 maize yield study: the code behind the paper."
+requires-python = ">=3.11"
+dependencies = ["duckdb", "numpy", "pandas", "pyarrow", "scikit-learn", "scipy", "threadpoolctl", "matplotlib"]
+
+[project.optional-dependencies]
+gpu = ["torch", "einops", "lightgbm"]      # fine-tuned Presto (pieces 13, 15); trees and networks (piece 37)
+download = ["rasterio", "shapely", "pyproj", "requests", "pyshp", "openpyxl"]      # scripts/0_data/sentinel2_download
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q -p no:cacheprovider"

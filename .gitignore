@@ -1,5 +1,5 @@
 # Project data: the folder stays, its files never enter git
-/archive/*
+/old/archive/*
 /data/*
 !/data/.gitkeep
 
@@ -236,3 +236,22 @@ __marimo__/
 
 # The store of the fine-tuning runs (one line per training run, with predictions per field).
 /results/**/*.jsonl
+
+# The same rule for what moved to old/ (old results hold one prediction and one yield per open field),
+# and for the vector cache of piece 33 (one row per field).
+/old/**/*.parquet
+/old/**/*.jsonl
+/results/**/*.npz
+
+# the saved GPU run of the fine-tuned network: its fold files are results, not build parts
+!/results/13_finetune_gpu_run/parts/
+
+# LaTeX build files of the paper
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz

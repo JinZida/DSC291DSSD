@@ -1,0 +1,12 @@
+data_set,fields,intercropped_yes,intercropped_no,intercropped_no_answer,strict,strict_with_no_answer,strict_is_not_flagged_intercropped,geometry,location_quality,polygon_was_invalid,with_site,linked_to_curated,seasons,crop_cuts_doc,plot_acres_median_doc
+burundi_oaf,832,727,105,0,105,0,True,point,field_point,0,832,104,2017A,,
+kenya_oaf,15328,10202,5060,66,5126,66,True,point,field_point,0,15320,4832,"2016, 2017, 2018, 2019, 2020","2 cuts: 2 x 40 m2 (2016-17), 2 x 36 m2 (2018-19), area not recorded (2020)",0.5
+malawi_2022,416,0,0,416,416,416,True,polygon,field_polygon,0,0,0,2022,"2 x 25 m2, 13 % moisture",
+malawi_2023,205,0,0,205,205,205,True,polygon,field_polygon,4,0,0,2023,"1 x 100 m2, 13 % moisture",
+malawi_oaf_2020,1390,1390,0,0,0,0,True,point,field_point,0,1390,0,2020,"2 cuts, area not recorded",0.5
+rwanda_oaf,1000,324,676,0,676,0,True,point,field_point,0,777,428,"2016A, 2016B, 2019A, 2019B, 2020A, 2020B","2 cuts, area not recorded",0.09
+tanzania_oaf,1580,175,1375,30,1405,30,True,point,field_point,0,1580,1306,"2018main, 2019main, 2019masika, 2020main","2 cuts, area not recorded",1.0
+uganda_oaf,196,105,91,0,91,0,True,point,field_point,0,196,87,2020main,,
+zambia_oaf,1037,10,730,297,1027,297,True,point,field_point,0,1037,530,"2018main, 2019main, 2020main","2 cuts, area not recorded",2.47
+zimbabwe_2024,1944,0,0,1944,1944,1944,True,point,field_point,0,0,0,2024,"2 x 40 m2, dry weight",
+zimbabwe_lacuna,1720,177,1543,0,1543,0,True,point,field_point,0,0,0,"2022, 2023","1 x 40 m2, dry weight",

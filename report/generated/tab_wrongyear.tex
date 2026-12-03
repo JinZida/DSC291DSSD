@@ -1,0 +1,26 @@
+\begin{table*}[!htbp]
+\caption{RQ2. The wrong-year test: rank correlation inside villages when the same learner is fitted on this season's imagery, on the imagery of the same months one year earlier, and when its predictions are shuffled inside each village-season.}
+\label{tab:wrongyear}
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrllrrl@{}}
+\toprule
+ & & \multicolumn{5}{c}{Ridge on the monthly bands} & \multicolumn{3}{c}{Boosted trees on the monthly bands} \\
+\cmidrule(lr){3-7}\cmidrule(l){8-10}
+Survey & Fields & this & last & shuffled & this $-$ last [95\,\%] & last $-$ shuffled [95\,\%] & this & last & this $-$ last [95\,\%] \\
+\midrule
+Kenya & 13,079 & 0.06 & 0.03 & 0.00 & \textbf{+0.03 [+0.01, +0.06]} & +0.02 [+0.00, +0.04] & 0.07 & 0.05 & +0.02 [$-$0.01, +0.04] \\
+Malawi 2020 & 1,390 & 0.33 & 0.06 & $-$0.01 & \textbf{+0.27 [+0.20, +0.34]} & \textbf{+0.07 [+0.02, +0.12]} & 0.27 & 0.11 & \textbf{+0.16 [+0.10, +0.21]} \\
+Malawi 2022 & 416 & 0.36 & 0.14 & 0.00 & \textbf{+0.22 [+0.12, +0.34]} & +0.14 [+0.02, +0.25] & 0.28 & 0.06 & \textbf{+0.21 [+0.07, +0.37]} \\
+Malawi 2023 & 205 & 0.39 & 0.00 & 0.01 & \textbf{+0.39 [+0.19, +0.55]} & $-$0.01 [$-$0.16, +0.17] & 0.39 & 0.20 & +0.19 [+0.04, +0.32] \\
+Zimbabwe 2024 & 1,944 & 0.21 & 0.18 & $-$0.01 & +0.04 [$-$0.02, +0.10] & \textbf{+0.18 [+0.12, +0.24]} & 0.18 & 0.13 & +0.05 [$-$0.03, +0.13] \\
+Zimbabwe Lacuna & 1,720 & 0.33 & 0.07 & 0.01 & \textbf{+0.26 [+0.19, +0.33]} & +0.06 [$-$0.00, +0.12] & 0.29 & 0.12 & \textbf{+0.17 [+0.10, +0.23]} \\
+Tanzania & 1,580 & 0.05 & 0.03 & 0.00 & +0.02 [$-$0.03, +0.07] & +0.03 [$-$0.03, +0.09] & 0.04 & 0.03 & +0.01 [$-$0.06, +0.09] \\
+Zambia & 1,037 & 0.18 & 0.05 & 0.02 & +0.13 [+0.01, +0.24] & +0.03 [$-$0.03, +0.10] & 0.14 & 0.11 & +0.03 [$-$0.10, +0.14] \\
+Rwanda & 660 & $-$0.05 & $-$0.04 & 0.00 & $-$0.02 [$-$0.15, +0.08] & $-$0.03 [$-$0.14, +0.11] & 0.03 & 0.10 & $-$0.07 [$-$0.20, +0.07] \\
+\midrule
+Mean of nine &  & 0.21 & 0.06 & 0.00 & \textbf{+0.15 [+0.12, +0.18]} & \textbf{+0.05 [+0.03, +0.09]} & 0.19 & 0.10 & \textbf{+0.08 [+0.05, +0.12]} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize The same fields, yields and folds in every column; only months that are clear in both years enter. The seasons of 2016 in Kenya and Rwanda leave the test (no Sentinel-2 imagery of the year before). Bold: Holm-corrected $p<0.05$ over the nine surveys, or, in the last row, a pooled interval that excludes zero. Source: \texttt{scripts/2\_rq2\_where/21\_why.py} and \texttt{22\_where.py}.}
+\end{table*}
