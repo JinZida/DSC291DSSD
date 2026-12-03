@@ -5,7 +5,7 @@
 import numpy as np
 import pandas as pd
 
-from crop import data, features, ladder, scores, splits
+from cropyield import data, features, ladder, scores, splits
 
 
 def test_the_lock():
@@ -61,5 +61,5 @@ def test_a_test_yield_never_reaches_a_prediction():
 
 def test_shuffled_yields_give_no_skill():
     """Leak test of the main table: with the yields dealt at random, no score is far from 0."""
-    flags = pd.read_csv("results/04_ladder/shuffle_flags.csv")
+    flags = pd.read_csv("results/11_first_ladder/shuffle_flags.csv")
     assert not flags.flag.any()

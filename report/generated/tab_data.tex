@@ -1,0 +1,29 @@
+% Body copied from report/final_draft/generated/tab_data.tex (tools/build.py, 22 Nov 2026).
+\begin{table*}[!htbp]
+\caption{Eleven maize data sets in eight countries. Nine data sets in six countries get a score. Burundi and Uganda only train.}
+\label{tab:data}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllllp{2.1cm}rrrrl@{}}
+\toprule
+Data set & Source & Harvest & Crop cuts & Location & Season window & Kept & Locked & Usable & Usable strict & Role \\
+\midrule
+Kenya & One Acre Fund & 2016--2020 & 2 of 40 or 36 m$^2$\,$^a$ & point & Feb--Sep & 23,159 & 7,831 & 15,328 & 5,126 & \textbf{scored} \\
+Malawi 2020 & One Acre Fund & 2020 & mean of 2; area \miss & point & Oct--Jun & 1,738 & 348 & 1,390 & 0 & \textbf{scored} \\
+Malawi 2022 & FAO / NASA Harvest & 2022 & 2 of 25 m$^2$ & polygon & Oct--Jun & 529 & 113 & 416 & 416 & \textbf{scored} \\
+Malawi 2023 & FAO / NASA Harvest & 2023 & 1 of 100 m$^2$ & polygon & Oct--Jun & 267 & 62 & 205 & 205 & \textbf{scored} \\
+Zimbabwe 2024 & PULA (Irgau et al.) & 2024 & 2 of 40 m$^2$ & point & Oct--Jun & 2,458 & 514 & 1,944 & 1,944 & \textbf{scored} \\
+Zimbabwe Lacuna & PULA / Lacuna & 2022, 2023 & 1 of 40 m$^2$ & point & Oct--Jun & 2,261 & 541 & 1,720 & 1,543 & \textbf{scored} \\
+\midrule
+Tanzania & One Acre Fund & 2018--2020 & mean of 2; area \miss & point & Oct--Jun & 1,975 & 395 & 1,580 & 1,405 & \textbf{scored} \\
+Zambia & One Acre Fund & 2018--2020 & mean of 2; area \miss & point & Oct--Jun & 1,297 & 260 & 1,037 & 1,027 & \textbf{scored} \\
+Rwanda & One Acre Fund & 2016, 2019, 2020 & mean of 2; area \miss & point & A Aug--Feb, B Jan--Jul & 1,250 & 250 & 1,000 & 676 & \textbf{scored} \\
+\midrule
+Burundi & One Acre Fund & 2017 & mean of 2; area \miss & point & A Aug--Feb & 1,052 & 220 & 832 & 105 & train only \\
+Uganda & One Acre Fund & 2020 & mean of 2; area \miss & point & Feb--Sep & 246 & 50 & 196 & 91 & train only \\
+\midrule
+\textbf{All} &  &  &  &  &  & 36,232 & 10,584 & 25,648 &  & 24,620 scored \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Kept = liberal set (intercropped fields are kept and flagged). Locked = fold 0 and all fields within 2\,km of it. Strict = not flagged as intercropped. Ten Arusha fields of Tanzania use January to August. $^a$ Kenya: boxes of 40\,m$^2$ in 2016--17 and of 36\,m$^2$ in 2018--19; the size of 2020 is not recorded (\texttt{docs/consolidated/DATA\_CLEANING.md}). Sources: \texttt{folds\_v3.parquet}, \texttt{seasons.py}, \texttt{docs/DATASET.md}.}
+\end{table*}

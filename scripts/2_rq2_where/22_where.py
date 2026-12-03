@@ -1,0 +1,210 @@
+"""22  Where does the skill lie (RQ2)? The ladder of piece 14 and the wrong-year test of piece 21, scored once more.
+
+No model is fitted: every number comes from saved predictions.
+
+A. THE SPLIT OF EACH RUNG, OVER THE NINE DATA SETS. R2 = part between + part inside (cropyield.scores.split_r2).
+   For each rung L0 ... L4: R2, the two parts, R2 between, R2 inside and the rank inside villages, as the mean
+   of the 9 data sets with a 95 % interval. In each re-draw of villages we take the mean of the 9 data sets;
+   data set i has its own re-draws (seed [SEED, i]). The same for the difference of two rungs.
+   Per data set: part between minus part inside (is "mostly between" clear?), Holm over the 9 data sets.
+B. LARGE VILLAGE-SEASONS ONLY. A village-season of one field is all "between". So A once more on the test
+   fields of village-seasons with 3 or more fields.
+C. THE WRONG YEAR, OVER THE NINE DATA SETS. The three ranks of piece 21 (this season's pictures, last
+   season's pictures, the shuffle) as the mean of the 9 data sets, and their paired differences.
+D. TWO CUTS OF ONE FIELD. The ceiling of piece 21 for the stacks of the ladder (L2 and L4).
+E. THE SAME PICTURES. The share of fields whose pictures equal those of another field of their village-season.
+   No model can tell such fields apart.
+
+Writes results/22_where/: pooled.csv, pooled_steps.csv, between_minus_inside.csv, wrong_year_pooled.csv,
+ceiling.csv, same_pictures.csv
+Run from the repository folder:   python scripts/2_rq2_where/22_where.py      (about 15 minutes)
+"""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from threadpoolctl import threadpool_limits
+
+from cropyield import data, scores
+
+OUT = Path("results/22_where")
+STEPS = ["L0", "L1", "L2", "L3", "L4"]
+PAIRS = [("L1", "L0"), ("L2", "L1"), ("L3", "L2"), ("L4", "L3"), ("L4", "L1"), ("L4", "L2")]
+SCORES = ["r2", "s", "part_between", "part_inside", "between_minus_inside", "r2_between", "r2_inside", "rank_inside"]
+SCOPES = {"all fields": False, "village-seasons of 3 or more": True}
+WRONG_YEAR_PAIRS = [("true", "wrong"), ("wrong", "shuffle"), ("true", "shuffle")]
+
+
+def load(name, path):
+    """Load a script as a module (its name starts with a number)."""
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def by_name(pred):
+    """(place in name order, data set, its rows): the place gives the data set its own re-draws."""
+    return [(index, data_set, part) for index, (data_set, part) in
+            enumerate(sorted(pred.groupby("data_set"), key=lambda item: item[0]))]
+
+
+def line(values):
+    """The value on the data as it is (re-draw 0) and its 95 % interval."""
+    low, high = scores.interval(values)
+    return {"value": float(values[0]), "low": low, "high": high}
+
+
+# ---------------------------------------------------------------- A, B. the split
+
+def split_in_draws(pred, arms, large_only=False, draws=scores.DRAWS):
+    """found[data set][arm][score] = the score in each re-draw of villages; sizes[data set] = fields and cells.
+    `large_only`: only the fields of village-seasons with 3 or more test fields.
+    A model with no order inside villages has rank 0."""
+    found, sizes = {}, {}
+    for index, data_set, part in by_name(pred):
+        wide = part.pivot(index="field_season_id", columns="arm", values="p").sort_index()
+        meta = part.drop_duplicates("field_season_id").set_index("field_season_id").loc[wide.index]
+        if large_only:
+            keep = scores.cell_size(meta.cell.to_numpy()) >= scores.MIN_CELL
+            wide, meta = wide[keep], meta[keep]
+        y, cells = meta.y.to_numpy(), meta.cell.to_numpy()
+        W = scores.village_draws(meta.village.to_numpy(), draws, seed=[scores.SEED, index])
+        found[data_set] = {}
+        for arm in arms:
+            p = wide[arm].to_numpy()
+            drawn = scores.scores_in_draws(y, p, cells, W)
+            drawn["rank_inside"] = np.nan_to_num(scores.rank_inside_in_draws(y, p, cells, W), nan=0.0)
+            drawn["between_minus_inside"] = drawn["part_between"] - drawn["part_inside"]
+            found[data_set][arm] = drawn
+        sizes[data_set] = {"fields": len(y), "cells": len(set(cells))}
+    return found, sizes
+
+
+def mean_of_data_sets(found, arm, score):
+    """In each re-draw: the mean of the data sets."""
+    return np.mean([found[data_set][arm][score] for data_set in found], axis=0)
+
+
+def pooled_table(found, arms):
+    """One line per rung and score: the mean of the data sets with its interval."""
+    return pd.DataFrame([{"arm": arm, "score": score, **line(mean_of_data_sets(found, arm, score))}
+                         for arm in arms for score in SCORES])
+
+
+def pooled_steps(found, pairs):
+    """Rung a minus rung b, the mean of the data sets, on the same re-draws."""
+    lines = []
+    for a, b in pairs:
+        for score in SCORES:
+            difference = mean_of_data_sets(found, a, score) - mean_of_data_sets(found, b, score)
+            lines.append({"a": a, "b": b, "score": score, **line(difference), "p": scores.p_value(difference)})
+    return pd.DataFrame(lines)
+
+
+def between_minus_inside(found, sizes, arms):
+    """Per data set and rung: the two parts of R2 and their difference, with Holm's p over the data sets.
+    The last line of each rung ("pooled") is the mean of the data sets."""
+    lines = []
+    for arm in arms:
+        block = []
+        for data_set in found:
+            drawn = found[data_set][arm]
+            difference = drawn["between_minus_inside"]
+            block.append({"data_set": data_set, "arm": arm, **sizes[data_set], "s": float(drawn["s"][0]),
+                          "part_between": float(drawn["part_between"][0]),
+                          "part_inside": float(drawn["part_inside"][0]),
+                          **line(difference), "p": scores.p_value(difference)})
+        for row, p_holm in zip(block, scores.holm([row["p"] for row in block])):
+            row["p_holm"] = float(p_holm)
+        difference = mean_of_data_sets(found, arm, "between_minus_inside")
+        block.append({"data_set": "pooled", "arm": arm, "s": float(mean_of_data_sets(found, arm, "s")[0]),
+                      "part_between": float(mean_of_data_sets(found, arm, "part_between")[0]),
+                      "part_inside": float(mean_of_data_sets(found, arm, "part_inside")[0]),
+                      **line(difference), "p": scores.p_value(difference)})
+        lines += block
+    return pd.DataFrame(lines)
+
+
+# ---------------------------------------------------------------- C. the wrong year
+
+def wrong_year_in_draws(pred, draws=scores.DRAWS):
+    """found[model][data set] = the ranks inside villages of "true", "wrong" and "shuffle" in each re-draw.
+    `pred` = the predictions of piece 21 (run "new"). The shuffle = the mean of its deals, in each re-draw."""
+    found = {}
+    shuffles = [column for column in pred.columns if column.startswith("p_shuffle_")]
+    for model, of_model in pred.groupby("model", sort=False):
+        found[model] = {}
+        for index, data_set, part in by_name(of_model):
+            part = part.sort_values("field_season_id")
+            y, cells = part.y.to_numpy(), part.cell.to_numpy(dtype=object)
+            W = scores.village_draws(part.village.to_numpy(dtype=object), draws, seed=[scores.SEED, index])
+            rank = {column: np.nan_to_num(scores.rank_inside_in_draws(y, part[column].to_numpy(), cells, W), nan=0.0)
+                    for column in ["p_true", "p_wrong", *shuffles]}
+            found[model][data_set] = {"true": rank["p_true"], "wrong": rank["p_wrong"],
+                                      "shuffle": np.mean([rank[column] for column in shuffles], axis=0)}
+    return found
+
+
+def wrong_year_pooled(found):
+    """Per model: the three ranks and their paired differences, as the mean of the data sets."""
+    lines = []
+    for model, of_model in found.items():
+        mean = {name: np.mean([ranks[name] for ranks in of_model.values()], axis=0)
+                for name in ["true", "wrong", "shuffle"]}
+        for name, values in mean.items():
+            lines.append({"model": model, "what": name, "data_sets": len(of_model), **line(values), "p": np.nan})
+        for a, b in WRONG_YEAR_PAIRS:
+            difference = mean[a] - mean[b]
+            lines.append({"model": model, "what": f"{a} - {b}", "data_sets": len(of_model), **line(difference),
+                          "p": scores.p_value(difference)})
+    return pd.DataFrame(lines)
+
+
+# ---------------------------------------------------------------- E. the same pictures
+
+def same_pictures(fields, pictures):
+    """Per data set: the share of fields whose pictures equal those of another field of their village-season.
+    A field with no picture at all is no twin."""
+    X = pictures.reindex(fields.field_season_id)
+    key = pd.util.hash_pandas_object(X.round(6).fillna(-999), index=False).to_numpy()
+    twin = fields.assign(key=key).groupby(["cell", "key"]).field_season_id.transform("size").to_numpy() > 1
+    twin = twin & X.notna().any(axis=1).to_numpy()
+    table = pd.DataFrame({"data_set": fields.data_set.to_numpy(), "twin": twin})
+    return table.groupby("data_set").twin.agg(fields="size", twins="sum", share="mean").reset_index()
+
+
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
+    ladder = pd.read_parquet("results/14_ladder/predictions.parquet")
+    ladder = ladder[ladder.arm.isin(STEPS)]
+
+    with threadpool_limits(8):
+        pooled, steps, parts = [], [], []
+        for scope, large_only in SCOPES.items():
+            found, sizes = split_in_draws(ladder, STEPS, large_only)
+            pooled.append(pooled_table(found, STEPS).assign(scope=scope))
+            steps.append(pooled_steps(found, PAIRS).assign(scope=scope))
+            parts.append(between_minus_inside(found, sizes, STEPS).assign(scope=scope))
+            print(scope, "done")
+        pd.concat(pooled, ignore_index=True).to_csv(OUT / "pooled.csv", index=False)
+        pd.concat(steps, ignore_index=True).to_csv(OUT / "pooled_steps.csv", index=False)
+        pd.concat(parts, ignore_index=True).to_csv(OUT / "between_minus_inside.csv", index=False)
+
+        wrong = pd.read_parquet("results/21_why/predictions.parquet")
+        wrong_year_pooled(wrong_year_in_draws(wrong[wrong.run == "new"])).to_csv(OUT / "wrong_year_pooled.csv",
+                                                                                index=False)
+
+        fields = data.load_fields()
+        stacks = {arm: ladder[ladder.arm == arm].set_index("field_season_id").p for arm in ["L2", "L4"]}
+        load("piece21", "scripts/2_rq2_where/21_why.py").ceiling(fields, stacks).to_csv(OUT / "ceiling.csv", index=False)
+
+        scored = fields[fields.data_set.isin(data.SCORED)].reset_index(drop=True)
+        same_pictures(scored, data.load_pictures()).to_csv(OUT / "same_pictures.csv", index=False)
+
+    table = pd.read_csv(OUT / "pooled.csv")
+    print(table[table.scope == "all fields"].pivot(index="arm", columns="score", values="value").round(3).to_string())
+    print(pd.read_csv(OUT / "wrong_year_pooled.csv").round(3).to_string())
+    print(pd.read_csv(OUT / "ceiling.csv")[["data_set", "scope", "arm", "reliability", "r2", "share"]].round(3).to_string())
+    print(pd.read_csv(OUT / "same_pictures.csv").round(3).to_string())

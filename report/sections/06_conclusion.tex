@@ -1,0 +1,26 @@
+\section{Conclusion and implications}
+\label{sec:conclusion}
+
+\NOTE{To write, after RQ2. One item of ``Next steps'' is written, so that it is not lost.}
+
+\subsection{Conclusion}
+\subsection{Implications}
+\subsection{Limits}
+
+\subsection{Next steps}
+\paragraph{A two-part predictor for a country without labels.}
+RQ3 separates what a model can carry to a new country (the order of fields inside a village) from what it cannot
+(the yield level and the order of villages). The natural next step is to combine two models, each used for the
+part it is good at:
+\begin{equation}
+\hat y_i=\hat\ell_{v(i)}+\hat s\,\hat d_i ,
+\end{equation}
+where $\hat d_i$ is the prediction of the village-centred head, $\hat\ell_v$ an estimate of the level of village
+$v$ and $\hat s$ a scale. Without local labels, the survey-wise z-score head can supply the order of villages;
+with a few local crop cuts per village or region, the level and the scale can be estimated directly. The test is
+a curve: the error in tonnes in a held-out country as a function of the number of local cuts, for the two-part
+predictor against the tonnes head and against the mean of the cuts alone. It answers a practical question: how
+many crop cuts does a programme need in a new country before a satellite model adds to them? A first diagnostic
+with perfectly set level and scale (an upper bound, not a predictor) gives an $R^2$ of 0.093 for the two parts
+together against 0.078 for the tonnes head on the Galileo embedding: a modest gain, because the between-village
+part, which holds most of the variance, is the part that local crop cuts would have to replace.

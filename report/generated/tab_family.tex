@@ -1,0 +1,20 @@
+\begin{table}[H]
+\caption{The centred objective across learners (Galileo embedding): rank inside villages in a held-out country, and the paired gain over the head on tonnes abroad and at home.}
+\label{tab:family}
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\RaggedRight}p{2.25cm}rrll@{}}
+\toprule
+ & \multicolumn{2}{c}{Rank abroad} & \multicolumn{2}{c}{Gain of the centred objective} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Head & tonnes & centred & abroad & at home \\
+\midrule
+Ridge, centred inputs and target & 0.185 & 0.253 & \textbf{+0.068 [+0.047, +0.090]} & +0.011 [$-$0.011, +0.035] \\
+Boosted trees, centred inputs and target & 0.159 & 0.228 & \textbf{+0.069 [+0.046, +0.092]} & +0.015 [$-$0.018, +0.051] \\
+Boosted trees, within loss & 0.159 & 0.223 & \textbf{+0.064 [+0.045, +0.085]} & +0.004 [$-$0.016, +0.026] \\
+Neural network, centred inputs and target & 0.136 & 0.144 & +0.008 [$-$0.020, +0.039] & $-$0.009 [$-$0.032, +0.017] \\
+Neural network, within loss & 0.136 & 0.120 & $-$0.016 [$-$0.046, +0.014] & $-$0.004 [$-$0.025, +0.019] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\scriptsize Mean of nine surveys; 95\,\% intervals from 2,000 paired re-draws of villages; bold = the interval excludes zero. Trees and networks abroad: the regularisation level chosen on inner folds; at home: the middle level.}
+\end{table}
