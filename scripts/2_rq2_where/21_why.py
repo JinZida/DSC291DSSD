@@ -1,41 +1,21 @@
-"""21  Why is the skill inside villages small? Two tests that can rule a reason out.
+"""21 - Why is the inside-village skill small? (RQ2)
 
-A. THE WRONG YEAR. Does a model need THIS season's pictures? Or do the pictures of the same months
-   one year earlier rank the fields of a village just as well? If they do, the model reads a lasting
-   trait of the land (soil, slope, a good farmer), not this season's crop.
+A. Wrong year: fit M (Ridge) and G (trees) twice on the same fields and folds,
+   once on this season's imagery and once on the same months a year earlier.
+   Only month-values clear in both years are kept. Zero line: the true
+   predictions shuffled inside each village-season (20 times).
+   Kenya 2016 and Rwanda 2016 are dropped (no imagery the year before).
+   Note: inputs are the data file's season months (12 bands), not the team
+   pictures of pieces 11-14, so "M" here is not the ladder's M.
+B. Two cuts: label reliability in Zimbabwe 2024 (2r/(1+r)) and Malawi 2023 (r),
+   and the share of it reached by the stacks S1+ and S6+.
+   The paper's Table 12 uses piece 22's version (L2, L4), not this one.
 
-   The pictures: the data file's clearest pass of each season month (12 bands), this season and one
-   year earlier. Not the team pictures: the team file has no pictures of the year before.
-
-   For each data set:
-     1. fields: a field takes part when one season month is clear in both years.
-        Kenya 2016 and Rwanda 2016 have no pictures one year earlier: these seasons are left out.
-     2. X_true and X_wrong: 12 bands + 5 indices of each month that is used. A value stays only
-        where both years have it, so the two tables have the same empty places.
-   For each test fold k = 1, 2, 3, 4:
-     3. split: test = the fields of fold k; train = the other folds minus the 2 km gap
-     4. fit M (Ridge) and G (boosted trees) on the train rows, once on X_true and once on X_wrong;
-        predict the test rows
-     5. shuffle: the true predictions dealt at random inside each village-season of the test rows,
-        20 times. This is the zero line: no order inside the village.
-   Score: the rank inside villages, on the test rows of the 4 folds together, with 95 % intervals
-   from 2000 re-draws of villages. Pairs on the same re-draws:
-        true - wrong      does the model need this season's pictures?
-        wrong - shuffle   do last season's pictures say anything?
-        true - shuffle
-   The same run with shuffled yields is the leak test: then every rank must be near 0.
-
-B. TWO CUTS OF ONE FIELD. Zimbabwe 2024 and Malawi 2023 measured fields twice (two crop cuts).
-   r = the correlation of the two cuts. reliability = the share of the spread of the label that a
-   second measurement would give again: 2r / (1 + r) when the label is the mean of both cuts
-   (Zimbabwe 2024), r when the label is the first cut alone (Malawi 2023).
-   No model can have an R2 above the reliability. share = R2 / reliability: how much of what CAN be
-   explained do the stacks S1+ (experiment 11) and S6+ (experiment 12) explain?
-   "all" = all fields; "inside" = village-seasons of 3 or more fields, with their means taken out.
-
-Writes results/21_why/: predictions.parquet, wrong_year.csv, pairs.csv, shuffle_flags.csv, ceiling.csv
-Reads the stack predictions of results/11_first_ladder/ and results/12_foundation_models/.
-Run from the repository folder:   python scripts/2_rq2_where/21_why.py      (about 15 minutes)
+In:  data file (season-month pictures of both years, label measurements),
+     results of 11 and 12
+Out: results/21_why/ - predictions, wrong_year, pairs, shuffle_flags, ceiling
+     (Table 11)
+Run: python scripts/2_rq2_where/21_why.py   (~15 min)
 """
 import sys
 from pathlib import Path
@@ -135,6 +115,7 @@ def wrong_year_folds(df, y, X_true, X_wrong):
                 p_wrong = models.trees(X_wrong[train], y_train, X_wrong[test])
             table = df.iloc[test][["field_season_id", "data_set", "village", "cell"]].reset_index(drop=True)
             table = table.assign(model=model, fold=k, y=y[test], p_true=p_true, p_wrong=p_wrong)
+            # zero line: order inside each village-season destroyed
             for column, deal in zip(SHUFFLES, deals):
                 table[column] = p_true[deal]
             tables.append(table)
@@ -274,6 +255,7 @@ if __name__ == "__main__":
         for run in ["new", "shuffled"]:
             for data_set in data_sets:
                 df = fields[fields.data_set == data_set].reset_index(drop=True)
+                # keep fields with at least one month clear in both years
                 keep, X_true, X_wrong = matched_inputs(df, this_season, year_before)
                 df = df[keep].reset_index(drop=True)
                 y = df.yield_t_ha.to_numpy()
@@ -291,6 +273,7 @@ if __name__ == "__main__":
     flags["rank_limit"] = 4 * np.sqrt(1.5 / flags.fields_in_cells_of_3.clip(lower=1))    # 4 sigma of chance
     flags["flag"] = (flags.true.abs() > flags.rank_limit) | (flags.wrong.abs() > flags.rank_limit)
     flags.to_csv(OUT / "shuffle_flags.csv", index=False)
+    # S1+/S6+ here; the paper's Table 12 comes from piece 22 (L2/L4)
     table = ceiling(fields, read_stacks())
     table.to_csv(OUT / "ceiling.csv", index=False)
 

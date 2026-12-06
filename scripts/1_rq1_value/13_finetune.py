@@ -1,32 +1,17 @@
-"""13  Fine-tuning: does Presto, trained on our yields, beat the frozen Presto?
+"""13 - Fine-tuning Presto (RQ1): does training the encoder on our yields help?
 
-Main test: PF (Presto fine-tuned) against P0 (the frozen Presto with a Ridge head). Both get the same
-pictures: 10 bands per calendar month, no position. Then: does PF add to the stack of place and simple
-pictures (S1+PF against S1+), and does it beat Ridge on the monthly bands (PF against M)?
-The network and one training run are in src/cropyield/finetune.py.
+Main test: PF (all layers trained) vs P0 (same encoder, frozen, Ridge head).
+PF picks one of 12 settings and 0-40 epochs on the inner folds, then refits
+with 3 seeds and averages them. Also: S1+PF vs S1+, and PF vs M.
 
-For each data set, and for each test fold k = 1, 2, 3, 4:
-    1. split:   test = the fields of fold k; train = the other folds minus the 2 km gap
-    2. P0:      the head is a Ridge on the frozen vectors of the train fields; predict the test fields
-    3. PF:      for each of the 12 settings and each inner fold of the train rows, train 40 epochs and
-                write down the validation error after each epoch (the curves). Take the setting and the
-                number of epochs with the lowest mean error. Train again on all train rows with that
-                choice, once per seed (3 seeds), and predict the test rows. PF = the mean of the 3.
-    4. inner:   P0 and PF also predict each train row, from a fit on its inner fold (one level down).
-                The stacks learn their weights on these predictions.
-    5. stacks:  S1+ (place + simple pictures), S1+P0 = S1+ and P0, S1+PF = S1+ and PF
-Then score the test rows of the 4 folds together.
+Note: the paper's PF numbers come from the saved GPU run
+results/13_finetune_gpu_run/ (older code). This script is the rewrite and
+has not been rerun in full (see README).
 
-The leak test: the same way with shuffled yields, with the base setting g01 and one seed only.
-Then every score must be near 0.
-
-Writes results/13_finetune/:
-    predictions.parquet, shuffled_predictions.parquet, inner_predictions.parquet, curves.parquet,
-    metrics.csv, paired.csv, seeds.csv, shuffle_flags.csv, choices.csv, chosen.csv,
-    curves_summary.csv, best_per_setting.csv
-Run from the repository folder with the Python that has torch (a GPU makes it fast):
-    $env:PYTHONPATH = "src"
-    C:/Users/flori/.venvs/fm-gpu/Scripts/python.exe scripts/1_rq1_value/13_finetune.py     (about 3 to 5 hours)
+In:  data file, team pictures, Presto weights (needs torch; GPU recommended)
+Out: results/13_finetune/ - predictions, inner predictions, curves, choices,
+     metrics, paired, seeds, shuffle_flags
+Run: PYTHONPATH=src python scripts/1_rq1_value/13_finetune.py   (3-5 h)
 """
 import json
 import sys
@@ -50,6 +35,7 @@ def network_arms(ds, train, test, names, seeds, memo, with_p0):
     on the inner folds (for the stacks). Also what each PF fit chose, and its curves."""
     n = len(ds["y"])
     preds, inner_preds, choices, lines = {}, {"PF": np.full(n, np.nan)}, [], []
+    # P0 = zero training epochs: the frozen encoder with its Ridge head
     if with_p0:                                 # P0 = the network with no training step
         preds["P0"] = finetune.train_and_predict(ds, train, test, finetune.GRID["g01"], 0, seeds[0])
         inner_preds["P0"] = np.full(n, np.nan)
@@ -58,6 +44,7 @@ def network_arms(ds, train, test, names, seeds, memo, with_p0):
         preds.update({f"PF@{seed}": p for seed, p in each.items()})
     choices.append({"level": "outer", "inner": -1, **choice})
     lines += [{"level": "outer", **line} for line in found]
+    # inner-fold predictions of P0/PF, used only to learn the stack weights
     for j, (inner_train, inner_test) in enumerate(splits.inner_folds(ds["df"], train)):
         if with_p0:
             inner_preds["P0"][inner_test] = finetune.train_and_predict(ds, inner_train, inner_test,
@@ -161,6 +148,7 @@ if __name__ == "__main__":
             X_M = M.reindex(df.field_season_id).to_numpy()
             for run in ["new", "shuffled"]:
                 if run == "shuffled":                       # the leak test: g01 and one seed only
+                    # leak test: one setting (g01), one seed
                     ds = {**ds, "y": ladder.shuffled(y)}
                 names, seeds = (list(finetune.GRID), finetune.SEEDS) if run == "new" else (["g01"], finetune.SEEDS[:1])
                 memo = {}                                   # a curve run with the same rows is made once

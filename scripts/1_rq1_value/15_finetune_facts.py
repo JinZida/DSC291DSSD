@@ -1,21 +1,16 @@
-"""15  Facts of the fine-tuning run of piece 13, for the paper. No model is fitted.
+"""15 - Fine-tuning facts (RQ1): numbers for the paper; fits nothing.
 
-    recipe.json     the network and one training run, read from src/cropyield/finetune.py: layers, sizes, optimizer,
-                    the 12 settings, epochs, seeds                                              (needs torch)
-    network.csv     each part of the network: how many numbers it holds, how many of them are trained, and
-                    is the part used with our input                                             (needs torch)
-    steps.csv       each final fit (data set x test fold): fields, batches per epoch, the chosen setting and
-                    epochs, gradient steps = batches per epoch x epochs                         (needs torch)
-    promised.csv    fine-tuned against frozen, RMSE change in %: what the inner folds promised at the chosen
-                    setting and epochs, and what the test folds delivered
-    agreement.csv   how alike are the members of the ladder: the correlation of the test predictions of two
-                    members, over all fields and inside villages                                (piece 14)
+  recipe.json, network.csv   network size and training recipe   (needs torch)
+  steps.csv                  gradient steps of each final fit   (needs torch)
+  promised.csv               inner-fold "promised" gain vs test gain of PF
+  agreement.csv              correlation of member predictions (all / inside villages)
 
-Reads the saved run of piece 13 (PIECE below) and results/14_ladder/predictions.parquet.
-Run from the repository folder with the Python that has torch:
-    $env:PYTHONPATH = "src"
-    C:/Users/flori/.venvs/fm-gpu/Scripts/python.exe scripts/1_rq1_value/15_finetune_facts.py          (about 3 minutes)
-A Python with no torch writes the last two tables only.
+Note: recipe and network are read from the rewritten finetune.py, while steps
+and promised come from the saved GPU run (older code). Check the two agree.
+
+In:  results/13_finetune_gpu_run/, results/14_ladder/predictions.parquet
+Out: results/15_finetune_facts/
+Run: PYTHONPATH=src python scripts/1_rq1_value/15_finetune_facts.py   (~3 min)
 """
 import itertools
 import json

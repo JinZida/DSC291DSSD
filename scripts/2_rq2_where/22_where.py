@@ -1,23 +1,18 @@
-"""22  Where does the skill lie (RQ2)? The ladder of piece 14 and the wrong-year test of piece 21, scored once more.
+"""22 - Where does the skill lie? (RQ2)  Fits nothing; rescores saved predictions.
 
-No model is fitted: every number comes from saved predictions.
+A. Split of R2 for each rung L0-L4: R2 = part between + part inside, as the
+   mean of the nine data sets with village-bootstrap intervals; per data set,
+   between minus inside with Holm over the 9.
+B. The same, on village-seasons of 3+ fields only.
+C. Wrong-year ranks of piece 21, mean of the nine data sets.
+D. Two-cut ceiling for L2 and L4 (Table 12).
+E. Share of fields whose imagery equals another field's in the same village-season.
 
-A. THE SPLIT OF EACH RUNG, OVER THE NINE DATA SETS. R2 = part between + part inside (cropyield.scores.split_r2).
-   For each rung L0 ... L4: R2, the two parts, R2 between, R2 inside and the rank inside villages, as the mean
-   of the 9 data sets with a 95 % interval. In each re-draw of villages we take the mean of the 9 data sets;
-   data set i has its own re-draws (seed [SEED, i]). The same for the difference of two rungs.
-   Per data set: part between minus part inside (is "mostly between" clear?), Holm over the 9 data sets.
-B. LARGE VILLAGE-SEASONS ONLY. A village-season of one field is all "between". So A once more on the test
-   fields of village-seasons with 3 or more fields.
-C. THE WRONG YEAR, OVER THE NINE DATA SETS. The three ranks of piece 21 (this season's pictures, last
-   season's pictures, the shuffle) as the mean of the 9 data sets, and their paired differences.
-D. TWO CUTS OF ONE FIELD. The ceiling of piece 21 for the stacks of the ladder (L2 and L4).
-E. THE SAME PICTURES. The share of fields whose pictures equal those of another field of their village-season.
-   No model can tell such fields apart.
-
-Writes results/22_where/: pooled.csv, pooled_steps.csv, between_minus_inside.csv, wrong_year_pooled.csv,
-ceiling.csv, same_pictures.csv
-Run from the repository folder:   python scripts/2_rq2_where/22_where.py      (about 15 minutes)
+In:  results/14_ladder/predictions.parquet, results/21_why/predictions.parquet,
+     data file, team pictures
+Out: results/22_where/ - pooled, pooled_steps, between_minus_inside,
+     wrong_year_pooled, ceiling, same_pictures   (Table 6, Figure 5, Appendix E)
+Run: python scripts/2_rq2_where/22_where.py   (~15 min)
 """
 import importlib.util
 from pathlib import Path
@@ -70,11 +65,13 @@ def split_in_draws(pred, arms, large_only=False, draws=scores.DRAWS):
             keep = scores.cell_size(meta.cell.to_numpy()) >= scores.MIN_CELL
             wide, meta = wide[keep], meta[keep]
         y, cells = meta.y.to_numpy(), meta.cell.to_numpy()
+        # each data set has its own seed, so the mean of 9 has independent draws
         W = scores.village_draws(meta.village.to_numpy(), draws, seed=[scores.SEED, index])
         found[data_set] = {}
         for arm in arms:
             p = wide[arm].to_numpy()
             drawn = scores.scores_in_draws(y, p, cells, W)
+            # no order inside villages (e.g. place models) counts as rank 0
             drawn["rank_inside"] = np.nan_to_num(scores.rank_inside_in_draws(y, p, cells, W), nan=0.0)
             drawn["between_minus_inside"] = drawn["part_between"] - drawn["part_inside"]
             found[data_set][arm] = drawn

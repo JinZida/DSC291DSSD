@@ -50,7 +50,9 @@ of a field into one vector. We use seven (Table~\ref{tab:models}) and treat them
 and its vector receives a ridge head. Three differences matter for reading the results. \emph{What the encoder
 reads, and who ran it.} Five representations are computed by us from Sentinel-2 imagery alone, so a gain over the
 spectral features is a gain of the representation. AlphaEarth and TESSERA are annual maps released by their
-authors; they draw on more sensors and on the whole calendar year, so their gain can also come from more input.
+authors; they draw on more sensors and on the whole calendar year, so their gain can also come from more input. Neither has a vector before 2017; such fields receive the training
+median of the vector, which lets a head learn a level for 2016, so both are also scored on the fields that have a
+vector (\texttt{12\_foundation\_models}).
 \emph{Size.} The encoders span three orders of magnitude, from 0.4 to about 480 million parameters.
 \emph{Pre-training.} The objectives range from masked reconstruction to none at all: random convolutional
 filters~\cite{Rolf2021} are a control for what pre-training adds.
@@ -161,8 +163,10 @@ a lasting trait of the place, such as the soil, the slope or a field that is wel
 two apart we fit the same learner twice on the same fields, yields and folds (\texttt{21\_why}): once on this
 season's imagery and once on the imagery of the same months one year earlier, with only the months that are clear
 in both years. What last season's imagery achieves is the land; what this season's imagery adds is the crop. The
-zero line is the first set of predictions shuffled inside each village-season. The learners are ridge regression
-and boosted trees on the monthly bands.
+zero line is the same predictions shuffled inside each village-season, averaged over 20 shuffles. The learners are
+ridge regression and boosted trees on the bands and indices of the season months, taken from the pictures of the
+data file, which hold both years; the ladder uses the calendar months of the team pictures, so the input is not
+the same as that of M in Table~\ref{tab:ladder_def}.
 
 \paragraph{Two cuts of one field.}
 No model can explain more of a label than the label repeats. In Zimbabwe 2024 the yield of a field is the mean

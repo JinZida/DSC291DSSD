@@ -61,7 +61,8 @@ smoke test and was replaced before the full run.
 
 \input{generated/tab_finetune}
 
-\paragraph{Fine-tuning in detail.} The surveys are small for a network: a final fit has 141 to 10,010 training
+\paragraph{Fine-tuning in detail.} The PF numbers come from one saved GPU run of an earlier build of the code;
+\texttt{13\_finetune.py} is its shorter rewrite and was not run again in full. The surveys are small for a network: a final fit has 141 to 10,010 training
 fields, an epoch is 5 to 43 gradient steps, and a whole fit takes 14 to 1,558 steps (median 392; fewer than 100
 in 7 of the 36 fits). No setting stands out: the 36 final fits chose nine of the twelve settings, the most
 frequent one (Adam with an $L_2$ penalty) ten times, and two fits stopped at the limit of 40 epochs. Single
@@ -113,7 +114,7 @@ for 39.6\,\% of the fields in Tanzania, 14.1\,\% in Kenya, 6.3\,\% in Zambia and
 (\texttt{scripts/2\_rq2\_where/22\_where.py}).
 
 \paragraph{The wrong year, by learner.} Averaged over the nine surveys, boosted trees reach a rank inside
-villages of 0.19 with this season's imagery and 0.10 with that of the year before (difference 0.09, 0.05 to
+villages of 0.19 with this season's imagery and 0.10 with that of the year before (difference 0.08, 0.05 to
 0.12); for ridge the two are 0.21 and 0.06 (Table~\ref{tab:wrongyear}). Last season's imagery beats the shuffled
 predictions clearly in two surveys with ridge and in four with trees. A run with shuffled yields gives no rank
 above chance in any survey.

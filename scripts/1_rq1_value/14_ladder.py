@@ -1,56 +1,22 @@
-"""14  The step-up ladder (RQ1): what does each kind of model add to a model that knows the place and the year?
+"""14 - Step-up ladder (RQ1): what does each kind of model add?
 
-One ladder. Each step adds members to the stack of the step before:
+Rungs (each stack adds members to the rung below):
+  L0 place          R1, D
+  L1 + year         RG, SY, R1S
+  L2 + spectral     A1, M, G
+  L3 + frozen FM    P, GL, GB, OE, AE, TS, MK
+  L4 + fine-tuned   PF  (read from the saved GPU run of piece 13)
+Stack weights: non-negative least squares on inner-fold predictions.
+Combiners (OLS, RF, GBT, MLP) replace the weighted sum on the L4 members.
+Their settings were fixed after one smoke test on Malawi 2023 (Appendix D).
+Side check: L3 with only season-made models (L3s) or only annual products (L3a).
+Start-up check: L0-L2 must equal S0, S0+, S1+ of piece 11; L3 must equal S7+ of 12.
 
-    L0  place                          R1   the mean yield of the 10 nearest training fields
-                                       D    the mean yield of the training fields of the same district
-    L1  + year                         RG   the mean yield of the training fields of the same region
-                                       SY   ... of the same season
-                                       R1S  ... of the 10 nearest training fields of the same season
-    L2  + spectral features            A1   Ridge on 10 season numbers (peak and mean of 5 vegetation indices)
-                                       M    Ridge on the monthly table (10 bands and 5 indices x 12 months)
-                                       G    boosted trees on the monthly table
-    L3  + frozen foundation models     P GL GB OE AE TS MK   a Ridge head on each stored vector (piece 12)
-    L4  + fine-tuned foundation model  PF   Presto after training all its layers on our yields (piece 13)
-
-THE STACK of step k is the model of that step:
-
-    yhat_i  =  w_0  +  sum over the members m of steps 0..k of   w_m * yhat_(i,m)          every w_m >= 0
-
-The weights are learned by non-negative least squares (cropyield.models.stack) on predictions of the TRAIN fields
-that each member made from a fit that did not see them (the inner folds, each with its own 2 km gap). So a
-member gets weight only for what it adds out of sample, and no test yield is used. A member that a data set
-does not have (D, MK) is left out there.
-
-THE COMBINER (the last step): the same members and the same inner predictions as L4, but another function in
-place of the weighted sum:
-    NNLS  the weighted sum above (= L4)
-    OLS   a weighted sum with free weights (they may be negative)
-    RF    a random forest on the member predictions
-    GBT   boosted trees on the member predictions (the settings of cropyield.models.trees)
-    MLP   a small neural net (one hidden layer of 16 units) on the standardised member predictions and the
-          standardised yield, with a strong weight penalty and early stopping on a fifth of the train fields;
-          the mean of 5 seeds
-The settings of RF, GBT and MLP are fixed below and nothing is tuned on a score. One change was made after a
-smoke test on the smallest data set (Malawi 2023, about 150 train fields): a first net with two hidden layers,
-a weak penalty and no early stopping learned the train fields by heart (R2 about -10), so the net below is
-smaller, has a strong penalty and stops early. The full run was made once, with these settings.
-
-Split: village folds 1-4 inside each data set, with the 2 km gap (piece 11). Scores pool the 4 test folds.
-PF comes from the saved run of piece 13 on a team GPU (PARTS below): its predictions of the test fields and of
-the train fields (inner folds) for each village fold. Every other member is fitted here.
-
-Checks at the start: L0, L1, L2 must give the stacks S0, S0+, S1+ of piece 11, and L3 the stack S7+ of piece 12.
-
-SIDE CHECK (which frozen models carry rung L3?). Two of the seven are annual products of other groups (AE, TS):
-they cover the calendar year. The other five were made from the months of the season. From the saved
-predictions, two more stacks:   L3s = L2 and P, GL, GB, OE, MK        L3a = L2 and AE, TS
-
-Writes results/14_ladder/: predictions.parquet (test fields: members, steps, combiners), inner.parquet (the inner
-predictions of the members), weights.csv, reproduce.csv, metrics.csv, steps.csv, pooled.csv, side_metrics.csv,
-side_steps.csv, side_pooled.csv
-Run from the repository folder:   python scripts/1_rq1_value/14_ladder.py      (about 1 hour, 5 processes)
-                                  python scripts/1_rq1_value/14_ladder.py side (only the side check, from the saved files)
+In:  data file, team pictures, results/13_finetune_gpu_run/parts, results of 11 and 12
+Out: results/14_ladder/ - predictions, inner, weights, reproduce, metrics, steps,
+     pooled, side_metrics, side_steps, side_pooled   (Table 5, Figure 3)
+Run: python scripts/1_rq1_value/14_ladder.py         (~1 h)
+     python scripts/1_rq1_value/14_ladder.py side    (side check only)
 """
 import importlib.util
 import sys
@@ -171,17 +137,20 @@ def one_data_set(data_set):
         for k in splits.OPEN_FOLDS:
             train, test = splits.village_split(df, k)
             preds, inner = member_predictions(df, y, {"A1": X_A1, "M": X_M, **X_vectors}, {"G": X_M}, train, test)
+            # PF is not refitted here: read from the saved GPU run
             preds["PF"] = pf_test[k].reindex(ids[test]).to_numpy()
             inner["PF"] = np.full(len(df), np.nan)
             inner["PF"][train] = pf_inner[k].reindex(ids[train]).to_numpy()
             assert np.isfinite(preds["PF"]).all() and np.isfinite(inner["PF"][train]).all(), (data_set, k)
 
             members = []
+            # each rung's stack = all members up to that rung
             for step, _, new in LADDER:                         # the stack of each step
                 members = members + new
                 preds[step], w, P_inner, P_test = stack_of(members, preds, inner, y, train)
                 weights += [{"data_set": data_set, "fold": k, "step": step, "member": m, "weight": value}
                             for m, value in w.items()]
+            # P_inner/P_test come from the last rung (L4)
             for combiner in COMBINERS:                          # the members of L4, another function
                 preds[combiner] = combine(combiner, P_inner, y[train], P_test)
 
@@ -255,6 +224,7 @@ if __name__ == "__main__":
     pd.concat([f[1] for f in found], ignore_index=True).to_parquet(OUT / "inner.parquet", index=False)
     pd.concat([f[2] for f in found], ignore_index=True).to_csv(OUT / "weights.csv", index=False)
 
+    # largest_gap should be ~0; otherwise pieces 11/12 and 14 disagree
     check = reproduce(pred)
     check.to_csv(OUT / "reproduce.csv", index=False)
     print(check.to_string())
