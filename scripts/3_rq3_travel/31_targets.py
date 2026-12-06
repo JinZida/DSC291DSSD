@@ -36,10 +36,16 @@ Steps:
     6. boxes:     the rank inside 2 km boxes in place of villages (a side check, point values only)
     7. leak test: with shuffled yields, is a score farther from 0 than chance allows?
 
+Robustness run (country setting only): CROPYIELD_COUNTRY_INNER=country chooses each Ridge penalty
+abroad by holding out one training country at a time (splits.country_inner_folds) instead of
+village folds. It writes to results/31_targets/country_inner/ and leaves the main run untouched.
+Both runs write alphas.csv: the penalty chosen for each setting, fold and Ridge model.
+
 Writes results/31_targets/: predictions.parquet, ranks.csv, families.csv, controls.csv, boxes.csv,
-shuffle_flags.csv  (pieces 32, 33, 34, 35, 36 and 41 read predictions.parquet)
+shuffle_flags.csv, alphas.csv  (pieces 32, 33, 34, 35, 36 and 41 read predictions.parquet)
 Run from the repository folder:   python scripts/3_rq3_travel/31_targets.py      (about 45 minutes)
 """
+import os
 import sys
 from pathlib import Path
 
@@ -50,7 +56,9 @@ from threadpoolctl import threadpool_limits
 
 from cropyield import data, extra, features, models, scores, splits
 
-OUT = Path("results/31_targets")
+INNER = os.environ.get("CROPYIELD_COUNTRY_INNER", "village")   # "village" (main run) or "country" (robustness)
+assert INNER in ("village", "country"), INNER
+OUT = Path("results/31_targets") / ("country_inner" if INNER == "country" else "")
 HELD = ["KEN", "MWI", "ZWE", "TZA", "ZMB", "RWA"]           # Burundi and Uganda only train
 PICTURES = ["A1", "M", "GL"]
 TARGETS = ["", "z", "c"]
@@ -173,7 +181,7 @@ def make_targets(df, y, train):
     return {"": (train, tonnes), "z": (train, z), "c": (large, centred)}
 
 
-def fit_all(df, y, inputs, centred, controls, train, test):
+def fit_all(df, y, inputs, centred, controls, train, test, inner_rule=splits.inner_folds, log=None):
     """Fit the 9 heads and the 14 controls on the rows `train`; predict the rows `test`. Gives {arm: p}."""
     targets = make_targets(df, y, train)
     preds = {}
@@ -181,13 +189,17 @@ def fit_all(df, y, inputs, centred, controls, train, test):
         for kind in TARGETS:
             rows, target = targets[kind]
             X = centred[name] if kind == "c" else inputs[name]
-            preds[name + kind] = models.ridge(X, target, rows, test, splits.inner_folds(df, rows))
+            preds[name + kind], alpha = models.ridge(X, target, rows, test, inner_rule(df, rows), return_alpha=True)
+            if log is not None:
+                log.append({"arm": name + kind, "alpha": alpha})
     for name, X in controls.items():
         rows, target = targets["c" if name.endswith("c") else ""]
         if name in TREES:
             preds[name] = models.trees(X[rows], target[rows], X[test])
         else:
-            preds[name] = models.ridge(X, target, rows, test, splits.inner_folds(df, rows))
+            preds[name], alpha = models.ridge(X, target, rows, test, inner_rule(df, rows), return_alpha=True)
+            if log is not None:
+                log.append({"arm": name, "alpha": alpha})
     preds["ZERO"] = np.zeros(len(test))
     return preds
 
@@ -199,18 +211,26 @@ def long_table(df, y, test, preds, setting, fold):
                       for arm, p in preds.items()], ignore_index=True)
 
 
-def country_setting(df, y, inputs, centred, controls, countries):
-    """Hold out one country at a time: train on all fields of the other countries."""
+def country_setting(df, y, inputs, centred, controls, countries, log=None):
+    """Hold out one country at a time: train on all fields of the other countries.
+    With INNER = "country" the penalty is chosen by holding out one training country at a time."""
     tables = []
+    if INNER == "country":
+        inner_rule = lambda frame, rows: splits.country_inner_folds(frame, rows, countries=HELD)
+    else:
+        inner_rule = splits.inner_folds
     for country in countries:
         train, test = splits.country_split(df, country)
-        preds = fit_all(df, y, inputs, centred, controls, train, test)
+        found = []
+        preds = fit_all(df, y, inputs, centred, controls, train, test, inner_rule, found)
+        if log is not None:
+            log += [{"setting": "country", "fold": country, **line} for line in found]
         print(f"  {country} held out: {len(train):,} train, {len(test):,} test")
         tables.append(long_table(df, y, test, preds, "country", country))
     return tables
 
 
-def village_setting(df, y, inputs, centred, controls, data_sets):
+def village_setting(df, y, inputs, centred, controls, data_sets, log=None):
     """Inside one data set: test = village fold k; train = the other folds of that data set minus the 2 km gap."""
     tables = []
     for data_set in data_sets:
@@ -218,7 +238,10 @@ def village_setting(df, y, inputs, centred, controls, data_sets):
         for k in splits.OPEN_FOLDS:
             train, test = splits.village_split(df, k)
             train, test = train[here[train]], test[here[test]]          # the fields of this data set only
-            preds = fit_all(df, y, inputs, centred, controls, train, test)
+            found = []
+            preds = fit_all(df, y, inputs, centred, controls, train, test, log=found)
+            if log is not None:
+                log += [{"setting": "village", "data_set": data_set, "fold": k, **line} for line in found]
             tables.append(long_table(df, y, test, preds, "village", k))
         print(f"  {data_set}: village folds 1-4 done")
     return tables
@@ -301,7 +324,7 @@ if __name__ == "__main__":
     in_use = set(fields.country_iso3[fields.data_set.isin(data_sets)])
     countries = [country for country in HELD if country in in_use]
 
-    tables = []
+    tables, alphas = [], []
     with threadpool_limits(4):
         inputs, centred = picture_inputs(fields)
         controls = control_tables(fields)
@@ -310,13 +333,15 @@ if __name__ == "__main__":
             if run == "shuffled":
                 y = shuffled(fields, y)
             print(run)
-            found = (country_setting(fields, y, inputs, centred, controls, countries)
-                     + village_setting(fields, y, inputs, centred, controls, data_sets))
+            log = alphas if run == "new" else None
+            found = (country_setting(fields, y, inputs, centred, controls, countries, log)
+                     + village_setting(fields, y, inputs, centred, controls, data_sets, log))
             tables += [table.assign(run=run) for table in found]
     pred = pd.concat(tables, ignore_index=True)
 
     OUT.mkdir(parents=True, exist_ok=True)
     pred.to_parquet(OUT / "predictions.parquet", index=False)
+    pd.DataFrame(alphas).to_csv(OUT / "alphas.csv", index=False)
     new = pred[pred.run == "new"]
     ranks = scores.rank_table(new, by=("setting", "data_set", "arm"))
     ranks.to_csv(OUT / "ranks.csv", index=False)

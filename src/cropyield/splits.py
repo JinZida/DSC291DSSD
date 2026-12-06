@@ -50,6 +50,25 @@ def inner_folds(df, train):
     return folds
 
 
+def country_inner_folds(df, train, countries=None, gap_km=GAP_KM):
+    """Inner folds for a leave-one-country-out fit: each training country is held out once.
+
+    The same idea as the outer test, one level down: the penalty is chosen for a country the
+    head has not seen. A training field within 2 km of the held-out country (across a border)
+    leaves the inner training rows. `countries` = the countries that may be held out
+    (default: every country in `train`)."""
+    country = df.country_iso3.to_numpy()[train]
+    held = set(country) if countries is None else set(countries) & set(country)
+    points = xyz(df)
+    folds = []
+    for name in sorted(held):
+        inner_test, inner_train = train[country == name], train[country != name]
+        if gap_km:
+            inner_train = inner_train[~near(points[inner_train], points[inner_test], gap_km)]
+        folds.append((inner_train, inner_test))
+    return folds
+
+
 # ---------------------------------------------------------------- distances
 
 def xyz(df):

@@ -112,7 +112,7 @@ def ridge_predict(X_train, y_train, X_test, alphas):
     return np.stack([X_test @ (Vt.T @ (d / (d ** 2 + alpha) * Uty)) + y_mean for alpha in alphas])
 
 
-def ridge(X, y, train, test, inner_folds, alphas=ALPHAS):
+def ridge(X, y, train, test, inner_folds, alphas=ALPHAS, return_alpha=False):
     """Choose the penalty on the inner folds of the training rows, then fit on all training rows.
     `inner_folds` = list of (inner_train, inner_test) row numbers, all inside `train`."""
     error = np.zeros(len(alphas))
@@ -120,7 +120,8 @@ def ridge(X, y, train, test, inner_folds, alphas=ALPHAS):
         p = ridge_predict(X[inner_train], y[inner_train], X[inner_test], alphas)
         error += ((p - y[inner_test]) ** 2).mean(axis=1)
     best = alphas[np.argmin(error)]
-    return ridge_predict(X[train], y[train], X[test], [best])[0]
+    p = ridge_predict(X[train], y[train], X[test], [best])[0]
+    return (p, float(best)) if return_alpha else p      # return_alpha: also give the chosen penalty
 
 
 # ---------------------------------------------------------------- boosted trees
