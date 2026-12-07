@@ -254,18 +254,45 @@ def test_paper_entry_points_stop_before_mixing_fine_tuning_runs(piece, upstream,
     for folder in ["5_figures", "6_tables"]:
         shutil.copytree(root / "scripts" / folder, tmp_path / "scripts" / folder, ignore=shutil.ignore_patterns("__pycache__"))
     results = tmp_path / "results"
-    archive = results / "13_finetune_gpu_run"
-    archive.mkdir(parents=True)
-    (archive / "manifest.json").write_text(json.dumps({"made_from": {"predictions_sha256": "a" * 64}}))
+    from cropyield import data
+
+    model_run = results / "13_finetune"
+    model_run.mkdir(parents=True)
+    receipt = {"source": "13_finetune", "sha256": "a" * 64,
+               "fold_protocol": data.FOLD_PROTOCOL, "fold_sha256": data.FOLD_SHA256}
+    (model_run / "finetune_source.json").write_text(json.dumps(receipt))
     for name in ["chosen.csv", "choices.csv", "curves_summary.csv", "best_per_setting.csv"]:
-        (archive / name).touch()
+        (model_run / name).touch()
     for name in ["14_ladder", "15_finetune_facts", "22_where"]:
         folder = results / name
         folder.mkdir()
-        (folder / "finetune_source.json").write_text(json.dumps({"source": "13_finetune", "sha256": "b" * 64}))
+        (folder / "finetune_source.json").write_text(json.dumps({**receipt, "sha256": "b" * 64}))
     script = next((tmp_path / "scripts").glob(f"*/{piece}_*.py"))
-    monkeypatch.setenv("CROPYIELD_FINETUNE_SOURCE", "archive")
+    monkeypatch.setenv("CROPYIELD_FINETUNE_SOURCE", "current")
     monkeypatch.chdir(tmp_path)
     with pytest.raises(ValueError, match=f"python run_all.py {upstream}'"):
         runpy.run_path(str(script), run_name="__main__")
     assert not (results / "figures").exists() and not (tmp_path / "report/generated").exists()
+def test_signed_r2_contributions_are_visible_and_shares_use_net_skill(monkeypatch):
+    chart = load("components", "scripts/5_figures/53_where_figures.py")
+    names = ["kenya_oaf", "malawi_2022"]
+    monkeypatch.setattr(chart.F, "ORDER", names)
+    survey = pd.DataFrame(dict(data_set=names, arm="L4", part_between=[.3, -.4], part_inside=[-.1, .1], s=.4))
+    pooled = pd.DataFrame(dict(data_set=["pooled"], scope="all fields", arm="L4", part_between=-.05,
+                               part_inside=0., s=.4))
+    ladder = pd.DataFrame([dict(arm=arm, score=score, value=v, scope="all fields")
+                           for arm in chart.STEPS for score, v in (("part_between", .7), ("part_inside", -.4),
+                                                                   ("r2", .3))])
+    fig, (left, right) = chart.plt.subplots(1, 2)
+    try:
+        chart.panel_ladder(left, ladder)
+        chart.panel_data_sets(right, survey, pooled)
+        assert [p.get_height() for p in left.containers[1]] == [-.4] * 5
+        assert all(p.get_y() == 0 for p in left.containers[1])
+        assert left.get_ylim()[0] < -.4 < .7 < left.get_ylim()[1]
+        np.testing.assert_allclose([p.get_width() for p in right.patches[:4]], [.3, -.1, -.4, .1])
+        assert right.get_xlim()[0] < -.4 < .3 < right.get_xlim()[1]
+        assert "150 %" in {label.get_text() for label in right.texts}
+        assert "—" in {label.get_text() for label in right.texts}
+    finally:
+        chart.plt.close(fig)

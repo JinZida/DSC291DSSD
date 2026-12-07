@@ -1,7 +1,7 @@
 """33  Why does the village-centred stack keep the order of fields in a new country? Three checks of the math.
 
-Pieces 31 and 32 show WHAT happens: in a held-out country the stack on the village-centred target orders the fields
-of a village better than the stack on tonnes; in held-out villages the two are alike. This piece checks WHY.
+Pieces 31 and 32 compare the village-centred stack with the stack on tonnes in held-out countries and villages.
+This piece checks how the individual linear heads behave in the same two settings.
 
 The math (Section 4.7 and Appendix G of the paper) is for ONE linear head. The order inside a village depends only
 on the slope b. Split the training data into a part inside villages (W) and a part between villages (B):
@@ -24,12 +24,10 @@ The three checks (the three panels of the "why" figure in Appendix G):
     2. where the inputs vary: the share of the spread of each input number between countries, between surveys,
        between villages and inside villages (and the same for the yield).
     3. place: can a linear classifier tell the country of a field from the raw input, and from the input centred
-       in its village? (5 folds of whole villages, balanced accuracy; chance = 1 / 8 countries)
+       in its village? (the same four development folds, balanced accuracy; chance = 1 / 8 countries)
 
 Two settings, as in piece 31: country (hold out one country) and village (folds 1-4 inside one survey, 2 km gap).
 Writes results/33_why_centring/: predictions.parquet, pooled.csv, paired.csv, place_shares.csv, place_classifier.csv
-With CROPYIELD_COUNTRY_INNER=country, use the matching results of 31, tune the new heads on held-out
-source countries abroad and write to results/33_why_centring/country_inner/. Run 31 in that mode first.
 Run from the repository folder:   python scripts/3_rq3_travel/33_why_centring.py      (about 25 minutes, 8 processes)
 """
 import importlib.util
@@ -41,10 +39,9 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import balanced_accuracy_score
-from sklearn.model_selection import GroupKFold
 from threadpoolctl import threadpool_limits
 
-from cropyield import data, features, models, scores, splits
+from cropyield import data, features, models, scores, splits, transfer
 
 OUT = Path("results/33_why_centring")
 ALPHABET = sorted(data.SCORED)
@@ -56,8 +53,6 @@ spec = importlib.util.spec_from_file_location("piece31", "scripts/3_rq3_travel/3
 piece31 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(piece31)                          # its splits, targets, centring and long table, as they are
 PRED31 = piece31.OUT / "predictions.parquet"
-if piece31.INNER == "country":
-    OUT = OUT / "country_inner"
 
 
 def one_input(name, df):
@@ -72,29 +67,30 @@ def one_input(name, df):
 
 # ---------------------------------------------------------------- 1. which side to centre
 
-def fit_arms(df, y, X, Xw, train, test, inner_rule=splits.inner_folds):
+def fit_arms(df, y, X, Xw, train, test):
     """The 2 new Ridge heads of one split. X = the input as it is, Xw = centred in the cells. Gives {arm: p}."""
     targets = piece31.make_targets(df, y, train)
     _, tonnes = targets[""]
     large, centred = targets["c"]                         # the rows of C: cells with 3+ train fields
-    return {"Yc": models.ridge(X, centred, large, test, inner_rule(df, large),
+    return {"Yc": models.ridge(X, centred, large, test, splits.inner_folds(df, large),
                                target_rule=partial(piece31.target_values, df, y, "c")),
-            "Xc": models.ridge(Xw, tonnes, train, test, inner_rule(df, train))}
+            "Xc": models.ridge(Xw, tonnes, train, test, splits.inner_folds(df, train))}
 
 
 def all_fits(df, y, X, Xw):
     """Both settings, the same splits as piece 31, and the heads T, Z, C of piece 31 beside the new ones."""
     tables = []
-    inner_rule = piece31.country_penalty_folds if piece31.INNER == "country" else splits.inner_folds
     for country in piece31.HELD:
         train, test = splits.country_split(df, country)
-        found = fit_arms(df, y, X, Xw, train, test, inner_rule)
+        found = fit_arms(df, y, X, Xw, train, test)
         tables.append(piece31.long_table(df, y, test, found, "country", country))
     for data_set in data.SCORED:
         here = (df.data_set == data_set).to_numpy()
         for k in splits.OPEN_FOLDS:
             train, test = splits.village_split(df, k)
             train, test = train[here[train]], test[here[test]]
+            if not len(test):
+                continue
             tables.append(piece31.long_table(df, y, test, fit_arms(df, y, X, Xw, train, test), "village", k))
     pred = pd.concat(tables, ignore_index=True)
     return pred[pred.data_set.isin(data.SCORED)]
@@ -102,7 +98,8 @@ def all_fits(df, y, X, Xw):
 
 def heads_of_31(name):
     """T, Z, C of one input: the saved predictions of piece 31 (run "new")."""
-    old = pd.read_parquet(PRED31, filters=[("run", "==", "new"), ("arm", "in", [name + k for k in FROM_31.values()])])
+    old = transfer.read_predictions(PRED31, filters=[("run", "==", "new"),
+                                                     ("arm", "in", [name + k for k in FROM_31.values()])])
     letter = {name + kind: arm for arm, kind in FROM_31.items()}
     return old.assign(arm=old.arm.map(letter)).drop(columns="run")
 
@@ -121,7 +118,11 @@ def rank_tables(pred):
         for data_set in data.SCORED:
             rows = part[part.data_set == data_set]
             wide = rows.pivot(index="field_season_id", columns="arm", values="p").sort_index()
-            meta = rows.drop_duplicates("field_season_id").set_index("field_season_id").loc[wide.index]
+            meta = rows[["field_season_id", "y", "village", "cell"]].drop_duplicates().set_index("field_season_id")
+            if (not meta.index.is_unique or set(wide.columns) != set(ARMS)
+                    or not np.isfinite(wide.to_numpy()).all()):
+                raise ValueError(f"Unmatched field outcomes or model predictions in {setting}, {data_set}")
+            meta = meta.loc[wide.index]
             W = scores.village_draws(meta.village.to_numpy(), seed=[scores.SEED, ALPHABET.index(data_set)])
             for arm in ARMS:
                 drawn[(data_set, arm)] = scores.rank_inside_in_draws(meta.y.to_numpy(), wide[arm].to_numpy(),
@@ -160,12 +161,16 @@ def variance_shares(values, df):
 # ---------------------------------------------------------------- 3. place
 
 def place_classifier(X, Xw, df):
-    """Can the country be told from x? From x centred in its village? 5 folds of whole villages."""
+    """Can the country be told from x? From x centred in its village? Use each open fold once."""
     country = df.country_iso3.to_numpy()
+    folds = [splits.village_split(df, k) for k in splits.OPEN_FOLDS]
+    if (not np.array_equal(np.sort(np.concatenate([valid for _, valid in folds])), np.arange(len(df)))
+            or any(set(country[train]) != set(country) for train, _ in folds)):
+        raise ValueError("Every development field needs one test prediction and every training fold all countries")
     lines = []
     for name, values in [("as it is", X), ("centred in its village", Xw)]:
         guess = np.empty(len(country), dtype=object)
-        for train, test in GroupKFold(5).split(values, country, df.village.to_numpy()):
+        for train, test in folds:
             A, B = models.prepare(values[train], values[test])
             model = LogisticRegression(max_iter=2000, C=1.0, class_weight="balanced")
             guess[test] = model.fit(A, country[train]).predict(B)

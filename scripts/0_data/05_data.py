@@ -1,8 +1,7 @@
 """05  The data: how many fields each data set has, and how many of them are locked.
 
-Each kept field-season is in one frozen village fold, 0 to 4. Fold 0, and each field within 2 km of
-it, is LOCKED for one final test: no model and no score sees these fields. The other fields (folds 1
-to 4) are the OPEN fields: all models train and test on them.
+Each retained field-season belongs to one all-year spatial component. Fold 0
+is sealed. All reported model fits and scores use development folds 1 to 4.
 
 Steps:
     1. read every kept field, the locked ones too: data set, village, year, fold, lock. No yield.
@@ -25,12 +24,11 @@ OUT = Path("results/05_data")
 
 def kept_fields():
     """Every kept field-season, the locked ones too: data set, village, year, fold and lock. No yield."""
-    df = data.query("""
-        select f.field_season_id, f.data_set, f.country_iso3, f.season_year,
-               coalesce(f.season, '') as season, f.village, f.region, f.fold, f.locked, l.strict
-        from folds f join labels l using (field_season_id)
-        order by f.field_season_id
-    """)
+    df = data.field_metadata()
+    strict = data._read("""select field_season_id, strict from labels
+                           semi join selected_fields using (field_season_id)""", fields=data.development_folds())
+    df = df.merge(strict, on="field_season_id", how="left", validate="one_to_one")
+    df["locked"] = df.fold.eq(0)
     # the village-season, with the same rule as data.load_fields (that loader has no locked rows)
     df["cell"] = df.village + "|" + df.season_year.astype(str) + "|" + df.season
     df["open"] = ~df.locked & df.fold.isin(splits.OPEN_FOLDS)
@@ -57,9 +55,12 @@ def counts(kept):
 
 def funnel():
     """All label rows of the data file, by the reason they were left out ('kept' = not left out)."""
-    return data.query("""
-        select coalesce(exclusion_reason, 'kept') as reason, sum(n_rows)::bigint as label_rows
-        from funnel_counts group by all order by label_rows desc
+    return data._read("""
+        select case when keep then 'kept'
+                    when exclusion_reason in ('zimbabwe_2024_zero','no_yield','yield_formula_mismatch',
+                                               'yield_above_15_t_ha') then 'label_rule'
+                    else exclusion_reason end as reason, count(*) as label_rows
+        from labels group by all order by label_rows desc, reason
     """)
 
 

@@ -18,7 +18,8 @@ THE STACK of step k is the model of that step:
     yhat_i  =  w_0  +  sum over the members m of steps 0..k of   w_m * yhat_(i,m)          every w_m >= 0
 
 The weights are learned by non-negative least squares (cropyield.models.stack) on predictions of the TRAIN fields
-that each member made from a fit that did not see them (the inner folds, each with its own 2 km gap). So a
+that each member made from a fit that did not see them (the same spatial folds; all cross-fold field pairs
+are more than 2 km apart). So a
 member gets weight only for what it adds out of sample, and no test yield is used. A member that a data set
 does not have (D, MK) is left out there.
 
@@ -36,11 +37,9 @@ smoke test on the smallest data set (Malawi 2023, about 150 train fields): a fir
 a weak penalty and no early stopping learned the train fields by heart (R2 about -10), so the net below is
 smaller, has a strong penalty and stops early. The full run was made once, with these settings.
 
-Split: village folds 1-4 inside each data set, with the 2 km gap (piece 11). Scores pool the 4 test folds.
-For the paper, PF comes from the saved GPU run of the earlier build in results/13_finetune_gpu_run/parts.
-We read its predictions of the test fields and the train fields (inner folds) for each village fold.
-When piece 13 has run locally, the same predictions come from its predictions.parquet and inner_predictions.parquet.
-CROPYIELD_FINETUNE_SOURCE selects archive or current explicitly. Every other member is fitted here.
+Split: all-year spatial folds 1–4 inside each data set, with more than 2 km between folds (piece 11).
+Scores pool the four held-out folds. PF comes from piece 13's predictions.parquet and inner_predictions.parquet,
+which must cover exactly the same development fields and folds. Every other member is fitted here.
 
 Before scoring, reproduce.csv compares L0, L1 and L2 with S0, S0+ and S1+ from piece 11
 and L3 with S7+ from piece 12. Their predictions should match to numerical precision.
@@ -49,15 +48,19 @@ SIDE CHECK (which frozen models carry rung L3?). Two of the seven are annual pro
 they cover the calendar year. The other five were made from the months of the season. From the saved
 predictions, two more stacks:   L3s = L2 and P, GL, GB, OE, MK        L3a = L2 and AE, TS
 
-Reads the open data file, team pictures, saved PF predictions and the results of pieces 11 and 12.
+Reads the development fields and pictures, saved PF predictions and results of pieces 11 and 12.
 The paper uses these results in tab_rq1 and the ladder figure.
 Writes results/14_ladder/: predictions.parquet (test fields: members, steps, combiners), inner.parquet (the inner
 predictions of the members), weights.csv, reproduce.csv, metrics.csv, steps.csv, pooled.csv, side_metrics.csv,
 side_steps.csv, side_pooled.csv
 Run from the repository folder:   python scripts/1_rq1_value/14_ladder.py      (about 1 hour, 5 processes)
                                   python scripts/1_rq1_value/14_ladder.py side (only the side check, from the saved files)
+                                  python scripts/1_rq1_value/14_ladder.py --frozen-members (before piece 13 finishes)
 """
+import hashlib
 import importlib.util
+import json
+import os
 import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
@@ -66,6 +69,8 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import scipy
+import sklearn
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.neural_network import MLPRegressor
 from threadpoolctl import threadpool_limits
@@ -74,7 +79,6 @@ from cropyield import data, features, ladder, models, scores, splits
 from cropyield.finetune_results import finish_derived, require_same_run, run_directory, source_of, write_receipt
 
 OUT = Path("results/14_ladder")
-ARCHIVED_RUN = "13_finetune_gpu_run"     # the saved run of piece 13
 LADDER = [("L0", "place", ["R1", "D"]),
           ("L1", "+ year", ["RG", "SY", "R1S"]),
           ("L2", "+ spectral features", ["A1", "M", "G"]),
@@ -116,15 +120,55 @@ def member_predictions(df, y, ridge_inputs, tree_inputs, train, test):
     return preds, inner
 
 
+def frozen_member_directory(df, inputs):
+    """Key reusable per-fold fits to the actual survey rows, all member inputs, and fitted code."""
+    digest = hashlib.sha256(data.FOLD_SHA256.encode())
+    digest.update(pd.util.hash_pandas_object(df, index=False).to_numpy(dtype="<u8").tobytes())
+    for name, matrix in sorted(inputs.items()):
+        digest.update(name.encode())
+        digest.update(memoryview(np.ascontiguousarray(matrix, dtype="<f8")).cast("B"))
+    for path in [__file__, piece12.__file__, data.__file__, features.__file__, models.__file__, ladder.__file__, splits.__file__]:
+        digest.update(hashlib.sha256(Path(path).read_bytes()).digest())
+    digest.update(json.dumps([data.SOURCE_SHA256, np.__version__, pd.__version__,
+                              scipy.__version__, sklearn.__version__]).encode())
+    directory = OUT.parent / "12_foundation_models/frozen_only/members" / str(df.data_set.iloc[0]) / digest.hexdigest()
+    if os.name == "nt":
+        location = str(directory.resolve())
+        if not location.startswith("\\\\?\\"):
+            location = "UNC" + location[1:] if location.startswith("\\\\") else location
+            directory = Path("\\\\?\\" + location)
+    return directory
+
+
+def cached_members(directory, k, df, y, ridge_inputs, train, test, *, prepare):
+    """The pre-Presto check and the complete ladder can share exactly the same member fits."""
+    path = directory / f"fold_{k}.npz"
+    if path.is_file():
+        with np.load(path, allow_pickle=False) as saved:
+            if not np.array_equal(saved["train"], train) or not np.array_equal(saved["test"], test):
+                raise ValueError(f"Frozen member checkpoint contains a different spatial split: {path}")
+            names = saved["members"].tolist()
+            return ({name: saved[f"outer_{name}"] for name in names},
+                    {name: saved[f"inner_{name}"] for name in names})
+    preds, inner = member_predictions(df, y, ridge_inputs, {"G": ridge_inputs["M"]}, train, test)
+    if prepare:
+        directory.mkdir(parents=True, exist_ok=True)
+        pending = path.with_suffix(f".{os.getpid()}.tmp")
+        with pending.open("wb") as stream:
+            np.savez_compressed(stream, train=train, test=test, members=np.array(list(preds)),
+                                **{f"outer_{name}": values for name, values in preds.items()},
+                                **{f"inner_{name}": values for name, values in inner.items()})
+        pending.replace(path)
+    return preds, inner
+
+
 def fine_tuned(data_set, source=None):
     """The saved predictions of PF: {fold: id -> prediction} for the test fields and for the train fields."""
     source = run_directory(Path("results")) if source is None else source
     columns = ["fold", "field_season_id", "p"]
-    if source.name == ARCHIVED_RUN:
-        files = [(source / "parts" / f"{data_set}__PF__{level}.parquet", None) for level in ("outer", "inner")]
-    else:
-        pf = [("data_set", "==", data_set), ("arm", "==", "PF")]
-        files = [(source / "predictions.parquet", pf), (source / "inner_predictions.parquet", pf + [("run", "==", "new")])]
+    source_of(source)
+    pf = [("data_set", "==", data_set), ("arm", "==", "PF")]
+    files = [(source / "predictions.parquet", pf), (source / "inner_predictions.parquet", pf + [("run", "==", "new")])]
     predictions = []
     for path, filters in files:
         if not path.is_file():
@@ -180,8 +224,8 @@ def combine(name, P_inner, y_train, P_test):
 
 # ---------------------------------------------------------------- one data set
 
-def one_data_set(data_set, finetune_run=None):
-    """All members, steps and combiners of one data set, on its four village folds."""
+def one_data_set(data_set, finetune_run=None, frozen_only=False):
+    """All members, steps and combiners of one data set, on its four development spatial folds."""
     with threadpool_limits(4 if data_set == "kenya_oaf" else 2):
         fields = data.load_fields()
         here = (fields.data_set == data_set).to_numpy()
@@ -192,28 +236,32 @@ def one_data_set(data_set, finetune_run=None):
         X_A1 = features.season_table(M).reindex(ids).to_numpy()
         vectors = {name: data.load_vectors(name, fields.field_season_id) for name in data.VECTOR_TABLES}
         X_vectors, _ = piece12.vector_inputs(vectors, here, df)
-        pf_test, pf_inner = fine_tuned(data_set, finetune_run)
+        inputs = {"A1": X_A1, "M": X_M, **X_vectors}
+        directory = frozen_member_directory(df, inputs)
+        if not frozen_only:
+            pf_test, pf_inner = fine_tuned(data_set, finetune_run)
 
         tables, inner_tables, weights = [], [], []
         for k in splits.OPEN_FOLDS:
             train, test = splits.village_split(df, k)
-            preds, inner = member_predictions(df, y, {"A1": X_A1, "M": X_M, **X_vectors}, {"G": X_M}, train, test)
-            # PF is not refitted here: read from the saved GPU run
-            # A local piece-13 run can also supply these outer and inner predictions.
-            preds["PF"] = align_fine_tuned(pf_test[k], ids[test], data_set, k)
-            inner["PF"] = np.full(len(df), np.nan)
-            inner["PF"][train] = align_fine_tuned(pf_inner[k], ids[train], data_set, k)
+            preds, inner = cached_members(directory, k, df, y, inputs, train, test, prepare=frozen_only)
+            # PF is not refitted here: read from the saved GPU run on these spatial folds.
+            if not frozen_only:
+                preds["PF"] = align_fine_tuned(pf_test[k], ids[test], data_set, k)
+                inner["PF"] = np.full(len(df), np.nan)
+                inner["PF"][train] = align_fine_tuned(pf_inner[k], ids[train], data_set, k)
 
             members = []
             # each rung's stack = all members up to that rung
-            for step, _, new in LADDER:                         # the stack of each step
+            for step, _, new in (LADDER[:-1] if frozen_only else LADDER):  # the stack of each step
                 members = members + new
                 preds[step], w, P_inner, P_test = stack_of(members, preds, inner, y, train)
                 weights += [{"data_set": data_set, "fold": k, "step": step, "member": m, "weight": value}
                             for m, value in w.items()]
             # P_inner/P_test come from the last rung (L4)
-            for combiner in COMBINERS:                          # the members of L4, another function
-                preds[combiner] = combine(combiner, P_inner, y[train], P_test)
+            if not frozen_only:
+                for combiner in COMBINERS:                      # the members of L4, another function
+                    preds[combiner] = combine(combiner, P_inner, y[train], P_test)
 
             meta = {"data_set": data_set, "fold": k}
             tables += [pd.DataFrame({"field_season_id": ids[test], **meta, "arm": arm, "y": y[test], "p": p,
@@ -232,9 +280,14 @@ def reproduce(pred):
     lines = []
     for step, source, twin in [("L0", "11_first_ladder", "S0"), ("L1", "11_first_ladder", "S0+"),
                                ("L2", "11_first_ladder", "S1+"), ("L3", "12_foundation_models", "S7+")]:
-        old = pd.read_parquet(f"results/{source}/predictions.parquet")
-        old = old[(old.run == "new") & (old.arm == twin)][["data_set", "field_season_id", "p"]]
-        both = pred[pred.arm == step].merge(old, on=["data_set", "field_season_id"], suffixes=("", "_old"))
+        keys = ["data_set", "field_season_id", "fold"]
+        held = pred.loc[pred.arm == step, [*keys, "p"]]
+        old = pd.read_parquet(f"results/{source}/predictions.parquet", columns=[*keys, "p"],
+                              filters=[("run", "==", "new"), ("arm", "==", twin),
+                                       ("data_set", "in", held.data_set.unique().tolist())])
+        both = held.merge(old, on=keys, how="outer", validate="one_to_one", indicator=True, suffixes=("", "_old"))
+        if not both["_merge"].eq("both").all():
+            raise ValueError(f"{source} does not contain this ladder's development fields and spatial folds.")
         lines.append({"step": step, "twin": f"{source} {twin}", "rows": len(both),
                       "largest_gap": float((both.p - both.p_old).abs().max())})
     return pd.DataFrame(lines)
@@ -250,7 +303,7 @@ SIDE = {"L3s": ["P", "GL", "GB", "OE", "MK"],              # made from the month
 SIDE_PAIRS = [("L3s", "L2"), ("L3a", "L2"), ("L3", "L3s"), ("L3", "L3a")]
 
 
-def side_check(pred, inner):
+def side_check(pred, inner, destination=None):
     """Rung L3 with a part of its members only, from the saved predictions (no member is fitted again)."""
     below = [m for _, _, members in LADDER[:3] for m in members]
     tables = [pred[pred.arm.isin(["L2", "L3"])]]
@@ -265,12 +318,48 @@ def side_check(pred, inner):
             p, _ = models.stack(P_inner[have].to_numpy(), y_train.to_numpy(), P_test[have].to_numpy())
             tables.append(meta[["data_set", "fold", "y", "village", "cell"]].assign(arm=arm, p=p).reset_index())
     side = pd.concat(tables, ignore_index=True)
-    scores.score_table(side).to_csv(OUT / "side_metrics.csv", index=False)
-    scores.paired_table(side, SIDE_PAIRS, family=len(data.SCORED)).to_csv(OUT / "side_steps.csv", index=False)
-    pooled(side, SIDE_PAIRS).to_csv(OUT / "side_pooled.csv", index=False)
+    destination = OUT if destination is None else destination
+    scores.score_table(side).to_csv(destination / "side_metrics.csv", index=False)
+    scores.paired_table(side, SIDE_PAIRS, family=len(data.SCORED)).to_csv(destination / "side_steps.csv", index=False)
+    pooled(side, SIDE_PAIRS).to_csv(destination / "side_pooled.csv", index=False)
+
+
+def frozen_members():
+    """Compute the subset stacks while the separate GPU stage is still running."""
+    root = OUT.parent / "12_foundation_models/frozen_only"
+    step = root / "14_ladder"
+    step.mkdir(parents=True, exist_ok=True)
+    with ProcessPoolExecutor(max_workers=2) as workers:
+        found = list(workers.map(one_data_set, data.SCORED, repeat(None), repeat(True)))
+    pred = pd.concat([f[0] for f in found], ignore_index=True)
+    reproduction = reproduce(pred)
+    if not np.isfinite(reproduction.largest_gap).all() or reproduction.largest_gap.max() > 1e-6:
+        raise ValueError("The prepared frozen members disagree with the four rungs fitted by pieces 11 and 12")
+    reproduction.to_csv(step / "reproduce.csv", index=False)
+    with threadpool_limits(4):
+        side_check(pred, pd.concat([f[1] for f in found], ignore_index=True), step)
+    public = [step / name for name in ["side_metrics.csv", "side_steps.csv", "side_pooled.csv", "reproduce.csv"]]
+    where = root / "receipts/where.json"
+    if where.is_file():
+        source = json.loads(where.read_text(encoding="utf-8"))
+        for name in ("15_finetune_facts/agreement.csv", "15_finetune_facts/agreement_summary.csv"):
+            p = root / name
+            if (source.get("fold_sha256") != data.FOLD_SHA256 or source.get("database_sha256") != data.SOURCE_SHA256
+                    or source.get("outputs", {}).get(name) != hashlib.sha256(p.read_bytes()).hexdigest()):
+                raise ValueError(f"Frozen member agreement differs from its signed spatial run: {name}")
+            public.append(p)
+    signed = {"fold_protocol": data.FOLD_PROTOCOL, "fold_sha256": data.FOLD_SHA256, "database_sha256": data.SOURCE_SHA256,
+              "outputs": {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in public}}
+    pending = root / f"members_source.{os.getpid()}.tmp"
+    pending.write_text(json.dumps(signed, indent=2) + "\n", encoding="utf-8")
+    pending.replace(root / "members_source.json")
+    print("Published the frozen subset stacks in", root, flush=True)
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--frozen-members"]:
+        frozen_members()
+        sys.exit()
     if sys.argv[1:] == ["side"]:
         require_same_run(run_directory(Path("results")), OUT)
         with threadpool_limits(8):

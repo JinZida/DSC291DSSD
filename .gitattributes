@@ -1,0 +1,3 @@
+# The run receipts hash these published files byte for byte, including their line endings.
+results/**/*.csv -text diff whitespace=trailing-space,space-before-tab,cr-at-eol
+results/**/*.json -text diff whitespace=trailing-space,space-before-tab,cr-at-eol

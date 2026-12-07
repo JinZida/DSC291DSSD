@@ -14,7 +14,7 @@ def test_paper_and_talk_build_from_aggregates_without_the_archive(tmp_path):
     sources = [ROOT / "run_all.py", ROOT / "report/main.tex", *ROOT.glob("report/sections/*.tex"),
                *ROOT.glob("src/cropyield/*.py"), *ROOT.glob("scripts/**/*.py")]
     aggregates = [p for p in ROOT.glob("results/*/*")
-                  if p.suffix in {".csv", ".json"} and p.parent.name != "13_finetune"]
+                  if p.suffix in {".csv", ".json"} and p.parent.name != "13_finetune_gpu_run"]
     for source in sources + aggregates:
         dest = tmp_path / source.relative_to(ROOT)
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -37,6 +37,11 @@ def test_paper_and_talk_build_from_aggregates_without_the_archive(tmp_path):
     for name in figures:
         image = (tmp_path / "report/figures" / name).read_bytes()
         assert image.startswith(b"\x89PNG") and image == (tmp_path / "results/figures/paper" / name).read_bytes()
+    numbers = (tmp_path / "report/generated/paper_numbers.tex").read_text(encoding="utf-8")
+    cited = set(re.findall(r"\\StudyNumber\{(\w+)\}", sections))
+    definitions = set(re.findall(r"\\csname result@(\w+)\\endcsname", numbers))
+    assert cited and cited <= definitions
+    assert numbers == (ROOT / "report/generated/paper_numbers.tex").read_text(encoding="utf-8")
     for name in tables:
         table = f"report/generated/{name}.tex"
         assert (tmp_path / table).read_text(encoding="utf-8") == (ROOT / table).read_text(encoding="utf-8")

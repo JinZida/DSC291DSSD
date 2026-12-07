@@ -26,7 +26,7 @@ OUT = ROOT / "report" / "generated"
 # Section 3 ("~480M parameter" variant). TESSERA: its Table 2 gives 30.2 M, a footnote of its Section 4.2 45.7 M.
 DESCRIPTION = {
     "P": (r"Presto~\cite{Tseng2024}", "transformer on the time series of a pixel", "masked reconstruction",
-          "clearest pass per season month", 128, None),
+          "clearest pass per season month", 128, "0.4 M"),   # encoder has 404,160 parameters before training
     "GL": (r"Galileo-tiny~\cite{tseng2025galileo}", "vision transformer", "masked modelling in latent space",
            "clearest pass per season month", 192, "5.3 M"),
     "GB": (r"Galileo-base~\cite{tseng2025galileo}", "vision transformer", "masked modelling in latent space",
@@ -63,8 +63,10 @@ def alone(metrics, arm):
 
 # ---------------------------------------------------------------- the seven frozen models
 
-def table_models(metrics, recipe):
-    assert DESCRIPTION["P"][4] == recipe["width"]            # the width of Presto is that of the code
+def table_models(metrics, recipe=None):
+    if recipe is not None:
+        assert DESCRIPTION["P"][4] == recipe["width"]        # the width of Presto is that of the code
+        assert DESCRIPTION["P"][5] == millions(recipe["encoder_numbers"])
     lines = [r"\begin{table*}[!htbp]",
              r"\caption{The seven frozen representations of the ladder. Each stored vector receives a ridge head. "
              r"The last two columns give the median score across surveys for each model on its own.}",
@@ -80,9 +82,8 @@ def table_models(metrics, recipe):
             lines += [r"\addlinespace",
                       r"\multicolumn{9}{@{}l}{\emph{Annual maps released by their authors, from more sensors and "
                       r"the whole calendar year}} \\"]
-        size = millions(recipe["encoder_numbers"]) if code == "P" else size
         r2, rank, surveys = alone(metrics, code)
-        mark = r"\rlap{$^{a}$}" if surveys < len(NAMES) else ""
+        mark = rf"\rlap{{$^{{{surveys}}}$}}" if surveys < len(NAMES) else ""
         lines.append(f"\\texttt{{{code}}} & {name} & {encoder} & {training} & {reads} & {width:,} & {size} & "
                      f"{r2:.2f}{mark} & {rank:.2f}{mark} \\\\")
     lines += [r"\addlinespace", r"\multicolumn{9}{@{}l}{\emph{For comparison}} \\"]
@@ -91,9 +92,10 @@ def table_models(metrics, recipe):
                  f"180 & --- & {r2:.2f} & {rank:.2f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\par\smallskip\parbox{0.96\linewidth}{\scriptsize Width: the length of the vector of one field (for "
-              r"\texttt{M}, the number of columns). Parameters: of the encoder, as its paper gives them (Presto: "
-              r"counted in our code; TESSERA: its paper gives two counts). $R^2$ and within-village rank correlation "
-              r"pool the predictions on buffered spatial folds 1--4. $^{a}$~Six surveys.}",
+              r"\texttt{M}, the number of columns). Encoder parameter counts come from the source papers or, "
+              r"for Presto, from the untrained architecture in our code. TESSERA reports two counts. "
+              r"$R^2$ and within-village rank correlation pool predictions on spatial folds 1--4. "
+              r"Superscripts give the number of surveys when fewer than nine are available.}",
               r"\end{table*}"]
     (OUT / "tab_models.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

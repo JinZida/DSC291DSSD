@@ -1,0 +1,9 @@
+stage,setting,run,expected_fields,observed_fields,sealed_fields,duplicate_rows,missing_rows,unexpected_rows,records
+31,country,new,30682,30682,0,0,0,0,1257962
+31,country,shuffled,30682,30682,0,0,0,0,1257962
+31,village,new,30682,30682,0,0,0,0,1257962
+31,village,shuffled,30682,30682,0,0,0,0,1257962
+33,country,new,30682,30682,0,0,0,0,1227280
+33,village,new,30682,30682,0,0,0,0,1227280
+34,country,new,30682,30682,0,0,0,0,30682
+34,country,country_weights,30682,30682,0,0,0,0,30682

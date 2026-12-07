@@ -5,11 +5,12 @@ pictures: 10 bands per calendar month, no position. Then: does PF add to the sta
 pictures (S1+PF against S1+), and does it beat Ridge on the monthly bands (PF against M)?
 The network and one training run are in src/cropyield/finetune.py.
 
-The paper's PF numbers come from results/13_finetune_gpu_run/, made with the earlier build
-in old/archive/clean_build_28nov/. This shorter rewrite has yet to be run in full (see README).
+PF is trained on the same all-year spatial folds as every other ladder member.
+Completed curves and per-seed fits are checkpointed for a restart on identical inputs.
 
 For each data set, and for each test fold k = 1, 2, 3, 4:
-    1. split:   test = the fields of fold k; train = the other folds minus the 2 km gap
+    1. split:   test = the fields of fold k; train = the other development folds.
+                Cross-fold fields are more than 2 km apart by construction.
     2. P0:      the head is a Ridge on the frozen vectors of the train fields; predict the test fields
     3. PF:      for each of the 12 settings and each inner fold of the train rows, train 40 epochs and
                 record the validation error at epochs 0 through 40 (the curves). Take the setting and the
@@ -23,16 +24,18 @@ Then score the test rows of the 4 folds together.
 The leak test: the same way with shuffled yields, with the base setting g01 and one seed only.
 It flags a suspiciously high R2 or an inside-village rank far from zero.
 
-Reads the open data file, team pictures and pretrained Presto weights.
+Reads the development fields, their calendar-month pictures and the pretrained Presto weights.
 Writes results/13_finetune/:
     predictions.parquet, shuffled_predictions.parquet, inner_predictions.parquet, curves.parquet,
     metrics.csv, paired.csv, seeds.csv, shuffle_flags.csv, choices.csv, chosen.csv,
     curves_summary.csv, best_per_setting.csv
 Run from the repository folder with the Python that has torch (a GPU makes it fast):
     $env:PYTHONPATH = "src"
-    C:/Users/flori/.venvs/fm-gpu/Scripts/python.exe scripts/1_rq1_value/13_finetune.py     (about 3 to 5 hours)
+    python scripts/1_rq1_value/13_finetune.py
 """
 import json
+import hashlib
+import argparse
 import sys
 from pathlib import Path
 
@@ -150,8 +153,17 @@ def seed_spread(metrics):
 
 
 if __name__ == "__main__":
-    data_sets = sys.argv[1].split(",") if len(sys.argv) > 1 else data.SCORED
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("surveys", nargs="?", help="comma-separated survey names (default: all scored surveys)")
+    parser.add_argument("--checkpoints-only", action="store_true",
+                        help="compute the same network fits for selected surveys without publishing partial tables")
+    args = parser.parse_args()
+    data_sets = args.surveys.split(",") if args.surveys else data.SCORED
+    if len(set(data_sets)) != len(data_sets) or not set(data_sets).issubset(data.SCORED):
+        parser.error("requested surveys must be unique names from the scored development surveys")
     fields = data.load_fields()
+    if set(fields.fold.unique()) != set(splits.OPEN_FOLDS) or not fields.field_season_id.is_unique:
+        raise ValueError("Presto requires each development field once, exclusively in spatial folds 1–4")
     pictures = data.load_pictures()
     M = features.monthly_table(pictures)
     A1 = features.season_table(M)
@@ -159,24 +171,31 @@ if __name__ == "__main__":
 
     tables, inner_tables, choices, curves = [], [], [], []
     with threadpool_limits(4):
-        for data_set in data_sets:
+        for data_set in sorted(data_sets, key=lambda name: int((fields.data_set == name).sum())):
             df = fields[fields.data_set == data_set].reset_index(drop=True)
             y = df.yield_t_ha.to_numpy()
             ds = finetune.data_set(df, y, pictures)         # network input and frozen vectors
+            checkpoint = finetune.checkpoint_directory(OUT / "checkpoints", df, pictures, data.FOLD_SHA256)
             X_A1 = A1.reindex(df.field_season_id).to_numpy()
             X_M = M.reindex(df.field_season_id).to_numpy()
             for run in ["new", "shuffled"]:
                 if run == "shuffled":                       # the leak test: g01 and one seed only
                     ds = {**ds, "y": ladder.shuffled(y)}
+                target_hash = hashlib.sha256(np.asarray(ds["y"], dtype="<f8").tobytes()).hexdigest()[:16]
+                ds["checkpoint_dir"] = checkpoint / f"{run}_{target_hash}"
+                ds["head_cache"] = {}                        # the same train rows and targets give the same Ridge start
+                print(f"  {data_set}: {len(df):,} development fields, {run}, folds {data.FOLD_SHA256[:12]}", flush=True)
                 names, seeds = (list(finetune.GRID), finetune.SEEDS) if run == "new" else (["g01"], finetune.SEEDS[:1])
                 memo = {}                                   # a curve run with the same rows is made once
                 for k in splits.OPEN_FOLDS:
                     train, test = splits.village_split(df, k)
                     preds, inner_preds, chose, lines = network_arms(ds, train, test, names, seeds, memo, run == "new")
-                    preds.update(stacks(df, ds["y"], X_A1, X_M, train, test,
-                                        {arm: preds[arm] for arm in inner_preds}, inner_preds))
                     print(f"  {data_set} {run} fold {k}: {len(train):,} train, {len(test):,} test; PF chose "
                           f"{chose[0]['config']} at {chose[0]['epochs']} epochs", flush=True)
+                    if args.checkpoints_only:
+                        continue
+                    preds.update(stacks(df, ds["y"], X_A1, X_M, train, test,
+                                        {arm: preds[arm] for arm in inner_preds}, inner_preds))
                     suffix = "" if run == "new" else "_shuffled"
                     preds = {arm + suffix: p for arm, p in preds.items()}
                     tables.append(long_table(df, ds["y"], k, test, preds).assign(run=run))
@@ -187,6 +206,8 @@ if __name__ == "__main__":
                     if run == "new":
                         choices += [{"data_set": data_set, "arm": "PF", "fold": k, **c} for c in chose]
                         curves += [{"data_set": data_set, "arm": "PF", "fold": k, **line} for line in lines]
+    if args.checkpoints_only:
+        sys.exit()
     pred = pd.concat(tables, ignore_index=True)
     new = pred[pred.run == "new"].drop(columns="run")
     shuffled = pred[pred.run == "shuffled"].drop(columns="run")
@@ -209,5 +230,6 @@ if __name__ == "__main__":
     scores.paired_table(new[new.arm.isin(SHOWN)], PAIRS, family=len(data.SCORED)).to_csv(OUT / "paired.csv", index=False)
     seed_spread(metrics).to_csv(OUT / "seeds.csv", index=False)
     scores.shuffle_flags(scores.score_table(shuffled, draws=20)).to_csv(OUT / "shuffle_flags.csv", index=False)
-    write_receipt(OUT, current_source(OUT))
+    if sorted(data_sets) == sorted(data.SCORED):
+        write_receipt(OUT, current_source(OUT))
     print(metrics[metrics.arm.isin(SHOWN)].pivot(index="data_set", columns="arm", values="r2").round(3))

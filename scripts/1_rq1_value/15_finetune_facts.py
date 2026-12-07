@@ -12,10 +12,9 @@
                     members, over all fields and inside villages                                (piece 14)
 
 Reads the selected piece-13 run (PIECE below) and results/14_ladder/predictions.parquet.
-The paper uses results/13_finetune_gpu_run/. A local run writes results/13_finetune/.
-Set CROPYIELD_FINETUNE_SOURCE to archive or current to select a source explicitly.
-The recipe and network counts describe the rewritten finetune.py. Step counts combine the saved
-GPU choices with batch counts from the rewrite. Promised gains come from the saved curves and scores.
+The paper uses results/13_finetune/ from the all-year spatial folds. The receipt identifies the fold manifest.
+The recipe and network counts describe finetune.py. Step counts combine the GPU choices with the
+observed batch counts. Promised gains come from the validation curves and held-out scores.
 Writes results/15_finetune_facts/, including agreement_summary.csv for the pairs of members.
 Run from the repository folder with the Python that has torch:
     $env:PYTHONPATH = "src"
@@ -221,7 +220,8 @@ if __name__ == "__main__":
     print(table.round(2).to_string(index=False))
 
     members = SPECTRAL + FROZEN + ["PF"]
-    alike = agreement(agreement_inputs(pd.read_parquet(LADDER / "predictions.parquet"), network_predictions), members)
+    other = pd.read_parquet(LADDER / "predictions.parquet", columns=["data_set", "fold", "field_season_id", "cell", "arm", "p"])
+    alike = agreement(agreement_inputs(other, network_predictions), members)
     alike.to_csv(OUT / "agreement.csv", index=False)
     agreement_summary(alike[~alike.a.eq("PF") & ~alike.b.eq("PF")]).to_csv(OUT / "agreement_summary.csv", index=False)
     print(pd.read_csv(OUT / "agreement_summary.csv").round(3).to_string(index=False))

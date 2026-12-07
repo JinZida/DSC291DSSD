@@ -19,15 +19,12 @@ The stacks S, Sz, Sc: one per target, over the 8 heads of that target. The same 
 and RQ2 (cropyield.ladder.single_models and add_stacks): weights 0 or more plus a constant (non-negative
 least squares), learned on predictions of the train rows by fits that did not see them (the inner folds
 of the train rows, cropyield.splits.inner_folds). Each fit makes its own target from the yields in
-its training rows (target_values). Eligibility for "c" is fixed at the outer split. An inner gap
-can leave fewer than 3 fields from an eligible cell. We centre their yields on the remaining fields.
+its training rows (target_values). Eligibility for "c" is fixed at the outer split. Zida's all-year
+components keep every village-season in a single spatial fold, preserving eligible cells at each fit.
 The stack regresses the outer training target on the out-of-fold predictions. No test yield.
 
-For a sensitivity run, set CROPYIELD_COUNTRY_INNER=country. Abroad, the Ridge penalties in all
-fits are then tuned by holding out each of the other five scored countries once, with a 2 km
-border gap. Burundi and Uganda are training sources in those penalty folds. The folds that
-generate predictions for the stack weights stay spatial and cover all source countries.
-The local setting is unchanged. This run writes to results/31_targets/country_inner/.
+All fits use the open spatial folds (1–4) to tune Ridge penalties and train the stack weights.
+Piece 34 uses the same folds to check the full penalty grid and the timing of target construction.
 
 The 14 controls see no picture (Appendix G.2 tests the centred stack against them; they are not heads of RQ3):
     TR terrain, SO soil, W weather, FL the facts of the pictures (which months have one, the day,
@@ -39,7 +36,7 @@ Two settings:
     country   hold out one country (KEN MWI ZWE TZA ZMB RWA): train on all fields of the other
               countries (Burundi and Uganda always train); predict all fields of that country
     village   inside one data set: test = the fields of fold k (1..4),
-              train = the other folds of that data set minus the 2 km gap
+              train = the other development folds of that data set (at least 2 km away)
 
 The score is the rank inside villages (cropyield.scores.rank_inside) over the test fields of all folds
 (or of the country) together, with a 95 % interval from 2,000 re-draws of villages.
@@ -73,10 +70,9 @@ from threadpoolctl import threadpool_limits
 
 from cropyield import data, extra, features, ladder, models, scores, splits
 
-INNER = os.environ.get("CROPYIELD_COUNTRY_INNER", "village")   # "village" (main run) or "country" (robustness)
-if INNER not in ("village", "country"):
-    raise ValueError("CROPYIELD_COUNTRY_INNER must be 'village' or 'country'")
-OUT = Path("results/31_targets") / ("country_inner" if INNER == "country" else "")
+if os.environ.get("CROPYIELD_COUNTRY_INNER", "village") != "village":
+    raise ValueError("Unset CROPYIELD_COUNTRY_INNER to use the shared all-year spatial folds.")
+OUT = Path("results/31_targets")
 HELD = ["KEN", "MWI", "ZWE", "TZA", "ZMB", "RWA"]           # Burundi and Uganda only train
 PICTURES = ["A1", "M", "P", "GL", "GB", "OE", "AE", "TS"]   # the 8 inputs, in the order of the paper
 VECTORS = ["P", "GL", "GB", "OE", "AE", "TS"]               # the stored foundation-model vectors
@@ -137,10 +133,9 @@ def clear_months(ids):
 def picture_facts(ids):
     """(n, 9 months x 4): the day, the scene cloud, the processing baseline and the collection
     (a number, in name order) of the clear picture of each season month. Facts, no pixel."""
-    clear = data.query("""
-        select field_season_id, season_month, sensing_time_utc, scene_cloud, processing_baseline, collection
-        from monthly_clearest where which_year = 'this_season' and status = 'clear'""")
-    clear = clear[clear.field_season_id.isin(set(ids))]
+    clear = data.feature_rows("monthly_clearest", ids, columns=["field_season_id", "season_month", "sensing_time_utc",
+                              "scene_cloud", "processing_baseline", "collection", "which_year", "status"])
+    clear = clear[(clear.which_year == "this_season") & (clear.status == "clear")].copy()
     collections = sorted(clear.collection.dropna().astype(str).unique())
     clear["day"] = pd.to_datetime(clear.sensing_time_utc).dt.day.astype(float)
     clear["cloud"] = clear.scene_cloud.astype(float)
@@ -223,7 +218,7 @@ def make_targets(df, y, train):
     return {"": (train, tonnes), "z": (train, z), "c": (large, centred)}
 
 
-def fit_all(df, y, inputs, centred, controls, train, test, inner_rule=splits.inner_folds, log=None):
+def fit_all(df, y, inputs, centred, controls, train, test, log=None):
     """Fit on the rows `train`, predict the rows `test`. For each target: its 8 heads, its controls and its
     stack, with the same code as RQ1 and RQ2 (cropyield.ladder). Gives ({arm: p}, {stack: {input: weight}})."""
     preds, weights = {}, {}
@@ -232,13 +227,13 @@ def fit_all(df, y, inputs, centred, controls, train, test, inner_rule=splits.inn
         mine = [name for name in CONTROLS_OF[kind] if name in controls]
         ridge_inputs = heads | {name: controls[name] for name in mine if name not in TREES}
         tree_inputs = {name: controls[name] for name in mine if name in TREES}
-        target_rule = partial(target_values, df, y, kind)    # reconstruct after each inner split and its gap
+        target_rule = partial(target_values, df, y, kind)    # reconstruct after each inner split
         # NOTE: We reuse the functions for RQ2!!!
-        found = ladder.single_models(df, target, ridge_inputs, tree_inputs, rows, test, inner_rule,
+        found = ladder.single_models(df, target, ridge_inputs, tree_inputs, rows, test,
                                      target_rule=target_rule, log=log, place=False)
-        # NOTE: Here the same. The weight folds remain spatial, even with country penalty folds.
+        # NOTE: Here the same. Both the weight fits and their penalty choices use the spatial folds.
         found, w = ladder.add_stacks(df, target, heads, {}, rows, found, {"S" + kind: list(heads)},
-                                     penalty_rule=inner_rule, target_rule=target_rule, place=False)
+                                     target_rule=target_rule, place=False)
         assert "S" + kind in found                            # every train row had a prediction that did not see it
         preds |= {arm: found[arm] for arm in [*heads, *mine, "S" + kind]}    # not the place models of RQ2
         weights["S" + kind] = dict(zip(PICTURES, w["S" + kind].values()))
@@ -259,19 +254,13 @@ def weight_table(weights, setting, fold):
                          for stack, members in weights.items() for name, w in members.items()])
 
 
-def country_penalty_folds(df, rows):
-    return splits.country_inner_folds(df, rows, countries=HELD)
-
-
 def country_setting(df, y, inputs, centred, controls, countries, log=None):
-    """Hold out one country at a time: train on all fields of the other countries.
-    With INNER = "country" the penalty is chosen by holding out one scored training country at a time."""
+    """Hold out one destination country. Tune and train on development fields of the other countries."""
     tables, weights = [], []
-    inner_rule = country_penalty_folds if INNER == "country" else splits.inner_folds
     for country in countries:
         train, test = splits.country_split(df, country) # NOTE: Burundi and Uganda are used as well for training.
         found = []
-        preds, w = fit_all(df, y, inputs, centred, controls, train, test, inner_rule, found)
+        preds, w = fit_all(df, y, inputs, centred, controls, train, test, log=found)
         if log is not None:
             log += [{"setting": "country", "data_set": "", "fold": country, **line} for line in found]
         tables.append(long_table(df, y, test, preds, "country", country))
@@ -280,13 +269,15 @@ def country_setting(df, y, inputs, centred, controls, countries, log=None):
 
 
 def village_setting(df, y, inputs, centred, controls, data_sets, log=None):
-    """Inside one data set: test = village fold k; train = the other folds of that data set minus the 2 km gap."""
+    """Inside one data set: test on spatial fold k and train on the other development folds."""
     tables, weights = [], []
     for data_set in data_sets:
         here = (df.data_set == data_set).to_numpy()
         for k in splits.OPEN_FOLDS:
             train, test = splits.village_split(df, k)
             train, test = train[here[train]], test[here[test]]          # the fields of this data set only
+            if not len(test):
+                continue                                                # no destination fields from this survey
             found = []
             preds, w = fit_all(df, y, inputs, centred, controls, train, test, log=found)
             if log is not None:

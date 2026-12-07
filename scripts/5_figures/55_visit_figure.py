@@ -135,16 +135,14 @@ def contrast_figure(paired, recall):
     return fig
 
 
-if __name__ == "__main__":
+def draw(paired, recall, mode):
     F.OUT.mkdir(parents=True, exist_ok=True)
-    paired = pd.read_csv("results/41_visit_lists/paired.csv")
-    recall = pd.read_csv("results/41_visit_lists/recall.csv")
-    if PAPER:
+    if mode == "paper":
         fig = contrast_figure(paired, recall)
         (F.OUT / "paper").mkdir(parents=True, exist_ok=True)
         fig.savefig(F.OUT / "paper" / "55_visit_lists.png", bbox_inches="tight")
         plt.close(fig)
-    elif "talk" in sys.argv[1:]:
+    elif mode == "talk":
         pooled = recall.loc[(recall.data_set == "pooled") & (recall.list == "Sc abroad"), "recall"].item()
         F.save(contrast_figure(paired, recall), "55_visit_lists.png",
                f"The village-centred list finds {pooled:.0%} of the weakest fields abroad",
@@ -152,7 +150,16 @@ if __name__ == "__main__":
                "intervals. Filled survey points pass Holm correction. Diamonds give the mean of nine surveys.")
     else:
         fig = illustration(paired, recall)
-        F.save(fig, "55_visit_lists.png", "RQ4: a list visits a fifth of each village and reaches about 3 in 10 of "
-               "its weakest fields", "Left: made-up villages. Right: piece 41; 95 % intervals from 2,000 re-draws "
+        F.save(fig, "55_visit_lists.png", "How a one-in-five visit list selects fields",
+               "Left: made-up villages. Right: piece 41; 95 % intervals from 2,000 re-draws "
                "of villages; filled: clear after Holm over the 9 surveys; diamond: mean of the 9 surveys.")
     print("chart in", F.OUT)
+
+
+if __name__ == "__main__":
+    mode = "illustration"
+    if PAPER:
+        mode = "paper"
+    elif "talk" in sys.argv[1:]:
+        mode = "talk"
+    draw(pd.read_csv("results/41_visit_lists/paired.csv"), pd.read_csv("results/41_visit_lists/recall.csv"), mode)

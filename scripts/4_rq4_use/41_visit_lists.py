@@ -14,8 +14,8 @@ The lists come from the stack of the 8 linear heads of piece 31:
     S abroad    trained on tonnes, the country never trained (leave one country out)
     Sc abroad   trained on the village-centred yield, the country never trained
     Sc home     trained on the village-centred yield, spatially held-out fields of the same survey (folds 1-4)
-All three lists order the same fields, so each test is paired. Three tests, chosen before this run but after an
-older, broader version of RQ4 on the same folds had been run and seen (not pre-registered):
+All three lists order the same fields, so each test is paired. The three comparisons were chosen before this run,
+after seeing a broader RQ4 analysis on a different fold assignment with overlapping fields (not pre-registered):
     Sc abroad - chance      does the list find more than chance?        per survey (Holm over 9) and pooled
     Sc abroad - S abroad    does the centred target help the list?
     Sc abroad - Sc home     does the list lose in a new country?
@@ -32,7 +32,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from cropyield import data, scores
+from cropyield import data, scores, transfer
 
 OUT = Path("results/41_visit_lists")
 ALPHABET = sorted(data.SCORED)
@@ -44,7 +44,7 @@ TESTS = [("Sc abroad", "chance"), ("Sc abroad", "S abroad"), ("Sc abroad", "Sc h
 
 def read_lists(path="results/31_targets/predictions.parquet"):
     """One row per field of a list: data set, yield, village, village-season, and one column per list."""
-    pred = pd.read_parquet(path, filters=[("run", "==", "new"), ("arm", "in", ["S", "Sc"])])
+    pred = transfer.read_predictions(path, filters=[("run", "==", "new"), ("arm", "in", ["S", "Sc"])])
     pred["list"] = pred.arm + pred.setting.map({"country": " abroad", "village": " home"})
     pred = pred[pred["list"].isin(LISTS)]
     lists = pred.pivot(index="field_season_id", columns="list", values="p")[LISTS]
@@ -102,9 +102,9 @@ def recall(part, seed, lists=LISTS):
     return {name: counts @ found / (counts @ weakest) for name, found in hits.items()}
 
 
-if __name__ == "__main__":
+def main(path="results/31_targets/predictions.parquet"):
     OUT.mkdir(parents=True, exist_ok=True)
-    table = read_lists()
+    table = read_lists(path)
     assert sorted(table.data_set.unique()) == ALPHABET
     found = {d: recall(table[table.data_set == d], seed=[scores.SEED, ALPHABET.index(d)]) for d in data.SCORED}
     found["pooled"] = {name: np.mean([found[d][name] for d in data.SCORED], axis=0) for name in found[data.SCORED[0]]}
@@ -130,3 +130,7 @@ if __name__ == "__main__":
     all_visits(rows).to_csv(OUT / "all_visits.csv", index=False)
     print(rows.pivot(index="data_set", columns="list", values="recall").round(3).to_string())
     print(paired.round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()

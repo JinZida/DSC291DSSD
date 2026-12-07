@@ -8,19 +8,19 @@
  & Model & Encoder & Pre-training & What the encoder reads & Width & Parameters & $R^2$ & Rank \\
 \midrule
 \multicolumn{9}{@{}l}{\emph{Seasonal representations from Sentinel-2 imagery}} \\
-\texttt{P} & Presto~\cite{Tseng2024} & transformer on the time series of a pixel & masked reconstruction & clearest pass per season month & 128 & 0.4 M & 0.09 & 0.17 \\
-\texttt{GL} & Galileo-tiny~\cite{tseng2025galileo} & vision transformer & masked modelling in latent space & clearest pass per season month & 192 & 5.3 M & 0.17 & 0.25 \\
-\texttt{GB} & Galileo-base~\cite{tseng2025galileo} & vision transformer & masked modelling in latent space & clearest pass per season month & 768 & 85 M & 0.21 & 0.28 \\
-\texttt{OE} & OlmoEarth-tiny~\cite{olmoearth2025} & vision transformer & masked modelling in latent space & every Sentinel-2 pass, 12 bands & 192 & 6.2 M & 0.15 & 0.22 \\
-\texttt{MK} & Random filters~\cite{Rolf2021} & one layer of random convolutions & none & Sentinel-2 image windows & 1,024 & none trained & 0.18\rlap{$^{a}$} & 0.24\rlap{$^{a}$} \\
+\texttt{P} & Presto~\cite{Tseng2024} & transformer on the time series of a pixel & masked reconstruction & clearest pass per season month & 128 & 0.4 M & 0.15 & 0.20 \\
+\texttt{GL} & Galileo-tiny~\cite{tseng2025galileo} & vision transformer & masked modelling in latent space & clearest pass per season month & 192 & 5.3 M & 0.19 & 0.23 \\
+\texttt{GB} & Galileo-base~\cite{tseng2025galileo} & vision transformer & masked modelling in latent space & clearest pass per season month & 768 & 85 M & 0.21 & 0.23 \\
+\texttt{OE} & OlmoEarth-tiny~\cite{olmoearth2025} & vision transformer & masked modelling in latent space & every Sentinel-2 pass, 12 bands & 192 & 6.2 M & 0.18 & 0.22 \\
+\texttt{MK} & Random filters~\cite{Rolf2021} & one layer of random convolutions & none & Sentinel-2 image windows & 1,024 & none trained & 0.17\rlap{$^{6}$} & 0.27\rlap{$^{6}$} \\
 \addlinespace
 \multicolumn{9}{@{}l}{\emph{Annual maps released by their authors, from more sensors and the whole calendar year}} \\
-\texttt{AE} & AlphaEarth~\cite{brown2025} & attention and convolution over space and time & reconstruction of many sources & annual map: optical, radar and further sources & 64 & $\approx$480 M & 0.15 & 0.25 \\
-\texttt{TS} & TESSERA~\cite{tessera2025} & transformers on the time series of a pixel & Barlow Twins & annual map: Sentinel-1 and Sentinel-2 & 128 & 30--46 M & 0.22 & 0.29 \\
+\texttt{AE} & AlphaEarth~\cite{brown2025} & attention and convolution over space and time & reconstruction of many sources & annual map: optical, radar and further sources & 64 & $\approx$480 M & 0.18 & 0.21 \\
+\texttt{TS} & TESSERA~\cite{tessera2025} & transformers on the time series of a pixel & Barlow Twins & annual map: Sentinel-1 and Sentinel-2 & 128 & 30--46 M & 0.23 & 0.28 \\
 \addlinespace
 \multicolumn{9}{@{}l}{\emph{For comparison}} \\
-\texttt{M} & Monthly ridge & none & none & monthly band medians and indices, harvest calendar year & 180 & --- & 0.14 & 0.22 \\
+\texttt{M} & Monthly ridge & none & none & monthly band medians and indices, harvest calendar year & 180 & --- & 0.15 & 0.21 \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{0.96\linewidth}{\scriptsize Width: the length of the vector of one field (for \texttt{M}, the number of columns). Parameters: of the encoder, as its paper gives them (Presto: counted in our code; TESSERA: its paper gives two counts). $R^2$ and within-village rank correlation pool the predictions on buffered spatial folds 1--4. $^{a}$~Six surveys.}
+\par\smallskip\parbox{0.96\linewidth}{\scriptsize Width: the length of the vector of one field (for \texttt{M}, the number of columns). Encoder parameter counts come from the source papers or, for Presto, from the untrained architecture in our code. TESSERA reports two counts. $R^2$ and within-village rank correlation pool predictions on spatial folds 1--4. Superscripts give the number of surveys when fewer than nine are available.}
 \end{table*}

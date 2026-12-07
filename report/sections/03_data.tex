@@ -1,19 +1,66 @@
-\section{Data}
+\section{Dataset Selection and Spatial Folds}
+\label{sec:data-prep}
 \label{sec:data}
 
-\NOTE{To write. The facts stand in Table~\ref{tab:data}; the text of draft 3 (sources, cleaning, satellite data,
-additional data, the locked fold) is the material.}
+% \NOTE{To write. The facts stand in Table~\ref{tab:data}; the text of draft 3 (sources, cleaning, satellite data,
+% additional data, the locked fold) is the material.}
 
-\subsection{Maize yield data}
-\subsection{Cleaning and harmonisation}
-\subsection{Satellite data}
-\subsection{Additional data}
-\subsection{The locked fold}
-Of 36,232 retained field-seasons, the historical fold~0 and its buffer exclude 10,584
-from the open cohort. The remaining 25,648 fields comprise 24,620 fields from nine scored
-surveys plus 1,028 fields from Burundi and Uganda that can serve as training data for
-cross-country transfer. The spatial sensitivity in \hyperref[app:tuning]{Appendix~G.3} uses a second fold ID
-assigned from locations across all years and surveys. Adding that ID leaves the open
-cohort, its yields and its original lock unchanged.
+\subsection{Selecting field-seasons}
+Our unit of analysis is a \emph{field-season}, one observation of a field in one harvest season. The outcome is maize yield in tonnes per hectare, estimated from grain harvested and weighed on a measured area within the field (a crop cut). The data cover 11 surveys in eight sub-Saharan African countries, with harvest years ranging from 2016 to 2024. Sources include One Acre Fund surveys, the FAO and NASA Harvest campaigns in Malawi, and two Zimbabwe field datasets~\cite{OneAcreFund2021,OneAcreFundCurated2024,FAONASAHarvest2023,Lacuna2023,VisionYieldDataset2025}.
+
+We started with the release's 95,114 source records and used its recorded eligibility decision for each one. Table~\ref{tab:final-data-selection} accounts for every exclusion. Unusable locations accounted for the largest loss. We need a reliable field position both to match the field to satellite data and to measure its distance from training fields. The zero-yield exclusion was specific to the Zimbabwe 2024 survey. Fields flagged as intercropped remained eligible. Each of the 36,232 retained field-seasons has a unique identifier linking its yield, survey, harvest year, coordinates and fold assignment.
+
+\begin{table}[tbp]
+\centering
+\caption{Selection of field-seasons. Each excluded record has one recorded reason. The last column subtracts the exclusions in the order shown.}
+\label{tab:final-data-selection}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Recorded reason & Removed & Remaining \\
+\midrule
+Source records & & 95,114 \\
+Unusable location & 49,116 & 45,998 \\
+Non-maize crop & 7,040 & 38,958 \\
+Zero yield in Zimbabwe 2024 & 1,874 & 37,084 \\
+Missing yield & 841 & 36,243 \\
+Irrigated field & 5 & 36,238 \\
+Crop-cut formula mismatch & 3 & 36,235 \\
+Yield above 15\,t/ha & 3 & 36,232 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Building folds across all harvest years}
+We wanted to test yield prediction for a field whose nearest measured training field is at least 2\,km away. Nearby fields can share growing conditions, and a location-based predictor can use their measured yields~\cite{roberts2017}. A field observed in a different harvest year can still be a close neighbour. We therefore pooled all years within each survey before forming spatial clusters.
+
+We linked every pair of recorded field locations at most 2\,km apart, using great-circle distance. All fields connected by a chain of such links formed one cluster. For example, if A is within 2\,km of B and B is within 2\,km of C, all three stay together even if A and C are farther apart. We then applied the same rule across survey boundaries. The 2,646 within-survey clusters formed 2,530 spatial clusters overall, including 66 with fields from more than one survey.
+
+We assigned each spatial cluster intact to one of five folds. Clusters representing the largest share of any one survey went first. At each step we chose the fold that best balanced the fraction of each survey's field-seasons across folds, using a fixed seed (20261206) to break ties. The assignment depended only on geography and survey field counts. Keeping the clusters intact limits how evenly the fields can be divided. One Kenyan cluster contained 13,484 field-seasons, or 58.2\% of all retained Kenyan records. That single cluster accounts for all Kenyan observations in fold~2 (Table~\ref{tab:final-data-folds}).
+
+\begin{table}[tbp]
+\centering
+\caption{All-year spatial folds. A cluster shared by several surveys counts once.}
+\label{tab:final-data-folds}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Fold & Spatial clusters & Field-seasons \\
+\midrule
+0 (holdout) & 573 & 4,509 \\
+1 & 575 & 4,508 \\
+2 & 406 & 16,097 \\
+3 & 404 & 6,594 \\
+4 & 572 & 4,524 \\
+\midrule
+Total & 2,530 & 36,232 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification and use.}
+For every retained field-season, we found the nearest field in a different fold, first within its survey and then across all surveys. The smallest cross-fold distance in the pooled data was 2.00039\,km at the recorded coordinates. We also verified that each survey's village IDs stayed intact. The fold assignment itself therefore provides the 2\,km separation without dropping any fields into a buffer.
+
+We used folds~1--4 for development. For local evaluation each of these four folds served in turn as the test fold. In the country-transfer tests we instead withheld every development field in the destination country and used these same fold IDs within the source countries. Development includes \StudyNumber{open} fields. Nine surveys in six countries supply the \StudyNumber{scored} scored fields. Burundi and Uganda supply \StudyNumber{trainOnly} training-only fields. Fold~0 is reserved for a final evaluation. Its yields have not been opened in this analysis. Appendix~C documents earlier use of fields now assigned to fold~0.
+
+Table~\ref{tab:data} gives the crop-cut design, harvest years, satellite season and location type for each survey. A point location and a polygon provide different spatial support for matching an image to a field. The strict counts show how many fields would remain after excluding intercropped fields. The calendar-year spectral inputs can include imagery acquired after harvest, so the predictions are retrospective.
 
 \input{generated/tab_data}

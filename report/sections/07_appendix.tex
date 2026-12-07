@@ -13,21 +13,17 @@
 \toprule
 Study & Its result & The same test here & What we add \\
 \midrule
-Adjei 2026 & Held-out country: $R^2$ below zero everywhere & Leave one country out: $R^2$ of the stack on tonnes below zero in four of nine surveys (RQ3) & The split into level and order; three targets; the within-village order
-survives \\
+Adjei 2026 & Held-out country: $R^2$ below zero everywhere & Leave one country out: $R^2$ of the stack on tonnes below zero in \StudyNumber{negativeTonnes} of nine surveys (RQ3) & The split into level and order; three targets; within-village ordering \\
 Guo and Yang 2026 & Kenya: $R^2$ 0.395 random, 0.292 spatial blocks, 0.172 new year; AlphaEarth adds little &
 AlphaEarth in the ladder (RQ1) & A place-and-year model beside each result; the between/within split; eight
 countries \\
 Ma et al.\ 2026 & AlphaEarth equal to hand-made features in the training region, far worse when moved in space & AlphaEarth in
-the ladder (RQ1) and in a held-out country (RQ3) & The reason: village ordering weakens more than field ordering under transfer \\
-Nedungadi et al.\ 2026 & No foundation model wins consistently; fine-tuning can hurt & Six models, frozen and
-fine-tuned, against spectral features (RQ1) & Smallholder crop cuts, buffered spatial folds and a no-satellite baseline \\
+the ladder (RQ1) and in a held-out country (RQ3) & Paired changes in village and field ordering under transfer \\
+Nedungadi et al.\ 2026 & No foundation model wins consistently; fine-tuning can hurt & Frozen representations \ifdefined\FrozenResults\else and fine-tuned Presto \fi{}against spectral features (RQ1) & Smallholder crop cuts, whole spatial clusters and a no-satellite baseline \\
 Fisker et al.\ 2026 & Welfare: between-village rank 0.5--0.8, within-village median near 0; quintile hit 38\,\% &
-Between and within villages (RQ2); weakest fifth found (RQ4) & Crop yield, where the within signal exists; an
-exact $R^2$ split; transfer across countries \\
+Between and within villages (RQ2); weakest fifth found (RQ4) & Crop-cut yield, an exact $R^2$ split and transfer across countries \\
 Molitor et al.\ 2025 & District yields: $R^2$ 0.83 overall, 0.42 after demeaning; retrained on demeaned data 0.74 &
-No clear centring gain in the primary local spatial folds (RQ3) & Fields inside villages; a held-out country, where the centred
-target gains; the analysis of why \\
+Paired centred and tonnes fits in local spatial clusters (RQ3) & Field ordering within villages and in held-out countries \\
 Lobell et al.\ 2021 & Two ground measures bound the attainable accuracy & Two cuts of one field (RQ2) & The share
 of that bound a model reaches inside villages \\
 \bottomrule
@@ -35,33 +31,53 @@ of that bound a model reaches inside villages \\
 \end{table*}
 
 \subsection*{B\quad Data}
-Sources and licences; rows that leave at each cleaning step; crop-cut rules per source and year; season windows and
-the cloud rule.
+The measurement designs and season windows for each source appear in Table~\ref{tab:data}.
+Crop-cut area is reported where supplied. Monthly spectral features use observed reflectances
+at the recorded point or within the field polygon; missing values are imputed in the fitting set.
+The wrong-year test compares both image records on a common set of fields and observed slots.
 
 \subsection*{C\quad Protocol}
-\paragraph{Villages.} A village is a chain of fields linked by gaps below 2\,km. In Kenya (232 of 1,801 village-seasons) and Zimbabwe Lacuna (15 of 261) a
-chain extends over two folds. The 2\,km buffer holds regardless, and scoring each part of such a chain as its own
-group raises the within-village rank of the stacks by 0.01 to 0.02 and leaves that of the spectral models within
-0.006.
+\paragraph{Villages and fold membership.}
+Folds comprise whole connected components of the retained locations across surveys and years.
+A village-season cannot contribute labelled observations to both sides of a local train/test
+split. The primary analysis uses these four development fold IDs for local tests, inner
+tuning and stack weights. \hyperref[app:tuning]{Appendix~G.3} varies the way the transfer stack learns
+its weights. The prediction coverage audit compares the expected and observed field IDs, checks
+that each required arm supplies a single prediction per field and rejects any prediction on
+sealed fold~0. Connected components can be large. In Kenya, fold~2 contains
+\StudyNumber{kenyaFold} fields in one component, or \StudyNumber{kenyaShare}\,\% of the
+survey's development fields. The number of training fields therefore varies substantially
+across its four local tests.
 
 \paragraph{Re-draws, intervals and $p$-values.} The fields of one village are not independent, so all
 uncertainty comes from a cluster bootstrap over villages. Each of 2,000 re-draws picks as many villages as the
 survey has, at random with replacement, and a field counts as often as its village is drawn. Both models of a pair
-are scored on the same re-draws, which gives 2,000 paired differences. The 95\,\% interval is their 2.5th to
-97.5th percentile. The two-sided $p$ is $2(1+k)/2{,}001$ (at most 1), where $k$ is the number of differences on
-the far side of zero; the $+1$ keeps $p$ above zero, so the smallest possible value is 0.001. Zero lies outside the
-interval when fewer than 2.5\,\% of the differences fall beyond it, that is, when $p$ is below about 0.05. Holm's
-correction then multiplies the smallest of the nine survey $p$-values by nine, the next by eight, and so on.
+are scored on the same re-draws. The 95\,\% interval runs from the 2.5th to the 97.5th percentile
+of the $B$ finite paired differences. The two-sided $p$ is $\min\{1,2(1+k)/(1+B)\}$, where $k$
+is the smaller of the counts at or below zero and at or above zero. For survey-specific comparisons,
+Holm adjustment orders the nine $p$-values, multiplies them by nine down to one and takes the
+running maximum, capped at one.
 
 % To write: the locked fold and its history; the test families and corrections.
-\paragraph{History of the holdout.} The present fits use the open data release and exclude
-the historical fold~0 and its buffer. Some fields in the current lock belonged to an earlier
-evaluation, including part of Zimbabwe Lacuna. A later test on that lock would therefore
-need to disclose the earlier exposure. For RQ3 and RQ4 the intervals condition on these fits
-and surveys. They describe variation among sampled villages within each survey. The six
-countries themselves are held fixed.
+\paragraph{History of the holdout.}
+The current fold~0 is sealed for this run. Of its \StudyNumber{sealed} field-seasons,
+\StudyNumber{priorDevelopment} were open under an earlier partition, including
+\StudyNumber{priorScored} with previous predictions for their field identifiers and
+\StudyNumber{priorTrainOnly} in training-only surveys. A further \StudyNumber{legacyLinked}
+were historically locked but linked to older cohorts with documented use. Of these,
+\StudyNumber{legacyPred} have a field-level match in earlier prediction files and
+\StudyNumber{legacyCohort} have cohort-level evidence only. For the
+remaining \StudyNumber{unidentified}, the sources reviewed identified no prior modelling
+exposure. These records allow an audit of the present exclusion and place limits on the
+interpretation of any future fold~0 evaluation. All reported uncertainty conditions on the
+observed surveys, countries and fitted models.
 
 \subsection*{D\quad Models and the ladder (RQ1)}
+\ifdefined\FrozenResults
+The frozen ladder uses the model families in Figure~\ref{fig:modelsfelix}.
+Each ridge head chooses among 17 penalties. The boosted spectral trees run 400 iterations
+at learning rate 0.04 with at most 15 leaves and at least 20 fields per leaf.
+\else
 \paragraph{Settings.} Boosted trees (\texttt{G}, and the combiner \texttt{GBT}): 400 iterations, learning rate 0.04,
 at most 15 leaves of at least 20 fields, no early stopping. Ridge: 17 penalties between $10^{-3}$ and $10^{5}$.
 Fine-tuned Presto: Table~\ref{tab:finetune}. Combiners, fixed before the full run: random forest of 500 trees with leaves of at least 20
@@ -72,28 +88,13 @@ smoke test and was replaced before the full run.
 
 \input{generated/tab_finetune}
 
-\paragraph{Fine-tuning in detail.} The PF numbers come from one saved GPU run of an earlier build of the code;
-\texttt{13\_finetune.py} is its shorter rewrite and was not run again in full. The surveys are small for a network: a final fit has 141 to 10,010 training
-fields, an epoch is 5 to 43 gradient steps, and a whole fit takes 14 to 1,558 steps (median 392; fewer than 100
-in 7 of the 36 fits). No setting stands out: the 36 final fits chose nine of the twelve settings, the most
-frequent one (Adam with an $L_2$ penalty) ten times, and two fits stopped at the limit of 40 epochs. Single
-seeds differ widely in the small surveys; in Zambia the $R^2$ of the three seeds lies between $-0.15$ and 0.13,
-which is why \texttt{PF} is their mean. Against the frozen network the validation folds are better in all nine
-surveys and the test folds in five, clearly in one (Malawi 2020, $-3.4$\,\%). With shuffled yields no score of
-the fine-tuned network is farther from zero than chance allows.
-
-\paragraph{How alike the members are.} The test predictions of two frozen models correlate at 0.69 on average
-over surveys and pairs, and at 0.54 after the village means are removed; a frozen model and a spectral member
-correlate at 0.61 and 0.48.
-
-\paragraph{Further results of RQ1.} Annual products and season-made representations: the annual products add to
-the five season-made ones ($-0.7$\,\% RMSE, $-1.1$ to $-0.3$); the five add nothing to the annual products
-($+0.2$\,\%, $-0.6$ to $+1.0$). Members alone (Figure~\ref{fig:members}a): the median $R^2$ is 0.22 for TESSERA
-and 0.21 for Galileo-base, against 0.14 for ridge on the monthly bands. Weights (Figure~\ref{fig:members}b): in
-the top stack the weights of the frozen models sum to between 0.32 and 0.98, those of the spectral members to between 0.00 and 0.52, and fine-tuned Presto gets 0.03 on average. Small surveys: in Malawi 2023 (205 fields) the
-foundation-model rung raises the RMSE by 5.1\,\% (not clear), and the free-weight and neural-network combiners
-reach an $R^2$ of $-3.9$ and $-1.8$; over the nine surveys the free weights, boosted trees and the network lose
-clearly in four, five and two. Fine-tuning against its frozen twin: clear only in Malawi 2020 ($-3.4$\,\%).
+\paragraph{Fine-tuning and stack weights.}
+The Presto validation curves and test predictions come from training on the same development
+fold assignment as the rest of the ladder. Table~\ref{tab:finetune} gives the actual settings
+and training steps. A survey is evaluated from its four outer predictions, with three fitting
+seeds averaged within each selected configuration. Figure~\ref{fig:members} shows the
+distribution of scores and weights across surveys. Correlation between members permits
+weight to move among them without a corresponding change in the stack's performance.
 
 \begin{figure*}[!htbp]
 \centering
@@ -104,29 +105,20 @@ four folds); an empty cell is a weight below 0.005 and a dash a member that the 
 marks the two annual products.}
 \label{fig:members}
 \end{figure*}
+\fi
 
 \subsection*{E\quad Where the skill lies (RQ2)}
-\paragraph{Small villages.} A village-season with one test field has no inside part, so its whole variance
-counts as ``between''. On the fields of village-seasons with three or more fields, the share of the variance
-between villages falls from 0.47 to 0.41, and the mean $R^2$ of the top stack is 0.26, of which 0.21 (0.16 to
-0.23) is the between part and 0.06 (0.04 to 0.07) the inside part. The between part is again the larger one in
-eight of nine surveys.
-
-\paragraph{Between part against inside part.} For the top stack on all fields the between part exceeds the inside
-part by 0.17 on average (0.12 to 0.20), clearly in Kenya, Malawi 2022, Zimbabwe 2024, Zimbabwe Lacuna, Tanzania
-and Rwanda. In Zambia the difference is not clear after correction, in Malawi 2020 the two parts are about equal
-(0.15 and 0.14), and in Malawi 2023 the between part is below zero.
-
-\paragraph{The same imagery for two fields.} No model can tell apart two fields of a village-season whose monthly
-band values are identical, which happens when their recorded positions fall on the same pixels. This is the case
-for 39.6\,\% of the fields in Tanzania, 14.1\,\% in Kenya, 6.3\,\% in Zambia and at most 2\,\% in Rwanda, Malawi
-2020 and Zimbabwe Lacuna; Malawi 2022, Malawi 2023 and Zimbabwe 2024 have none
-(\texttt{scripts/2\_rq2\_where/22\_where.py}).
-
-\paragraph{The wrong year, by learner.} Averaged over the nine surveys, boosted trees reach a rank inside
-villages of 0.19 with this season's imagery and 0.10 with that of the year before (difference 0.08, 0.05 to 0.12); for ridge the two are 0.21 and 0.06 (Table~\ref{tab:wrongyear}). Last season's imagery beats the shuffled
-predictions clearly in two surveys with ridge and in four with trees. A run with shuffled yields gives no rank
-above chance in any survey.
+\paragraph{Village size and the wrong-year control.}
+For village-seasons with at least three fields, the mean top-stack contributions are
+\StudyNumber{largeBetween} between groups and \StudyNumber{largeInside} within groups.
+This restriction removes singleton groups, for which the within-group deviation is zero.
+Some fields also have identical monthly satellite records, to six decimal places, as
+another field in their village-season. This affects \StudyNumber{tanzaniaTwins}\,\% of
+development fields in Tanzania and \StudyNumber{kenyaTwins}\,\% in Kenya. A model using
+only that record must tie the pair.
+For the wrong-year test, the tree model obtains correlations of \StudyNumber{TreeNow} for
+current-season bands and \StudyNumber{TreePrevious} for previous-year bands. The complete
+paired results and the crop-cut reliability estimates follow.
 
 \input{generated/tab_wrongyear}
 \input{generated/tab_ceiling}
@@ -145,26 +137,24 @@ above chance in any survey.
 the inputs, the yield, or neither, expressed as a difference from centring both. Points
 average nine surveys and bars give paired 95\,\% intervals. (b) Variation in the input
 dimensions and in yield across four nested geographic levels. (c) Balanced accuracy of
-country classification from raw and centred inputs, with five folds of whole villages.
+country classification from raw and centred inputs, on the same four spatial development folds.
 Chance accuracy is one in eight.}
-\Description{Centring one side of the fitted model recovers most of the transferred rank of
-centring both. The other panels show geographic variation and lower country-classification
-accuracy after centring.}
+\Description{The panels compare one-sided and full centring, decompose geographic variation, and show country-classification accuracy before and after centring.}
 \label{fig:why}
 \end{figure*}
 
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/54_tuning_sensitivity.png}
-\caption{How the fitted stack responds to tuning and fold choices. (a) Transferred scores
-and paired gains under five procedures. Country penalty folds hold out each of five scored
-sources, and country weight folds hold out each of seven sources. The whole-cluster check
-uses the new spatial folds for both operations. (b) Gains at each common fixed ridge
-penalty, with weights refitted at every value. Recall differences are in percentage
-points. Each survey has equal weight. Intervals and bands are pointwise 95\,\% intervals
-from 2,000 paired village resamples.}
-\Description{Across all 17 penalties the rank-gain bands stay above zero under both weight
-rules. Under spatial weight folds every interval for the visit-recall gain includes zero.}
+\caption{Sensitivity of the transfer result on development folds 1--4. (a) Transferred
+rank, recall and their paired centred-minus-tonnes differences. The first two rows vary when
+yields are centred. The third holds out each source country in turn to learn stack weights.
+All three tune the ridge heads on spatial folds. (b) The same contrast when all heads receive a common
+fixed penalty, with stack weights re-estimated on spatial out-of-fold predictions at each
+value. Differences use unrounded scores. Recall changes are in percentage points. Surveys receive equal weight. Bands and
+intervals are pointwise 95\,\% intervals from 2,000 paired village resamples.}
+\Description{Absolute scores and paired gains for three fitting procedures, followed by rank
+and recall changes at each of seventeen common ridge penalties.}
 \label{fig:tuning}
 \end{figure*}
 
@@ -194,9 +184,9 @@ removes the between-survey cross-product. Dividing by its standard deviation rew
 the remaining terms, while the raw inputs still contain differences among villages.
 
 \paragraph{G.2\quad What the inputs and the stack retain.}
-Figure~\ref{fig:why} compares the one-sided fits, shows where the inputs vary, and asks
-how readily a linear classifier can identify a field's country. Village centring
-substantially reduces the country signal. Differences in feature spread, data coverage
+Figure~\ref{fig:why} compares the one-sided fits and shows where the inputs vary. A linear
+classifier measures how much country information remains after subtracting village-season means.
+Differences in feature spread, data coverage
 and the relationship between imagery and yield can still carry geographic information.
 Table~\ref{tab:targets} gives the stack scores in each survey and
 Table~\ref{tab:weights} shows how the stack weights change with the training target.
@@ -204,53 +194,55 @@ Table~\ref{tab:weights} shows how the stack weights change with the training tar
 \input{generated/tab_targets}
 \input{generated/tab_weights}
 
-A separate comparison uses fourteen controls, including terrain, soil, weather,
-acquisition and missingness, position within the village, and a constant score assigned zero
-ordering skill. Within each survey we take the largest paired $p$-value across controls.
-The centred stack exceeds every control with this $p<0.05$ in seven surveys, six after
-Holm correction across surveys.
-
 \paragraph{G.3\quad Sensitivity to the fitting procedure.}
 \phantomsection\label{app:tuning}
-Figure~\ref{fig:tuning} keeps the same nine scored surveys and the same six outer
-test countries throughout. Each comparison changes how the source data are used.
-The main table retains the spatial tuning and stack-weight folds of the primary
-procedure. We examined the alternatives after seeing the development-fold results.
+\input{generated/tab_penalty_by_survey}
+Every row of Figure~\ref{fig:tuning} scores the same development fields in the same six
+destination-country holdouts. The nine surveys receive equal weight. Intervals condition
+on these surveys and the fitted models. These checks were
+chosen after examining earlier development analyses.
 
-\emph{Which yields enter an inner fit?} Computing transformed yields once per outer
-training set keeps the destination country's outcomes out of tuning. A source
-village-season can, however, straddle an inner spatial split. Its outer training mean
-can then include a validation or buffer field. We rebuild the fitting means after each
-split and buffer. The transferred rank gain changes from 0.05654 with outer-set
-transformations to 0.05641 with fit-specific transformations.
+\emph{When is a training response transformed?} A target computed once per outer
+training set can keep the destination country completely out of the procedure.
+It can still use validation outcomes when forming a survey mean or standard deviation for
+an inner fitting set. We therefore recompute the fitting transformations after each split.
+Whole village-seasons stay together on this assignment. The response audit checked
+the six country and 36 local outer splits at both inner depths. For $T$ and $C$, training
+and validation labels were identical under both construction times. The survey z-scores
+did change. The matched $C$ and $T$ results in the figure are therefore a consequence of this
+grouping. The held-out-country rank change for centring over tonnes is
+\StudyNumber{innerFormed} with split-specific transformations and \StudyNumber{outerFormed}
+with the response formed once. Destination yields enter only scoring.
 
-\emph{Which sources choose penalties or weights?} Holding out each of the other five
-scored countries to choose the penalty, with equal weight per country, gives a gain of
-0.060 (0.042 to 0.081). Burundi and Uganda can still contribute training fields. Of
-48 final tonnes heads, 31 select the largest penalty under this rule, compared with zero
-under spatial tuning. Holding out each of the seven source countries to learn stack
-weights instead gives a gain of 0.104 (0.084 to 0.125). The centred score barely moves
-(0.288 to 0.289), while the tonnes score falls from 0.232 to 0.185. This accounts for
-the larger contrast.
+\emph{What if the stack learns its weights by transferring between source countries?}
+For each destination we set aside one of the seven source countries at a time. The eight
+heads train on the other six sources, with their ridge penalties chosen on spatial folds
+within those six. We predict the omitted source and repeat. Each eligible source field
+then contributes one prediction per head to the fit of the stack weights. At the
+destination we apply the new weights to the same eight head predictions as in the main fit.
+The pooled centred-minus-tonnes gain is \StudyNumber{countryWeightGain}. Its paired change
+from the main gain is \StudyNumber{countryWeightChange}. The wider gap comes almost entirely
+from the tonnes stack, whose rank changes by \StudyNumber{countryWeightTonnesMove}. The centred
+stack's rank changes by only \StudyNumber{countryWeightCentredMove}. At the one-in-five visit
+quota the recall gap widens to \StudyNumber{countryWeightRecallGain} percentage points,
+again because the tonnes list loses more ground (Figure~\ref{fig:tuning}a).
 
-\emph{Does the ridge grid drive the gain?} At each of the original 17 penalties we
-give all eight heads in both stacks the same fixed value and refit the weights. The
-transferred rank gain ranges from 0.048 to 0.076 with spatial weight folds and from
-0.070 to 0.096 with country weight folds. All 34 pointwise rank intervals lie above zero.
-At the one-in-five visit quota, every recall interval under the spatial weight rule
-includes zero.
+\emph{Does the selected penalty drive the comparison?} We assign the same fixed value of
+$\lambda$ to all eight heads in both stacks and refit the weights at that value. Across the
+17 settings, the transferred rank contrast ranges from \StudyNumber{gridLow} to
+\StudyNumber{gridHigh}, with \StudyNumber{gridClear} pointwise intervals above zero.
+For recall at the one-in-five quota, \StudyNumber{gridRecallZero} of the 17 intervals
+include zero. Only the largest penalty gives a positive recall interval, one of 17
+pointwise checks on these fields. The main estimate uses the penalty chosen from source-fold
+validation error.
 
-\emph{Do the local folds matter?} A second partition keeps all fields connected
-by a chain of distances up to 2\,km together across years and surveys. We attach its
-five fold IDs to the historically open fields and use them for the RQ3 local outer fits and both
-sets of inner folds. We also score visit recall for these refitted stacks. RQ1 Presto fine-tuning uses
-the original four buffered folds. The original lock determines eligibility in both partitions. Village-seasons
-remain intact, while local training sizes change. One Kenyan cluster contains 53\,\% of
-that survey's open fields. The gain is 0.026 locally and 0.064 under transfer
-(Section~\ref{sec:rq3}). The centred visit list reaches 31.0\,\% of the lowest fifth,
-a gain of 0.8 points over tonnes ($-1.7$ to $+3.2$).
-
-
+\emph{How much does the gain vary by survey?} Table~\ref{tab:penalty-survey} follows the
+same nine surveys from $\lambda=10^{-3}$ to $10^5$ in half-log steps and gives their
+individual gains under both rules for learning stack weights. The Malawi 2022
+and 2023 gains exceed $+0.10$ throughout. In Zimbabwe 2024 and Rwanda the direction changes
+across the grid. Each survey enters the mean with equal weight at each penalty. The range
+summarises sensitivity to the penalty. Uncertainty from resampling villages is shown
+separately in Figure~\ref{fig:tuning}.
 
 % \subsection*{H\quad What did not help}
 % \subsection*{I\quad Answers to the midterm feedback}

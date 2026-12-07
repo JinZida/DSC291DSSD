@@ -71,9 +71,8 @@ def panel_curves(ax, summary, best, fields, data_set):
     ax.scatter([top.best_epoch], [error.loc[top.best_epoch, top.config]], s=50, color=BLUE, edgecolor=PAGE,
                linewidth=1.5, zorder=5)
     ax.set_xlim(0, 40)
-    ax.set_ylim(0.45, 1.25)
     ax.set_xticks([0, 10, 20, 30, 40])
-    ax.set_yticks([0.5, 0.75, 1.0, 1.25])
+    ax.locator_params(axis="y", nbins=4)
     ax.tick_params(labelsize=8.5)
     ax.set_title(F.NAMES[data_set], loc="left", fontsize=10, fontweight="bold", color=INK, pad=4)
     ax.set_title(f"n = {fields:,.0f}", loc="right", fontsize=8.5, color=MUTED, pad=4)
@@ -107,8 +106,8 @@ def panel_promised(ax, table):
     ax.axvline(0, color=MUTED, lw=0.9)
     ax.set_yticks([])
     ax.set_ylim(-1.0, len(rows) - 0.45)
-    ax.set_xlim(-11.5, 7.5)
-    ax.set_xticks([-10, -5, 0, 5])
+    ax.margins(x=.06)
+    ax.locator_params(axis="x", nbins=5)
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("RMSE change against the frozen network (%)   ← fine-tuned better")
 
@@ -393,8 +392,8 @@ if __name__ == "__main__":
     piece = run_directory(R, CURVE_TABLES)
     require_same_run(piece, FACTS)
     save(fig_curves(piece), "52_finetune_curves.png",
-         "RQ1  Fine-tuning lowers the training loss; the validation gain does not reach the test folds",
-         "Piece 13 (saved run), folds 1-4. (a) Mean of the 12 curve runs of a data set (4 test folds x 3 inner folds); "
+         "Fine-tuned Presto on validation and test folds",
+         "Piece 13, development folds 1–4. (a) Mean of the 12 curve runs of a data set (4 test folds x 3 inner folds); "
          "blue and orange: the setting with the lowest mean validation error; training loss with dropout on. "
          "(b) Open: the validation folds at the chosen setting and epochs (mean of 4 fits, line = least to most). "
          "Green: the test folds, PF against P0, 95 % interval; filled = clear after Holm (mean: interval excludes 0).")

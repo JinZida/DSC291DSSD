@@ -8,7 +8,7 @@
     why_centring           why centring may help, 3 checks on each of the 8 heads: which side to centre, where
                            the inputs vary, a country classifier                                  (33)
     pooling_schematic      the idea in one picture: an illustration, not data
-    tuning_sensitivity     stack scores by tuning procedure and the paired gain at every fixed penalty (34, 35)
+    tuning_sensitivity     stack scores by target construction and the paired gain at every fixed penalty (34)
 
 Writes results/figures/54_*.png.   Run from the repository folder:   python scripts/5_figures/54_why_figures.py
 With the word "paper" after it, the same charts go to results/figures/paper/ with no title and no note inside the
@@ -92,7 +92,7 @@ def legend_above(ax, handles):
 HOME, ABROAD = dict(s=26, color=BLUE), dict(s=26, color=ORANGE)
 
 
-def fig_rq3_travel(pooled32, families, where22):
+def fig_rq3_travel(pooled32, families, where22, local_arm="L4"):
     """What travels, for the stack. (a) The order of villages and the order inside villages, at home and abroad,
     for the three targets; dotted: the top stack of RQ2 in local spatial folds (piece 22).
     (b) The gain of the centred stack over the tonnes stack abroad, per survey."""
@@ -109,18 +109,20 @@ def fig_rq3_travel(pooled32, families, where22):
             line = p.loc[(setting, model, score)]
             dot(ax, line["mean"], y0 + shift, line.low, line.high, colour, size=26)
     ax.axhline(len(rows) - 1.5, color=LIGHT, lw=1)
-    rq2 = where22[(where22.arm == "L4") & (where22.score == "rank_inside") & (where22.scope == "all fields")].value.iloc[0]
-    ax.vlines(rq2, -0.45, len(rows) - 1.55, color=INK, lw=0.9, ls=":")
-    ax.text(rq2 + 0.012, -0.5, w("top stack of RQ2", "top stack of RQ2"), fontsize=6.5, color=INK, va="bottom")
+    if local_arm is not None:
+        rq2 = where22[(where22.arm == local_arm) & (where22.score == "rank_inside") & (where22.scope == "all fields")].value.item()
+        ax.vlines(rq2, -0.45, len(rows) - 1.55, color=INK, lw=0.9, ls=":")
+        ax.text(rq2 + 0.012, -0.5, f"local {local_arm} stack", fontsize=6.5, color=INK, va="bottom")
     ax.set_yticks(range(len(rows))[::-1], [label for _, _, label in rows], fontsize=8)
-    ax.set_xlim(0, 0.68)
-    ax.set_xticks([0, 0.2, 0.4, 0.6])
+    bounds = ax.get_xlim()
+    ax.set_xlim(min(0, bounds[0]), bounds[1])
+    ax.locator_params(axis="x", nbins=4)
     ax.set_ylim(-0.6, len(rows) - 0.1)
     ax.tick_params(axis="x", labelsize=8)
     ax.set_xlabel(w("rank correlation (mean of 9 data sets)", "rank correlation (mean of nine surveys)"), fontsize=8.5)
     ax.set_title(w("(a) the stack at home and abroad", "(a) Ranking in each setting"), loc="left", fontsize=9,
                  fontweight="bold", color=INK, pad=17)
-    legend_above(ax, [(HOME, w("home", "local spatial folds")), (ABROAD, w("abroad", "held-out country"))])
+    legend_above(ax, [(HOME, w("home", "local cluster folds")), (ABROAD, w("abroad", "held-out country"))])
 
     ax = axes[1]
     fam = families[(families.setting == "country") & (families.a == "Sc") & (families.b == "S")].set_index("data_set")
@@ -146,7 +148,7 @@ def fig_rq3_travel(pooled32, families, where22):
         axis.grid(False, axis="y")
         axis.tick_params(axis="y", length=0)
         axis.spines["left"].set_visible(False)
-    save(fig, "54_rq3_travel.png", "The village-centred stack has the highest mean field-deviation rank score abroad",
+    save(fig, "54_rq3_travel.png", "How field and village rankings transfer to a held-out country",
          "Stack of the 8 linear heads (pieces 31, 32), folds 1-4. Lines: 95 % intervals from 2,000 re-draws of whole "
          "villages. (b) Paired difference on the same fields; filled: "
          "clear after Holm over the 9 surveys; diamond: mean of the 9 surveys.")
@@ -161,7 +163,7 @@ def fig_three_targets(pooled32):
                  & pooled32.setting.isin(["village", "country"])]
     rows = ["S"] + INPUTS
     fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.65), sharex=True, sharey=True, gridspec_kw={"wspace": 0.08})
-    for ax, setting, title in [(axes[0], "village", "(a) Buffered folds within each survey"),
+    for ax, setting, title in [(axes[0], "village", "(a) Spatial clusters within each survey"),
                                (axes[1], "country", "(b) Held-out country")]:
         for i, inp in enumerate(rows):
             y0 = len(rows) - 1 - i
@@ -172,7 +174,7 @@ def fig_three_targets(pooled32):
         stack_divider(ax, rows)
         ax.set_yticks(range(len(rows))[::-1], [LABEL[r] for r in rows], fontsize=8)
         ax.set_xlim(min(0.05, p.low.min() - 0.01), max(0.34, p.high.max() + 0.01))
-        ax.set_xticks([0.1, 0.15, 0.2, 0.25, 0.3])
+        ax.locator_params(axis="x", nbins=6)
         ax.tick_params(axis="x", labelsize=8)
         ax.grid(False, axis="y")
         ax.tick_params(axis="y", length=0)
@@ -258,7 +260,7 @@ def fig_why(paired33, shares, classifier):
     save(fig, "54_why_centring.png", "Why centring may help: three checks on each of the 8 inputs",
          "Piece 33. (a) Held-out country, mean of the 9 surveys, 95 % intervals from 2,000 re-draws of villages: "
          "centring the yield only or the inputs only ranks like centring both; tonnes loses. (b) The spread of each "
-         "standardised input number and of the yield, in four nested levels. (c) Five folds of whole villages.")
+         "standardised input number and of the yield, in four nested levels. (c) Country classification on the four development folds.")
 
 
 # ---------------------------------------------------------------- the idea in one picture (made-up points)
@@ -324,17 +326,8 @@ def fig_schematic():
 
 # ---------------------------------------------------------------- penalty selection and stack weights
 
-PROTOCOLS = {"spatial": "Spatial folds (main)", "original": "Response formed once",
-             "felix": "Country folds for penalties", "country_weights": "Country folds for weights",
-             "clusters": "Five spatial cluster folds"}
-
-
-def include_clusters(protocols, clusters):
-    """Append only the matched held-out-country estimates, excluding the local and interaction rows."""
-    added = clusters[(clusters.data_set == "pooled") & (clusters.setting == "abroad")]
-    if added.empty:
-        raise ValueError("No pooled held-out-country scores in the cluster comparison")
-    return pd.concat([protocols, added.assign(protocol="clusters")], ignore_index=True)
+PROTOCOLS = {"spatial": "Spatial folds (main)", "original": "Outer-set yield means",
+             "country_weights": "Weights from country holdouts"}
 
 
 def tuned_scores(ax, protocols):
@@ -348,9 +341,9 @@ def tuned_scores(ax, protocols):
     heading = dict(fontsize=9.4, fontweight="bold", va="center", color=INK)
     subhead = dict(fontsize=8, va="center", color=MUTED)
     ax.text(0, 0.93, "(a)  Tuned penalties", **heading)
-    ax.text(0, 0.72, "Procedure", **subhead)
-    keys = list(PROTOCOLS) if "clusters" in data.index.get_level_values("protocol") else list(PROTOCOLS)[:-1]
-    ys = np.linspace(0.55, 0.065, len(keys))
+    ax.text(0, 0.75, "Fitting procedure", **subhead)
+    keys = list(PROTOCOLS)
+    ys = [0.56, 0.34, 0.12]
     half = 0.5 * (ys[0] - ys[1])
     ax.axhspan(ys[0] - half, ys[0] + half, color="#e8f1fb")
     for y, key in zip(ys, keys):
@@ -359,9 +352,9 @@ def tuned_scores(ax, protocols):
               ("recall", "Recall of weakest fifth (%)", (0.695, 0.77, 0.82), 100, 1)]
     for metric, label, (xt, xc, xdiff), scale, digits in groups:
         ax.text(xt - 0.025, 0.93, label, **heading)
-        ax.text(xt, 0.72, "Tonnes", ha="center", **subhead)
-        ax.text(xc, 0.72, "Centred", ha="center", **subhead)
-        ax.text(xdiff, 0.72, "Gain [95% interval]", **subhead)
+        ax.text(xt, 0.75, "Tonnes", ha="center", **subhead)
+        ax.text(xc, 0.75, "Centred", ha="center", **subhead)
+        ax.text(xdiff, 0.75, "Gain [95% interval]", **subhead)
         for y, key in zip(ys, keys):
             for x, arm in [(xt, "T"), (xc, "C")]:
                 value = scale * data.loc[(key, metric, arm), "value"]
@@ -375,25 +368,21 @@ def tuned_scores(ax, protocols):
 
 def tuning_figure(grid, protocols):
     """Compare the two arms in country holdouts and show the entire common-penalty grid."""
-    fig = plt.figure(figsize=(7.55, 4.35))
-    tuned_scores(fig.add_axes([0.025, 0.61, 0.95, 0.365]), protocols)
-    fig.text(0.025, 0.526, "(b)  Fixed common penalty", fontsize=9.4, fontweight="bold")
-    grid = grid[(grid.data_set == "pooled") & (grid.arm == "C-T")]
-    alphas = np.sort(grid.alpha.unique())
-    panels = [("rank_inside", "Gain in rank of field deviations", 1), ("recall", "Gain in recall (percentage points)", 100)]
-    rules = [("spatial", "Spatial folds for weights", BLUE, "o", "-"),
-             ("country", "Country folds for weights", ORANGE, "D", "--")]
+    fig = plt.figure(figsize=(7.55, 3.55))
+    tuned_scores(fig.add_axes([0.025, 0.60, 0.95, 0.38]), protocols)
+    fig.text(0.025, 0.52, "(b)  Fixed common penalty", fontsize=9.4, fontweight="bold")
+    grid = grid[(grid.data_set == "pooled") & (grid.arm == "C-T") & (grid.weight_rule == "spatial")]
+    alphas = np.logspace(-3, 5, 17)
+    panels = [("rank_inside", "Change in rank of field deviations", 1), ("recall", "Change in recall (percentage points)", 100)]
     for left, (metric, label, scale) in zip([0.076, 0.565], panels):
-        ax = fig.add_axes([left, 0.117, 0.406, 0.31])
-        for rule, title, colour, marker, style in rules:
-            curve = grid[(grid.metric == metric) & (grid.weight_rule == rule)].sort_values("alpha")
-            if len(alphas) != 17 or not np.array_equal(curve.alpha.to_numpy(), alphas):
-                plt.close(fig)
-                raise ValueError(f"Incomplete 17-penalty grid for {metric} and {rule}")
-            value, low, high = (curve[k].to_numpy() * scale for k in ["value", "low", "high"])
-            ax.fill_between(alphas, low, high, color=colour, alpha=0.12, lw=0)
-            ax.plot(alphas, value, color=colour, marker=marker, ls=style, lw=1.4,
-                    markersize=3.3, markeredgecolor=colour, label=title, zorder=3)
+        ax = fig.add_axes([left, 0.14, 0.405, 0.30])
+        curve = grid[grid.metric == metric].sort_values("alpha")
+        if len(curve) != len(alphas) or not np.allclose(curve.alpha, alphas, rtol=1e-9, atol=0):
+            plt.close(fig)
+            raise ValueError(f"Incomplete 17-penalty grid for {metric}")
+        value, low, high = (curve[k].to_numpy() * scale for k in ["value", "low", "high"])
+        ax.fill_between(alphas, low, high, color=BLUE, alpha=0.15, lw=0)
+        ax.plot(alphas, value, color=BLUE, marker="o", lw=1.5, markersize=3.4, zorder=3)
         ax.set_xscale("log")
         ax.set_xticks(alphas[::4])
         ax.xaxis.set_minor_locator(NullLocator())
@@ -403,27 +392,30 @@ def tuning_figure(grid, protocols):
         ax.grid(False, axis="x")
         ax.spines["left"].set_visible(False)
         ax.set_title(label, loc="left", fontsize=8.5)
-    handles, labels = ax.get_legend_handles_labels()
-    fig.legend(handles, labels, ncol=2, loc="center right", bbox_to_anchor=(0.98, 0.54), frameon=False,
-               fontsize=8, columnspacing=1.2, handlelength=2, handletextpad=0.45, borderaxespad=0)
-    fig.text(0.53, 0.013, r"Common ridge penalty $\lambda$", ha="center", fontsize=8.5)
+    fig.text(0.53, 0.008, r"Common ridge penalty $\lambda$", ha="center", fontsize=8.5)
     return fig
 
 
-if __name__ == "__main__":
-    require_same_run(run_directory(R), R / "22_where")
+def draw_all(where22, local_arm="L4"):
     F.OUT.mkdir(parents=True, exist_ok=True)
     print("schematic slopes (pooled, centred):", fig_schematic())
     p33 = R / "33_why_centring"
     pooled32 = pd.read_csv(R / "32_transfer_split/pooled.csv")
-    fig_rq3_travel(pooled32, pd.read_csv(R / "31_targets/families.csv"), pd.read_csv(R / "22_where/pooled.csv"))
+    fig_rq3_travel(pooled32, pd.read_csv(R / "31_targets/families.csv"), where22, local_arm=local_arm)
     fig_three_targets(pooled32)
     fig_why(pd.read_csv(p33 / "paired.csv"), pd.read_csv(p33 / "place_shares.csv"),
             pd.read_csv(p33 / "place_classifier.csv"))
     p34 = R / "34_tuning_checks"
-    protocols = include_clusters(pd.read_csv(p34 / "protocols.csv"), pd.read_csv(R / "35_cluster_check/comparison.csv"))
+    protocols = pd.read_csv(p34 / "protocols.csv")
+    weights = pd.read_csv(p34 / "country_weights.csv").query("protocol == 'country_weights'")
+    protocols = pd.concat([protocols, weights], ignore_index=True)
     sensitivity = tuning_figure(pd.read_csv(p34 / "fixed_lambda.csv"), protocols)
     save(sensitivity, "54_tuning_sensitivity.png", "How much does tuning change the centring gain?",
-         "Held-out countries, equally weighted surveys (pieces 34 and 35). Gains are centred minus tonnes. "
+         "Six held-out countries, nine equally weighted surveys. Changes are village-centred minus tonnes. "
          "Intervals and bands are pointwise 95% intervals from 2,000 paired village resamples.")
     print("figures in", F.OUT)
+
+
+if __name__ == "__main__":
+    require_same_run(run_directory(R), R / "22_where")
+    draw_all(pd.read_csv(R / "22_where/pooled.csv"))

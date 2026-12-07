@@ -3,7 +3,7 @@
 No function of this repository is used here. So when a number below is equal to the saved number, the code of the
 paper did what its text says. Read the file from top to bottom: each step is a few lines.
 
-    1. THE LOCK     no locked field has a yield in the data file that the experiments read
+    1. THE LOCK     the frozen development IDs exclude every sealed field
     2. THE SPLIT    test = the fields of one fold; no training field lies within 2 km of a test field
     3. THE STACK    the weights of the top stack (L4) come from predictions and yields of TRAIN fields only
     4. THE SCORES   R2 of each rung of the ladder, and the rank inside villages of the two heads of RQ3
@@ -11,7 +11,11 @@ paper did what its text says. Read the file from top to bottom: each step is a f
 Run from the repository folder:   python notebook/check_by_hand.py [data set] [fold]      (default: malawi_2023 1)
 It prints counts, km, weights and scores. It prints no yield.
 """
+import gzip
+import hashlib
+import os
 import sys
+from pathlib import Path
 
 import duckdb
 import numpy as np
@@ -36,55 +40,56 @@ def km_to_nearest(a, b):
 
 
 # ---------------------------------------------------------------- 1. the lock
-con = duckdb.connect("data/team_data_open_v1.duckdb", read_only=True)
-fields = con.execute("""
-    select f.field_season_id, f.data_set, f.country_iso3, f.fold, f.locked, f.gap_1, f.gap_2, f.gap_3, f.gap_4,
-           l.latitude, l.longitude, l.yield_t_ha is not null as has_yield
-    from folds f join labels l using (field_season_id)
-    order by f.field_season_id""").df()
-con.close()
-is_open = ~fields.locked & fields.fold.between(1, 4)
-print("1. THE LOCK")
-print(f"   fields in the file: {len(fields):,}; in fold 0: {int((fields.fold == 0).sum()):,}; "
-      f"locked (fold 0 and each field within 2 km of it): {int(fields.locked.sum()):,}")
-print(f"   locked fields with a yield in this file: {int((fields.locked & fields.has_yield).sum())}      (must be 0)")
-print(f"   open fields (folds 1 to 4): {int(is_open.sum()):,}; without a yield: {int((is_open & ~fields.has_yield).sum())}")
-nearest_lock = min(km_to_nearest(country[is_open[country.index]], country[country.fold == 0]).min()
-                   for _, country in fields.groupby("country_iso3") if (country.fold == 0).any())
-print(f"   km from an open field to the nearest field of fold 0 of its country, smallest: {nearest_lock:.3f}"
-      f"      (above 2: {nearest_lock > 2})")
+freeze = Path("protocol/zida_folds.csv.gz")
+assert hashlib.sha256(gzip.decompress(freeze.read_bytes())).hexdigest() == "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd"
+assignment = pd.read_csv(freeze)
+assert assignment.field_season_id.is_unique and assignment.groupby("spatial_cluster").fold.nunique().eq(1).all()
+database = os.environ.get("CROPYIELD_DATA", "data/team_data_full_v1.duckdb")
+with duckdb.connect(database, read_only=True) as con:
+    fields = con.execute("""
+        select field_season_id, data_set, country_iso3, latitude, longitude
+        from labels where keep order by field_season_id""").df()
+assert set(fields.field_season_id) == set(assignment.field_season_id)
+fields = fields.merge(assignment, on="field_season_id", validate="one_to_one")
+is_open = fields.fold.between(1, 4)
+sealed = fields.loc[fields.fold.eq(0)]
+assert len(sealed) == 4509 and is_open.sum() == 31723
+print(f"1. THE LOCK   {len(sealed):,} sealed fields; {is_open.sum():,} development fields")
+nearest_lock = km_to_nearest(fields[is_open], sealed).min()
+assert nearest_lock >= 2.
+print(f"   smallest distance between a development field and a sealed field: {nearest_lock:.6f} km")
 
 # ---------------------------------------------------------------- 2. the split
-part = fields[is_open & (fields.data_set == DATA_SET)].reset_index(drop=True)
-test = part.fold == K
-in_gap = part[f"gap_{K}"].astype(bool)                       # not fold K, but within 2 km of a field of fold K
-train = ~test & ~in_gap
-# The 2 km rule counts every field of fold K in the country: other data sets and locked fields too.
-fold_k = fields[(fields.country_iso3 == part.country_iso3.iloc[0]) & (fields.fold == K)]
-print(f"\n2. THE SPLIT of {DATA_SET}, test fold {K}")
-print(f"   test fields: {int(test.sum()):,}; training fields: {int(train.sum()):,}; "
-      f"left out of training, too close to a field of fold {K}: {int((~test & in_gap).sum()):,}")
-print(f"   no field is in both groups: {not (train & test).any()}")
-to_test, to_fold = km_to_nearest(part[train], part[test]).min(), km_to_nearest(part[train], fold_k).min()
-print(f"   km from a training field to the nearest test field, smallest: {to_test:.3f}      (above 2: {to_test > 2})")
-print(f"   km from a training field to the nearest field of fold {K} in the country, smallest: {to_fold:.3f}"
-      f"      (above 2: {to_fold > 2})")
-if (~test & in_gap).any():
-    left_out = km_to_nearest(part[~test & in_gap], fold_k).max()
-    print(f"   km from a left-out field to the nearest field of fold {K} in the country, largest: {left_out:.3f}"
-          f"      (below 2: {left_out < 2}; that is why it is left out)")
-for j in sorted(set(part.fold[train])):                      # the folds inside the training fields
-    inner_test = train & (part.fold == j)
-    inner_train = train & (part.fold != j) & ~part[f"gap_{j}"].astype(bool)
+if K not in (1, 2, 3, 4):
+    raise ValueError("Choose a development fold 1–4")
+part = fields.loc[is_open & fields.data_set.eq(DATA_SET)].reset_index(drop=True)
+train, test = part.fold.ne(K), part.fold.eq(K)
+assert train.any() and test.any()
+assert set(part.loc[train, "spatial_cluster"]).isdisjoint(part.loc[test, "spatial_cluster"])
+to_test = km_to_nearest(part[train], part[test]).min()
+assert to_test >= 2.
+print(f"2. THE SPLIT   {DATA_SET}, fold {K}: {sum(train):,} train and {sum(test):,} local test fields")
+print(f"   smallest training-to-test distance: {to_test:.3f} km")
+for j in sorted(set(part.fold[train])):
+    inner_test = train & part.fold.eq(j)
+    inner_train = train & part.fold.ne(j)
     apart = km_to_nearest(part[inner_train], part[inner_test]).min()
-    print(f"   inner fold {j}: {int(inner_train.sum()):,} fields fit, {int(inner_test.sum()):,} are predicted; "
-          f"smallest km between them: {apart:.3f} (above 2: {apart > 2})")
+    assert apart >= 2.
+    print(f"   inner fold {j}: {sum(inner_train):,} training and {sum(inner_test):,} validation fields, {apart:.3f} km apart")
+
+
+def development_predictions(path, filters):
+    keys = pd.read_parquet(path, columns=["field_season_id"], filters=filters)
+    if set(keys.field_season_id) != set(part.field_season_id):
+        raise ValueError(f"{path} covers a different development cohort")
+    return pd.read_parquet(path, filters=filters)
+
 
 # ---------------------------------------------------------------- 3. the stack
 # inner.parquet: what each member predicted for each TRAIN field, from a fit that did not see it (the inner folds).
-inner = pd.read_parquet("results/14_ladder/inner.parquet", filters=only)
+inner = development_predictions("results/14_ladder/inner.parquet", only)
 inner = inner[inner.fold == K]
-saved = pd.read_parquet("results/14_ladder/predictions.parquet", filters=only)          # the test fields, all folds
+saved = development_predictions("results/14_ladder/predictions.parquet", only)          # the test fields, all folds
 saved_k = saved[saved.fold == K]
 weights = pd.read_csv("results/14_ladder/weights.csv")
 weights = weights[(weights.data_set == DATA_SET) & (weights.fold == K) & (weights.step == "L4")]
@@ -96,6 +101,8 @@ print(f"   the fields in inner.parquet are the training fields of step 2: "
 print(f"   the fields in predictions.parquet are the test fields of step 2: "
       f"{set(saved_k.field_season_id) == set(part.field_season_id[test])}")
 
+assert set(inner.field_season_id) == set(part.field_season_id[train])
+assert set(saved_k.field_season_id) == set(part.field_season_id[test])
 P_train = inner.pivot(index="field_season_id", columns="arm", values="p")[members]
 y_train = inner.drop_duplicates("field_season_id").set_index("field_season_id").y.reindex(P_train.index)
 A, b = P_train.to_numpy(), y_train.to_numpy()
@@ -105,6 +112,8 @@ constant = b.mean() - A.mean(axis=0) @ by_hand
 P_test = saved_k[saved_k.arm.isin(members)].pivot(index="field_season_id", columns="arm", values="p")[members]
 stack_by_hand = constant + P_test.to_numpy() @ by_hand
 stack_saved = saved_k[saved_k.arm == "L4"].set_index("field_season_id").p.reindex(P_test.index).to_numpy()
+np.testing.assert_allclose(by_hand, weights.weight, atol=1e-8)
+np.testing.assert_allclose(stack_by_hand, stack_saved, atol=1e-8)
 table = pd.DataFrame({"member": members, "weight by hand": by_hand.round(4), "saved weight": weights.weight.round(4).to_numpy()})
 print(table[(table["weight by hand"] > 0) | (table["saved weight"] > 0)].to_string(index=False))
 print(f"   members with weight 0: {int((by_hand == 0).sum())} of {len(members)}")
@@ -118,11 +127,12 @@ for step in ["L0", "L1", "L2", "L3", "L4"]:
     rows = saved[saved.arm == step]
     r2 = 1 - ((rows.y - rows.p) ** 2).sum() / ((rows.y - rows.y.mean()) ** 2).sum()
     stored = metrics[(metrics.data_set == DATA_SET) & (metrics.arm == step)].r2.iloc[0]
+    np.testing.assert_allclose(r2, stored, atol=1e-10)
     print(f"   R2 of {step}: by hand {r2:.4f}, saved {stored:.4f}")
 
 # RQ3: a head trained in the other countries. Score = one rank correlation over the fields of village-seasons
 # ("cells") with 3 or more fields, after the mean of the cell is taken out of the yield and out of the prediction.
-heads = pd.read_parquet("results/31_targets/predictions.parquet",
+heads = development_predictions("results/31_targets/predictions.parquet",
                         filters=[*only, ("run", "==", "new"), ("setting", "==", "country")])
 ranks = pd.read_csv("results/31_targets/ranks.csv")
 for arm in ["GL", "GLc"]:
@@ -132,4 +142,5 @@ for arm in ["GL", "GLc"]:
     p_inside = (rows.p - rows.groupby("cell").p.transform("mean")).round(9)
     rank = y_inside.rank().corr(p_inside.rank())
     stored = ranks[(ranks.setting == "country") & (ranks.data_set == DATA_SET) & (ranks.arm == arm)].rank_inside.iloc[0]
+    np.testing.assert_allclose(rank, stored, atol=1e-10)
     print(f"   rank inside villages of {arm:3s} (trained abroad): by hand {rank:.4f}, saved {stored:.4f}")

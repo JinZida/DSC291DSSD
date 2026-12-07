@@ -1,6 +1,6 @@
 """22  Where does the skill lie (RQ2)? The ladder of piece 14 and the wrong-year test of piece 21, scored once more.
 
-Scores use saved predictions. The two-cut and same-picture checks also read the open data and team pictures.
+Scores use saved development predictions. The two-cut and same-picture checks read development fields and pictures.
 
 A. THE SPLIT OF EACH RUNG, OVER THE NINE DATA SETS. R2 = part between + part inside (cropyield.scores.split_r2).
    For each rung L0 ... L4: R2, the two parts, R2 between, R2 inside and the rank inside villages, as the mean
@@ -23,6 +23,10 @@ ceiling.csv, same_pictures.csv
 Run from the repository folder:   python scripts/2_rq2_where/22_where.py      (about 15 minutes)
 """
 import importlib.util
+import hashlib
+import json
+import os
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -170,6 +174,19 @@ def wrong_year_pooled(found):
 
 # ---------------------------------------------------------------- E. the same pictures
 
+def read_wrong_year(path, fields):
+    """Verify the matched cohorts and fold IDs before reading the outcomes used for the pooled control."""
+    keys = ["field_season_id", "data_set", "fold"]
+    rows = pd.read_parquet(path, columns=[*keys, "model"], filters=[("run", "==", "new")])
+    observed = pd.MultiIndex.from_frame(rows.loc[rows.model == "M", keys])
+    trees = pd.MultiIndex.from_frame(rows.loc[rows.model == "G", keys])
+    development = pd.MultiIndex.from_frame(fields[keys])
+    if (set(rows.data_set) != set(data.SCORED) or not observed.is_unique or not trees.is_unique
+            or not observed.symmetric_difference(trees).empty or not observed.difference(development).empty):
+        raise ValueError("The matched wrong-year predictions have different development field or spatial fold keys.")
+    return pd.read_parquet(path, filters=[("run", "==", "new")])
+
+
 def same_pictures(fields, pictures):
     """Per data set: the share of fields whose pictures equal those of another field of their village-season.
     A field with no picture at all is no twin."""
@@ -181,7 +198,145 @@ def same_pictures(fields, pictures):
     return table.groupby("data_set").twin.agg(fields="size", twins="sum", share="mean").reset_index()
 
 
+def frozen_agreement(scored, path):
+    """The held-out frozen and spectral heads in 12 are already available before PF finishes."""
+    facts = load("piece15", "scripts/1_rq1_value/15_finetune_facts.py")
+    members = facts.SPECTRAL + facts.FROZEN
+    keys = ["data_set", "field_season_id", "fold"]
+    stored = pd.read_parquet(path, columns=[*keys, "arm", "p"],
+                             filters=[("run", "==", "new"), ("arm", "in", members)])
+    if stored.duplicated([*keys, "arm"]).any() or not np.isfinite(stored.p).all():
+        raise ValueError("A frozen member has missing or duplicate predictions")
+    observed = stored.merge(scored[[*keys, "cell"]], on=keys, validate="many_to_one")
+    sizes = scored.groupby("data_set").size()
+    counts = observed.groupby(["data_set", "arm"]).size().reset_index(name="fields")
+    if (len(observed) != len(stored) or not counts.fields.eq(counts.data_set.map(sizes)).all()
+            or set(observed.loc[observed.arm == "M", "data_set"]) != set(sizes.index)):
+        raise ValueError("A frozen member has incomplete or unexpected spatial field/fold coverage")
+    pairs = facts.agreement(observed, members)
+    return pairs, facts.agreement_summary(pairs)
+
+
+def publish_frozen_index(root, context):
+    """Include each finished group's signature, even when two groups finish at the same time."""
+    def completed_groups():
+        groups = {}
+        for file in (root / "receipts").glob("*.json"):
+            info = json.loads(file.read_text(encoding="utf-8"))
+            if all(info.get(k) == v for k, v in context.items()):
+                groups[file.stem] = {k: info[k] for k in ("rungs", "inputs", "outputs")}
+        return groups
+
+    groups = completed_groups()
+    pending = root / f"fold_receipt.{os.getpid()}.tmp"
+    while True:
+        pending.write_text(json.dumps({**context, "groups": groups}, indent=2) + "\n", encoding="utf-8")
+        pending.replace(root / "fold_receipt.json")
+        latest = completed_groups()
+        if groups == latest:
+            return
+        groups = latest
+
+
+def frozen_report(group, spectral_only=False):
+    """Publish separately signed results that do not depend on fine-tuning, using the same score functions."""
+    results = OUT.parent
+    root = results / ("11_first_ladder/spectral_only" if spectral_only else "12_foundation_models/frozen_only")
+    root.mkdir(parents=True, exist_ok=True)
+    fields = data.load_fields()
+    scored = fields.loc[fields.data_set.isin(data.SCORED)].copy()
+    rungs = {"S0": "L0", "S0+": "L1", "S1+": "L2"}
+    parts = [(results / "11_first_ladder/predictions.parquet", list(rungs))]
+    if not spectral_only:
+        rungs["S7+"] = "L3"
+        parts.append((results / "12_foundation_models/predictions.parquet", ["S7+"]))
+    arms = list(rungs.values())
+    pairs = list(zip(arms[1:], arms[:-1]))
+    tables, inputs = {}, []
+    p21 = load("piece21", "scripts/2_rq2_where/21_why.py")
+
+    if group == "wrong_year":
+        source = p21.wrong_year_source(data.SCORED)
+        if not p21.complete_wrong_year(source):
+            raise ValueError("Complete piece 21's matched wrong-year control on these spatial folds first.")
+        path = results / "21_why/predictions.parquet"
+        wrong = read_wrong_year(path, fields)
+        tables["22_where/wrong_year_pooled.csv"] = wrong_year_pooled(wrong_year_in_draws(wrong))
+        inputs = [path, results / "21_why/wrong_year_source.json", results / "21_why/wrong_year.csv",
+                  results / "21_why/pairs.csv"]
+    else:
+        keys = ["data_set", "field_season_id", "fold"]
+        expected = pd.MultiIndex.from_frame(scored[keys])
+        predictions = []
+        for path, names in parts:
+            stored = pd.read_parquet(path, columns=[*keys, "arm", "p"], filters=[("run", "==", "new"), ("arm", "in", names)])
+            for name in names:
+                observed = pd.MultiIndex.from_frame(stored.loc[stored.arm == name, keys])
+                if not observed.is_unique or not expected.symmetric_difference(observed).empty:
+                    raise ValueError(f"{path}: {name} does not exactly cover the scored development fields and folds")
+            predictions.append(stored)
+            inputs.append(path)
+        pred = pd.concat(predictions, ignore_index=True)
+        pred["arm"] = pred.arm.map(rungs)
+        if not np.isfinite(pred.p).all():
+            raise ValueError("A frozen ladder member has a missing prediction")
+        meta = scored[[*keys, "village", "cell", "yield_t_ha"]].rename(columns={"yield_t_ha": "y"})
+        pred = pred.merge(meta, on=keys, validate="many_to_one")
+        if group == "ladder":
+            # The methods table also cites standalone heads from each fitted stage.
+            inputs.extend(path.with_name("metrics.csv") for path, _ in parts)
+            tables["14_ladder/metrics.csv"] = scores.score_table(pred)
+            tables["14_ladder/steps.csv"] = scores.paired_table(pred, pairs, family=len(data.SCORED))
+            tables["14_ladder/pooled.csv"] = pd.DataFrame([scores.pooled_effect(pred, a, b) for a, b in pairs])
+        elif group == "where":
+            pooled, steps, between = [], [], []
+            for scope, large_only in SCOPES.items():
+                found, sizes = split_in_draws(pred, arms, large_only)
+                pooled.append(pooled_table(found, arms).assign(scope=scope))
+                steps.append(pooled_steps(found, pairs).assign(scope=scope))
+                between.append(between_minus_inside(found, sizes, arms).assign(scope=scope))
+            tables["22_where/pooled.csv"] = pd.concat(pooled, ignore_index=True)
+            tables["22_where/pooled_steps.csv"] = pd.concat(steps, ignore_index=True)
+            tables["22_where/between_minus_inside.csv"] = pd.concat(between, ignore_index=True)
+            stacks = {arm: pred[pred.arm == arm].set_index("field_season_id").p for arm in arms if arm in ["L2", "L3"]}
+            tables["22_where/ceiling.csv"] = p21.ceiling(fields, stacks)
+            tables["22_where/same_pictures.csv"] = same_pictures(scored, data.load_pictures())
+            if not spectral_only:
+                agreement, summary = frozen_agreement(scored, results / "12_foundation_models/predictions.parquet")
+                tables["15_finetune_facts/agreement.csv"] = agreement
+                tables["15_finetune_facts/agreement_summary.csv"] = summary
+        else:
+            raise ValueError("Expected ladder, where or wrong_year")
+
+    def sha(path):
+        with path.open("rb") as file:
+            return hashlib.file_digest(file, "sha256").hexdigest()
+
+    metadata = {"rungs": arms if group != "wrong_year" else [], "inputs": {p.as_posix(): sha(p) for p in inputs}, "outputs": {}}
+    for name, table in tables.items():
+        path = root / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = path.with_suffix(f".{os.getpid()}.tmp")
+        table.to_csv(temporary, index=False)
+        temporary.replace(path)
+        metadata["outputs"][name] = sha(path)
+    # The groups can be computed separately. Publish each group's receipt atomically before refreshing the index.
+    meta_dir = root / "receipts"
+    meta_dir.mkdir(exist_ok=True)
+    context = {"fold_protocol": data.FOLD_PROTOCOL, "fold_sha256": data.FOLD_SHA256, "database_sha256": data.SOURCE_SHA256}
+    interim = meta_dir / f"{group}.{os.getpid()}.tmp"
+    interim.write_text(json.dumps({**context, **metadata}, indent=2) + "\n", encoding="utf-8")
+    interim.replace(meta_dir / f"{group}.json")
+    publish_frozen_index(root, context)
+    print(f"Published {group} on {data.FOLD_SHA256[:12]} in {root}", flush=True)
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] in (["--frozen-only"], ["--spectral-only"]):
+        with threadpool_limits(2):
+            for group in sys.argv[2:] or ["ladder", "where", "wrong_year"]:
+                frozen_report(group, spectral_only=sys.argv[1] == "--spectral-only")
+        sys.exit()
     OUT.mkdir(parents=True, exist_ok=True)
     run = run_directory(OUT.parent)
     require_same_run(run, OUT.parent / "14_ladder")
@@ -202,11 +357,9 @@ if __name__ == "__main__":
         pd.concat(steps, ignore_index=True).to_csv(OUT / "pooled_steps.csv", index=False)
         pd.concat(parts, ignore_index=True).to_csv(OUT / "between_minus_inside.csv", index=False)
 
-        wrong = pd.read_parquet("results/21_why/predictions.parquet")
-        wrong_year_pooled(wrong_year_in_draws(wrong[wrong.run == "new"])).to_csv(OUT / "wrong_year_pooled.csv",
-                                                                                index=False)
-
         fields = data.load_fields()
+        wrong = read_wrong_year("results/21_why/predictions.parquet", fields)
+        wrong_year_pooled(wrong_year_in_draws(wrong)).to_csv(OUT / "wrong_year_pooled.csv", index=False)
         stacks = {arm: ladder[ladder.arm == arm].set_index("field_season_id").p for arm in ["L2", "L4"]}
         load("piece21", "scripts/2_rq2_where/21_why.py").ceiling(fields, stacks).to_csv(OUT / "ceiling.csv", index=False)
 

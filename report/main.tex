@@ -1,3 +1,6 @@
+% The following notes record an earlier draft. The current report regenerates its empirical tables and
+% numerical results from the active spatial analysis (pieces 61--67). The separate frozen-model edition uses
+% report/build_before_presto.py.
 % DRAFT 4 (2 Dec 2026): the written paper. Introduction, related work and RQ3 are text; the rest is blank.
 % It is draft 2 (report/draft_v2, 24 Nov) after the check of a second outside review: see section 9 of
 % docs/plan/AUDIT_CHECK_AND_RQS.md. The LaTeX set-up is the one of the midterm (acmart, two columns).
@@ -79,7 +82,11 @@
 
 \title{Between villages or inside them? What satellite pictures can tell us about smallholder maize yield in Africa}
 % Earlier draft subtitle: DRAFT 4 of 2 December 2026. Written: abstract, introduction, related work, methods, RQ1 to RQ4. Blank: data, conclusion.
-\subtitle{Working draft. Exploratory analysis on development folds 1--4.}
+\ifdefined\FrozenResults
+  \subtitle{Spatial development folds 1--4. Frozen-model analysis and country transfer.}
+\else
+  \subtitle{Exploratory analysis on spatial development folds 1--4.}
+\fi
 
 % The e-mail addresses of the midterm are left out of the draft on purpose.
 \author{Florian Saewert}
@@ -93,6 +100,9 @@
 \author{Zida Jin}
 \affiliation{\institution{University of California San Diego}\city{La Jolla}\country{USA}}
 \renewcommand{\shortauthors}{Saewert et al.}
+
+\input{generated/paper_numbers}
+\DeclareRobustCommand{\StudyNumber}[1]{\ifcsname result@#1\endcsname\csname result@#1\endcsname\else\PackageError{paper}{Undefined result #1}{Run piece 67}\fi}
 
 \begin{document}
 

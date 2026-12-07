@@ -1,72 +1,249 @@
-\section{Related work}
-\label{sec:related}
+\section{Related Work}
+{
+    \label{sec:related_work}
+    \label{sec:related}
+    \subsection{Satellite-Based Yield Estimation in Smallholder Farming Systems}
+    {
+        Accurate crop-yield measurements are essential for understanding agricultural productivity, identifying productivity gaps, and designing effective agricultural interventions. However, reliable field-level yield measurements remain scarce in smallholder farming systems, particularly in sub-Saharan Africa, where conventional agricultural surveys are costly and difficult to scale \cite{Burke2017,Lobell2020}.
 
-\paragraph{Satellite features and foundation models (RQ1).}
-Pretrained representations range from random convolutional features to multi-sensor transformers and annual
-embedding products~\cite{Rolf2021,Tseng2024,tseng2025galileo,olmoearth2025,brown2025,tessera2025}. Yield benchmarks are sobering: no architecture wins consistently and
-tabular models often beat fine-tuned Earth models~\cite{nedungadi2025,nedungadi2026}; the one counter-example
-uses commercial fields and a deep baseline~\cite{kamangir2026}. Closest to our data, Guo and
-Yang~\cite{guoyang2026} modelled 6,016 One Acre Fund field-years in Kenya and found that AlphaEarth embeddings add
-almost nothing to spectral features; on 6,404 maize points in five African countries, frozen Prithvi embeddings
-equal spectral features under random folds~\cite{adjei2026}. \emph{Gap:} the two nearest studies cover one
-country or one frozen model, and neither sets a model of place and year alone beside every score
-(Table~\ref{tab:differ}): how much of an $R^2$ is the map remains open.
+        Satellite remote sensing has emerged as a promising alternative for estimating agricultural productivity at fine spatial resolutions. \citet{Burke2017} demonstrated the potential of high-resolution satellite imagery and vegetation indices to characterize maize-yield variation and its determinants in western Kenya. \citet{Jin2019} extended satellite-based maize area and yield mapping to larger geographic scales by integrating Sentinel-1 and Sentinel-2 observations with crop classification and crop simulation models in Kenya and Tanzania. Although these studies demonstrate the potential of satellite-based yield estimation, predictive performance at aggregated spatial scales does not necessarily establish reliable performance at the individual field level. Small field sizes, heterogeneous agricultural practices, intercropping, and measurement errors further complicate yield estimation in smallholder farming systems.
 
-\paragraph{Between and within groups (RQ2).}
-Spatial blocks are the remedy for the optimism of random cross-validation, with the caveat that their size must
-match the intended use~\cite{wadoux2021,mila2022,linnenbrink2024}. Splitting explained variance into a
-between-group and a within-group part is standard in multilevel statistics~\cite{snijders1994,rights2019}. In
-remote sensing, district yields have been compared before and after removing district
-means~\cite{molitor2025}, and spatial skill has been separated from temporal skill across 63 country-crop
-datasets~\cite{kallenberg2026}. For welfare, satellite models rank villages well and households inside villages
-hardly at all~\cite{fisker2026,aiken2023}. \emph{Gap:} to our knowledge, nobody has made this split for
-field-level yield: whether a model tells villages apart or the fields inside them is not known.
+        Recent efforts to develop harmonized agricultural datasets across Africa provide new opportunities for evaluating satellite-based agricultural monitoring systems at broader geographic scales \cite{geyman2025}. Nevertheless, differences in measurement protocols, environmental conditions, and agricultural practices remain important challenges for developing reliable and generalizable field-level yield prediction models.
+    }
 
-\paragraph{Transfer to a country without labels (RQ3).}
-Frozen embeddings equal hand-made features in the region they were trained in and fall far behind when moved in space~\cite{ma2026}. In the
-study nearest to ours, every held-out country returns a negative $R^2$; the author attributes this to differences
-in yield level and lists country-level normalisation as untested~\cite{adjei2026}. Geographic
-location can be recovered from several frozen embeddings~\cite{zhang2026}. Cross-region crop
-classification has also been tested with these representations~\cite{goyal2026,peres2026}.
-That the level of a model does
-not transport while its discrimination does is familiar from clinical prediction, where the intercept is routinely
-recalibrated in a new centre~\cite{riley2016}. In welfare mapping, a target defined relative to the own country
-allowed one model to be trained on 56 countries~\cite{chi2022}; in computer vision, a scale- and shift-invariant
-loss pools depth datasets with incompatible units~\cite{ranftl2020}. For crop yield, demeaned targets have been
-used within one country~\cite{crane2018,molitor2025}. \emph{Gap:} transfer is reported as one score. To our
-knowledge, no study has tested a within-village target as the means by which a field-level yield model transfers
-to a country without labels, nor explained why it should.
+    \subsection{Geospatial Representations and Foundation Models}
+    {
+        Conventional satellite-based crop-yield prediction approaches typically rely on manually constructed vegetation indices, spectral bands, and temporal summaries of satellite observations \cite{Burke2017,Jin2019}. Although these representations provide interpretable indicators of vegetation conditions and crop development, they capture only selected characteristics of the underlying satellite observations.
 
-\paragraph{From a score to a list (RQ4).}
-Within-village rank correlation has been used to score the targeting of households~\cite{alatas2012}, and
-directing an intervention to the fields that a satellite model ranked lowest roughly doubled its
-impact~\cite{jain2019}. \emph{Gap:} what share of the weakest fields of a village a satellite list finds, and
-whether it finds them in a country without labels, has to our knowledge not been reported.
+        More general feature extraction approaches have subsequently emerged. MOSAIKS, introduced by \citet{Rolf2021}, uses random convolutional features combined with regularized regression to provide computationally efficient representations for a wide range of geospatial prediction tasks.
 
-\paragraph{What we repeat, and what we add.}
-Table~\ref{tab:differ} places this study beside the nearest ones; Appendix~A lists, for each, the same kind of
-test on our data. Our transfer analysis follows the same fields across two training settings.
-We ask how training on deviations affects both the ranking of those fields and recall
-at the bottom of each village's list.
+        Recent advances in self-supervised learning have led to the development of geospatial foundation models (GFMs), which learn transferable representations from large collections of Earth observation data. Presto \cite{Tseng2024} learns representations from multisensor remote sensing time series, while Galileo \cite{tseng2025galileo} extends this approach by learning global and local representations from diverse Earth observation modalities.
 
-\begin{table*}[!htbp]
-\caption{This study beside the nearest studies. Entries for other studies are from our reading.}
-\label{tab:differ}
-\centering\scriptsize
-\setlength{\tabcolsep}{3.8pt}
-\begin{tabular}{@{}>{\RaggedRight}p{2.3cm}>{\RaggedRight}p{2.8cm}>{\RaggedRight}p{2.6cm}>{\RaggedRight}p{2.6cm}>{\RaggedRight}p{2.5cm}>{\RaggedRight\arraybackslash}p{3.6cm}@{}}
-\toprule
- & Adjei 2026 & Guo and Yang 2026 & Fisker et al.\ 2026 & Molitor et al.\ 2025 & This study \\
-\midrule
-Target & maize yield & maize yield & household consumption & district maize yield & maize yield \\
-Labels & 6,404 survey points & 6,016 crop-cut field-years & 1,787 households, 120 villages & 72 districts, 6 years & 24,620 crop-cut field-seasons \\
-Countries & five & one (Kenya) & one (Ethiopia) & one (Zambia) & eight; six scored \\
-Representations & frozen Prithvi, spectral & Sentinel-2, AlphaEarth, management & 53 geospatial features & random convolutional features & spectral, seven frozen representations, fine-tuned Presto, stack \\
-Validation & random; country held out & random, spatial block, year & village-grouped; later round & random split & buffered spatial folds and held-out countries \\
-No-satellite baseline & country mean & location as a feature group & no & no & place-and-year model beside every result \\
-Between/within groups & no & no & Spearman, between and within villages & $R^2$ before and after demeaning & exact additive split of $R^2$; within-village rank \\
-Transfer analysed by part & no & no & in time, by part & no & across countries, by part \\
-Target for a new country & tonnes & -- & -- & demeaned (one country) & tonnes, z-score, village-centred, with analysis \\
-\bottomrule
-\end{tabular}
-\end{table*}
+        Similarly, AlphaEarth Foundations \cite{brown2025} provides globally available geospatial embeddings derived from multiple Earth observation and contextual data sources. Other recent models, including TESSERA \cite{tessera2025} and OlmoEarth \cite{olmoearth2025}, further expand the range of available pretrained geospatial representations.
+
+        Despite these advances, the advantages of foundation models over simpler satellite representations remain task-dependent. \citet{nedungadi2025} and \citet{nedungadi2026} highlight the challenges of adapting general-purpose Earth observation foundation models to agricultural applications. Similarly, \citet{ma2026} investigate the limitations of AlphaEarth embeddings for agricultural downstream tasks, particularly under spatial transfer and when modeling temporal variability.
+
+        In the context of smallholder agriculture, \citet{adjei2026} examine whether pretrained foundation model embeddings improve crop-yield prediction across African countries, highlighting the challenges of geographic generalization. \citet{guoyang2026} investigate the integration of satellite embeddings, remote sensing variables, and agricultural management information for field-level maize-yield prediction in Kenya.
+
+        However, the predictive value of these representations beyond information already available from geographic location, growing season, and conventional satellite features remains insufficiently characterized in smallholder farming systems. This motivates a controlled comparison of conventional satellite features, random convolutional representations, and pretrained geospatial foundation models against common geographic and temporal baselines.
+
+    }
+
+    \subsection{Spatial Validation and the Sources of Predictive Skill}
+    {
+        The spatial structure of agricultural data introduces important challenges for evaluating crop-yield prediction models. Geographically neighboring fields often share similar soil properties, weather conditions, environmental characteristics, and agricultural practices. Consequently, conventional random train--test splits may produce overly optimistic estimates of predictive performance when spatially correlated observations are distributed across training and evaluation sets \cite{roberts2017,meyer2018,ploton2020}.
+
+        Spatial cross-validation provides an alternative evaluation framework by separating geographically related observations between training and evaluation sets. However, the appropriate validation strategy depends on the intended prediction setting and the spatial relationship between training and target locations \cite{wadoux2021,mila2022}.
+
+        Beyond the choice of validation strategy, conventional evaluation metrics such as the coefficient of determination ($R^2$), root mean squared error (RMSE), and mean absolute error (MAE) do not explicitly identify the spatial sources of predictive performance.
+
+        For example, a model may achieve relatively high overall predictive accuracy by successfully distinguishing high-yield villages from low-yield villages, while providing limited information about yield differences among individual fields within the same village.
+
+        Related challenges have been identified in satellite-based poverty mapping. \citet{aiken2023} demonstrate how disparities in predictive performance across geographic and socioeconomic groups can affect downstream targeting decisions. More broadly, \citet{rights2019} provide a statistical framework for distinguishing explained variance across different levels of hierarchical data.
+
+        Building on these insights, our study distinguishes between predictive performance attributable to yield differences between
+        villages and performance attributable to yield variation within villages. This distinction enables us to investigate whether satellite-based models capture information relevant to individual agricultural fields or primarily reproduce broader geographic differences in agricultural productivity.
+    }
+
+    \subsection{Sources and Limitations of Fine-Scale Yield Prediction}
+    {
+        Accurate field-level crop-yield prediction depends on both the quality of satellite observations and the reliability of the ground-truth measurements used for model training and evaluation.
+
+        Conventional agricultural yield measurements frequently rely on farmer-reported production and cultivated area. These measurements may be affected by recall errors, inaccurate field-area estimates, and systematic reporting biases
+        \cite{Burke2017,Lobell2020}.
+
+        Crop-cut measurements provide an alternative approach by directly measuring crop production within selected portions of agricultural fields. However, individual crop cuts may not accurately represent the productivity of an entire field, particularly when substantial within-field variability exists. \citet{kosmowski2021} examine the accuracy of crop-cut measurements in Ethiopian smallholder maize farming systems, highlighting the challenges associated with estimating whole-field yields from sampled areas.
+
+        Satellite observations introduce additional sources of uncertainty, including cloud contamination, geolocation errors, mixed pixels, and limited spatial resolution relative to the size of smallholder fields. These limitations can reduce the ability of satellite-based models to distinguish neighboring fields with different agricultural
+        management practices and productivity levels.
+
+        Furthermore, satellite-derived representations may encode both persistent environmental characteristics and temporally varying crop conditions. A model may therefore achieve predictive performance by learning stable geographic properties rather than observing the development of crops during the relevant growing season.
+
+        A related distinction between predicting persistent levels and capturing temporal changes has been investigated in satellite-based economic well-being estimation \cite{yeh2020}.
+
+        Motivated by these observations, our study evaluates whether current-season satellite observations provide additional information compared with observations from previous growing seasons. We also examine repeated crop-cut measurements where available to investigate the contribution of ground-truth measurement variability to limitations in field-level prediction.
+    }
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Spatial Generalization and Cross-Country Transfer}
+
+The ability to generalize across geographic regions is particularly
+important for agricultural applications in sub-Saharan Africa,
+where reliable ground-truth yield measurements remain unevenly
+distributed across countries.
+
+Models trained in one agricultural setting may experience
+substantial performance degradation when applied to another
+because of differences in agroecological conditions, agricultural
+management practices, growing seasons, crop varieties, and
+ground-truth measurement protocols.
+
+Recent evaluations of geospatial foundation models have highlighted
+these challenges. \citet{adjei2026} investigate
+leave-one-country-out evaluation for crop-yield prediction in
+sub-Saharan Africa, demonstrating the difficulty of transferring
+absolute yield prediction models to previously unseen countries.
+Similarly, \citet{ma2026} and
+\citet{nedungadi2026} highlight limitations associated
+with transferring pretrained geospatial representations across
+agricultural settings.
+
+However, geographic transferability does not necessarily require
+accurate prediction of absolute yield levels. For agricultural
+targeting applications, identifying the relative productivity
+of individual fields within a local community may remain valuable
+even when absolute yield estimates are poorly calibrated.
+
+This distinction motivates the investigation of alternative
+prediction targets, including standardized yields and deviations
+from village-level mean yields.
+
+The latter approach is conceptually related to within-group
+transformations used in panel-data and fixed-effects models
+\cite{mundlak1978,wooldridge2010}, which separate
+within-group variation from differences across groups.
+
+By combining harmonized agricultural datasets from multiple
+countries, our study investigates whether models trained on
+relative yield representations can better generalize to previously
+unseen countries and identify differences in productivity among
+fields within the same village.
+
+
+\subsection{Agricultural Targeting and Policy Implications}
+
+Satellite-based crop-yield estimates have the potential to support
+agricultural development programs, resource allocation, agricultural
+insurance, and interventions aimed at improving smallholder
+farmers' livelihoods.
+
+However, different policy objectives require different types
+of predictive information. Agricultural programs targeting
+geographic areas may primarily require reliable estimates of
+average productivity at the village or regional level. In
+contrast, programs targeting individual farmers require the
+ability to distinguish low-productivity fields from neighboring
+fields within the same community.
+
+Related work on satellite-based poverty mapping demonstrates
+that the effectiveness of predictive models for downstream
+targeting depends not only on aggregate predictive performance
+but also on their ability to identify the intended beneficiaries
+\cite{aiken2023}.
+
+Similarly, research on agricultural index insurance highlights
+the importance of understanding geographic variation and
+differences in agricultural risk when designing interventions
+\cite{stigler2024}.
+
+A village with relatively high average agricultural productivity
+may still contain individual farmers experiencing substantially
+lower yields. Consequently, relying exclusively on village-level
+yield predictions could exclude potentially vulnerable farmers
+from agricultural support programs.
+
+Conversely, reliable village-level predictions may remain useful
+for prioritizing geographic areas even when individual field-level
+predictions are insufficiently accurate.
+
+These considerations motivate evaluating satellite-based
+crop-yield prediction models not only through conventional
+regression metrics but also through their ability to identify
+and rank low-yield villages and individual agricultural fields.
+
+Such an evaluation provides a more direct assessment of the
+potential usefulness and limitations of satellite-derived yield
+estimates for agricultural targeting.
+
+
+\subsection{Research Gaps}
+\label{subsec:research_gaps}
+
+Despite substantial progress in satellite-based crop-yield
+estimation and geospatial representation learning, several
+important research gaps remain.
+
+\begin{enumerate}
+
+    \item \textbf{Incremental predictive value of satellite
+    representations.}
+    Existing studies have demonstrated the potential of satellite
+    imagery and geospatial foundation models for agricultural
+    prediction. However, their incremental predictive value
+    beyond geographic location, temporal information, and
+    conventional satellite features remains insufficiently
+    characterized in smallholder farming systems
+    \cite{ma2026,nedungadi2026,
+    guoyang2026}.
+
+    \item \textbf{Between- versus within-village predictive
+    performance.}
+    Conventional evaluation metrics do not explicitly distinguish
+    the ability to predict yield differences across villages
+    from the ability to distinguish individual fields within
+    the same village. This limits our understanding of the
+    spatial scale at which satellite-derived predictions are
+    informative \cite{aiken2023,rights2019}.
+
+    \item \textbf{Sources and limitations of fine-scale predictive
+    information.}
+    The relative contribution of persistent geographic
+    characteristics, current-season crop conditions, satellite
+    observation limitations, and ground-truth measurement
+    variability to field-level prediction remains poorly
+    understood \cite{Lobell2020,kosmowski2021,
+    ma2026}.
+
+    \item \textbf{Cross-country generalization and relative
+    yield prediction.}
+    Existing studies highlight the difficulties of transferring
+    absolute crop-yield prediction models across countries.
+    However, limited evidence exists regarding whether harmonized
+    multi-country training and alternative yield representations
+    can improve the ranking of individual fields within villages
+    in previously unseen countries
+    \cite{adjei2026,nedungadi2026}.
+
+    \item \textbf{Decision-oriented evaluation for agricultural
+    targeting.}
+    Existing evaluations predominantly emphasize conventional
+    prediction metrics, which do not directly establish the
+    effectiveness of satellite-based models for identifying
+    low-yield villages or individual farmers eligible for
+    agricultural support
+    \cite{aiken2023,stigler2024}.
+
+\end{enumerate}
+
+Our study addresses these gaps through a harmonized multi-country
+evaluation framework that compares conventional satellite
+representations and geospatial foundation models against
+geographic and temporal baselines, decomposes predictive
+performance into between- and within-village components,
+investigates the sources of fine-scale predictive information,
+and evaluates transfer to a held-out country. Our targeting exercise asks which surveyed fields with the lowest measured yields a fixed number of visits would have reached.
+
+Appendix~A compares the closest published studies with the corresponding tests on our data.

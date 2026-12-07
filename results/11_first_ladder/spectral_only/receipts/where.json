@@ -1,0 +1,20 @@
+{
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "rungs": [
+    "L0",
+    "L1",
+    "L2"
+  ],
+  "inputs": {
+    "results/11_first_ladder/predictions.parquet": "8cab7d5137bbfe70fe43c35ab8fba799eaf24a431e040b39a0abaa281be554af"
+  },
+  "outputs": {
+    "22_where/pooled.csv": "8c41ab98936fb46b66975f68522ab77e153b56d14c9a25bacd162787580363d6",
+    "22_where/pooled_steps.csv": "269ba62a2cd7c788c7927f51fd35aa51707e6a30025d10ef7cb3e7a2dc423f63",
+    "22_where/between_minus_inside.csv": "b2a7e7aa19719c1a4e6afbe7635276b332799ce16e4c01aec253dcec5fbb7e02",
+    "22_where/ceiling.csv": "4ef900b95e7d06477f3c23ea98d57078ecf7713eda7c80a1b0fad625c5d19f79",
+    "22_where/same_pictures.csv": "34618799fb79cbc3b61260ac9582e353bebf0350111aecfa1cfcb43048c35e59"
+  }
+}

@@ -4,23 +4,25 @@
 % \NOTE{To write, after RQ2. One item of ``Next steps'' is written, so that it is not lost.}
 
 \subsection{Conclusion}
-Across the nine surveys, training the satellite stack on a field's deviation from its
-village-season mean improves the transferred ranking of field deviations. The comparison
-with visits gives this gain a practical scale. At a one-in-five quota, the list trained on
-tonnes already identifies more low-yielding fields than random visits. The additional
-recall from centring is small and uncertain.
+In six country holdouts, village centring improves the mean rank of field deviations over
+training on tonnes by \StudyNumber{abroadGain}. At a one-in-five quota the centred list
+finds more low-yield fields than random visits. Its recall advantage over the tonnes-based
+list is \StudyNumber{visitTargetGain} percentage points, compatible with both a loss and a
+gain. Improvement across the full ordering does not establish better selection at this cutoff.
 
 \subsection{Implications}
 A programme can evaluate a proposed visit list against two useful references on the same
-fields and at the same cost. Random visits measure how much any ranking helps. The list
-trained on tonnes measures what is gained by changing the training target. The present
+fields and at the same cost. Random visits measure how much any ranking helps. The tonnes-based list measures the change associated with the centred fitting procedure. The present
 exercise is retrospective and supports testing a list prospectively before using it to
 allocate services.
 
 \subsection{Limits}
 Equation~\eqref{eq:gap} gives a condition under which a common-penalty ridge slope changes
-after centring. It gives no guarantee of better ordering in another country. The nine
-surveys share six countries, and the validation choices were explored on development folds.
+after centring. The bootstrap resamples villages within the nine scored surveys.
+A village can be smaller than a spatial component. The intervals condition on the fitted
+models and the six observed destination countries, so they cannot quantify variation
+in performance across new countries.
+The validation choices were explored on development data.
 The centred procedure also needs a group of imaged fields in the target village-season.
 It does not supply the village yield level.
 

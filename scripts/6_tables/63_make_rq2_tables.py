@@ -36,7 +36,7 @@ def with_interval(value, low, high, digits=2, sign=False, bold=False):
 
 # ---------------------------------------------------------------- the main table
 
-def table_where(metrics, pooled):
+def table_where(metrics, pooled, top_arm=TOP):
     m = metrics.set_index(["data_set", "arm"])
     mean = pooled[pooled.scope == "all fields"].set_index(["arm", "score"])
     lines = [r"\begin{table}[!htbp]",
@@ -47,22 +47,22 @@ def table_where(metrics, pooled):
              r"\begin{tabular}{@{}lrrrrrl@{}}", r"\toprule",
              r" & & \multicolumn{2}{c}{$R^2$, top stack} & \multicolumn{3}{c}{Rank inside villages} \\",
              r"\cmidrule(lr){3-4}\cmidrule(l){5-7}",
-             r"Survey & $s$ & betw. & inside & \texttt{L1} & \texttt{L2} & \texttt{L4} [95\,\%] \\", r"\midrule"]
+             rf"Survey & $s$ & betw. & inside & \texttt{{L1}} & \texttt{{L2}} & \texttt{{{top_arm}}} [95\,\%] \\", r"\midrule"]
     for data_set, name in NAMES.items():
-        top = m.loc[(data_set, TOP)]
+        top = m.loc[(data_set, top_arm)]
         lines.append(f"{name} & {number(top.s)} & {number(top.r2_between)} & {number(top.r2_inside)} & "
                      f"{number(m.loc[(data_set, PLACE), 'rank_inside'])} & "
                      f"{number(m.loc[(data_set, SPECTRAL), 'rank_inside'])} & "
                      f"{with_interval(top.rank_inside, top.rank_inside_low, top.rank_inside_high)} \\\\")
-    rank = mean.loc[(TOP, "rank_inside")]
+    rank = mean.loc[(top_arm, "rank_inside")]
     lines += [r"\midrule",
-              f"Mean of nine & {number(mean.loc[(TOP, 's'), 'value'])} & {number(mean.loc[(TOP, 'r2_between'), 'value'])} & "
-              f"{number(mean.loc[(TOP, 'r2_inside'), 'value'])} & {number(mean.loc[(PLACE, 'rank_inside'), 'value'])} & "
+              f"Mean of nine & {number(mean.loc[(top_arm, 's'), 'value'])} & {number(mean.loc[(top_arm, 'r2_between'), 'value'])} & "
+              f"{number(mean.loc[(top_arm, 'r2_inside'), 'value'])} & {number(mean.loc[(PLACE, 'rank_inside'), 'value'])} & "
               f"{number(mean.loc[(SPECTRAL, 'rank_inside'), 'value'])} & "
               f"{with_interval(rank.value, rank.low, rank.high)} \\\\",
               r"\bottomrule", r"\end{tabular}",
               r"\par\smallskip\parbox{\linewidth}{\scriptsize \texttt{L1}: place and year; \texttt{L2}: with spectral "
-              r"features; \texttt{L4}: the top stack. $R^2 = s\,R^2_{\text{between}} + (1-s)\,R^2_{\text{inside}}$. "
+              rf"features; \texttt{{{top_arm}}}: the top stack. " r"$R^2 = s\,R^2_{\text{between}} + (1-s)\,R^2_{\text{inside}}$. "
               r"Rank: village-seasons of three or more fields. 95\,\% intervals from 2,000 re-draws of villages.}",
               r"\end{table}"]
     (OUT / "tab_rq2.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -114,8 +114,8 @@ def table_wrong_year(ranks, pairs, pooled):
     (OUT / "tab_wrongyear.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def table_ceiling(ceiling):
-    c = ceiling[ceiling.arm == TOP].set_index(["data_set", "scope"])
+def table_ceiling(ceiling, top_arm=TOP):
+    c = ceiling[ceiling.arm == top_arm].set_index(["data_set", "scope"])
     parts = {"all": "all fields", "inside": "inside villages"}
     lines = [r"\begin{table}[!htbp]",
              r"\caption{RQ2. Estimated label reliability from paired crop cuts and the share of that estimate "

@@ -1,0 +1,22 @@
+{
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "rungs": [
+    "L0",
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "inputs": {
+    "results/11_first_ladder/predictions.parquet": "8cab7d5137bbfe70fe43c35ab8fba799eaf24a431e040b39a0abaa281be554af",
+    "results/12_foundation_models/predictions.parquet": "41a64cb259767d4cbea35629b56f77288f76fdb056c45848bbfaf468047c4571",
+    "results/11_first_ladder/metrics.csv": "341af2ac9258bee1a774a85f86d0d67409e065cc8f5249a61760d3a361a2b837",
+    "results/12_foundation_models/metrics.csv": "15234affc2846f0878bfaca2c98dd9e1d62dc9d6b2f67e4e2ffa0c03a15796d3"
+  },
+  "outputs": {
+    "14_ladder/metrics.csv": "4c543e323b61ad72f4058dfbb22464561eb1f5a9a4cfe22311f9ef94751f0898",
+    "14_ladder/steps.csv": "690a70606f2413a331307640cad5ea9a6bd82b0a81f8083be1a5e1fbf6780a40",
+    "14_ladder/pooled.csv": "edab56729527625eeacb451868ced5ab3d66254a77732ef170058853e6117acb"
+  }
+}

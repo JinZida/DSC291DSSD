@@ -1,18 +1,18 @@
-"""01  Curate the maize yield dataset (the team's cleaned table).
+"""01  Curate the maize yield development dataset from the shared team database.
 
 Reads  data/team_data_full_v1.duckdb (both raw pass archives, labels, season calendars, extra inputs)
        and the optical helper scripts/0_data/curation_optics.py.
-Writes into the --out folder (default data/curated/pamely_felix):
+Writes into the --out folder (default data/curated/zida_development):
        full_year.parquet, forecast_90d.parquet, forecast_60d.parquet, forecast_30d.parquet,
        coverage_by_source_year.csv, source_notices.txt, manifest.json.
        One row = one maize field-season; 172 predictors. If the folder exists, the new build is
        checked against it instead (see step 9).
 Run from the repository folder (C:/Dev/DSC291DSSD):
-    python scripts/0_data/01_clean_dataset.py [--out data/curated/pamely_felix]     (several minutes)
+    python scripts/0_data/01_clean_dataset.py [--out data/curated/zida_development]     (several minutes)
 
 Copied from notebook/curate_dataset.ipynb, its code cells top to bottom. Only the glue of a script
-changed: the paths come from this file and from --out, and the manifest hashes this script file
-instead of the notebook's code cells. data/clean/full_year.parquet is the full_year.parquet of this build.
+changed: this release selects Zida's frozen development IDs before projecting yields,
+and the manifest records the exact spatial assignment and the generating script.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -29,13 +29,16 @@ import pyarrow
 script = Path(__file__).resolve()
 root = script.parents[2]
 parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-parser.add_argument("--out", type=Path, default=root / "data/curated/pamely_felix",
-                    help="output folder (default: data/curated/pamely_felix)")
+parser.add_argument("--out", type=Path, default=root / "data/curated/zida_development",
+                    help="output folder for the development cohort")
 args = parser.parse_args()
 
 # ## 1. Open the shared release
 scripts_dir = script.parent
-database = root / "data/team_data_full_v1.duckdb"
+sys.path.insert(0, str(root / "src"))
+from cropyield import data
+database = Path(data.DATA_FILE).resolve()
+data.verify_database()
 if not database.is_file():
     raise FileNotFoundError(f"Place the shared team_data_full_v1.duckdb at {database}")
 output = args.out.resolve()
@@ -51,19 +54,22 @@ def digest(path):
 db = duckdb.connect(str(database), read_only=True)
 ID, TARGET = "field_season_id", "yield_t_ha"
 bands = list(BANDS)
-print("Input:", database.relative_to(root))
+print("Input:", database.name)
 print("Output:", output)
 
 # ## 2. Select field-seasons and preserve source flags
+db.register("development_ids", data.development_folds())
 labels = db.sql("""
-    SELECT field_season_id, release, country_iso3, data_set AS dataset,
+    SELECT field_season_id, d.fold, d.spatial_cluster, release, country_iso3, data_set AS dataset,
            season_year AS harvest_year, crop, latitude, longitude, loc_key,
            source_observation_id, overlap_group_id, location_quality, label_status,
            keep AS in_combination_cohort, exclusion_reason AS inherited_exclusion_reason,
            yield_t_ha
-    FROM labels WHERE crop = 'maize' ORDER BY field_season_id
+    FROM labels JOIN development_ids d USING(field_season_id)
+    WHERE d.fold BETWEEN 1 AND 4 AND keep AND crop = 'maize' ORDER BY field_season_id
 """).df()
 assert labels[ID].notna().all() and labels[ID].is_unique
+assert labels[ID].equals(data.development_folds().field_season_id.reset_index(drop=True))
 target_ok = np.isfinite(labels[TARGET]) & labels[TARGET].ge(0)
 coords_ok = labels.latitude.between(-90, 90) & labels.longitude.between(-180, 180)
 fields = labels.loc[target_ok & coords_ok].set_index(ID).copy()
@@ -252,7 +258,8 @@ with TemporaryDirectory(dir=output.parent) as temp:
         "helper_sha256": digest(scripts_dir / "curation_optics.py"),
     }
     manifest = {
-        "source": str(database.relative_to(root)), "source_sha256": digest(database),
+        "source": database.name, "source_sha256": data.SOURCE_SHA256,
+        "fold_protocol": data.FOLD_PROTOCOL, "fold_sha256": data.FOLD_SHA256,
         "build": build,
         "unit": "maize field-season", "id": ID, "target": TARGET, "target_unit": "t/ha",
         "predictors": predictors, "feature_blocks": {k: v.columns.tolist() for k, v in blocks.items()},
@@ -274,7 +281,7 @@ with TemporaryDirectory(dir=output.parent) as temp:
             if digest(output / name) != checksum:
                 raise ValueError(f"Existing file failed its checksum: {name}")
         # Compression and floating-point reductions may differ across rebuilds.
-        for key in ["source_sha256", "predictors", "feature_blocks", "metadata", "rows", "forecast"]:
+        for key in ["source_sha256", "fold_sha256", "predictors", "feature_blocks", "metadata", "rows", "forecast"]:
             if previous[key] != manifest[key]:
                 raise ValueError(f"Existing release differs in {key}. Choose a new output directory.")
         for path in staging.glob("*.parquet"):

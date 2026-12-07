@@ -15,7 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]            # the repository folder
 COUNTS = ROOT / "results" / "05_data" / "dataset_counts.csv"
 OUT = ROOT / "report" / "generated" / "tab_data.tex"
-MISS = r"\miss"
+MISS = "unreported"
 # data set: (name, source, crop cuts, location); the order of the table, in three blocks
 ROWS = {
     "kenya_oaf": ("Kenya", "One Acre Fund", r"2 of 40 or 36 m$^2$\,$^a$", "point"),
@@ -95,7 +95,7 @@ def main():
     notes = [f"{n_fields} usable {'field' if n_fields == 1 else 'fields'} of {name} (Arusha) use {window}"
              for name, (n_fields, window) in north.items()]
     lines += [r"\par\smallskip\parbox{\linewidth}{\scriptsize Kept = liberal set (intercropped fields are kept and "
-              r"flagged). Locked = fold 0 and all fields within 2\,km of it. Usable = the open fields (folds 1--4). "
+              r"flagged). Locked = spatial cluster fold 0. Usable = development folds 1--4. "
               r"Strict = not flagged as intercropped. " + "; ".join(notes) + r". $^a$ Kenya: boxes of 40\,m$^2$ in "
               r"2016--17 and of 36\,m$^2$ in 2018--19; the size of 2020 is not recorded.}",
               r"\end{table*}"]

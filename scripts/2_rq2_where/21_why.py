@@ -15,7 +15,7 @@ A. THE WRONG YEAR. Does a model need THIS season's pictures? Or do the pictures 
      2. X_true and X_wrong: 12 bands + 5 indices of each month that is used. A value stays only
         where both years have it, so the two tables have the same empty places.
    For each test fold k = 1, 2, 3, 4:
-     3. split: test = the fields of fold k; train = the other folds minus the 2 km gap
+     3. split: test = the fields of fold k; train = the other development folds, at least 2 km apart
      4. fit M (Ridge) and G (boosted trees) on the train rows, once on X_true and once on X_wrong;
         predict the test rows
      5. shuffle: the true predictions dealt at random inside each village-season of the test rows,
@@ -36,12 +36,14 @@ B. TWO CUTS OF ONE FIELD. Zimbabwe 2024 and Malawi 2023 measured fields twice (t
    "all" = all fields; "inside" = village-seasons of 3 or more fields, with their means taken out.
 
 The paper uses these wrong-year results in tab_wrongyear. Its tab_ceiling uses L2 and L4 from piece 22.
-Reads the open data file with both years of imagery and repeated yield measurements.
+Reads both years of imagery and repeated crop-cut measurements for development fields from the shared team database.
 Writes results/21_why/: predictions.parquet, wrong_year.csv, pairs.csv, shuffle_flags.csv, ceiling.csv
 Reads the stack predictions of results/11_first_ladder/ and results/12_foundation_models/.
 Run from the repository folder:   python scripts/2_rq2_where/21_why.py      (about 15 minutes)
 """
-import sys
+import argparse
+import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -194,11 +196,16 @@ def rank_scores(pred, draws):
 
 # ---------------------------------------------------------------- B. two cuts of one field
 
-def read_stacks():
+def read_stacks(fields):
     """The out-of-fold predictions of the stacks S1+ (experiment 11) and S6+ (experiment 12), by field id."""
     stacks = {}
+    keys = ["field_season_id", "data_set", "fold"]
+    expected = pd.MultiIndex.from_frame(fields.loc[fields.data_set.isin(data.SCORED), keys])
     for arm, path in STACK_FILES.items():
-        saved = pd.read_parquet(path, filters=[("run", "==", "new"), ("arm", "==", arm)])
+        saved = pd.read_parquet(path, columns=[*keys, "p"], filters=[("run", "==", "new"), ("arm", "==", arm)])
+        observed = pd.MultiIndex.from_frame(saved[keys])
+        if not observed.is_unique or not expected.symmetric_difference(observed).empty:
+            raise ValueError(f"{path} has field or fold assignments from a different development run.")
         stacks[arm] = saved.set_index("field_season_id").p
     return stacks
 
@@ -207,8 +214,7 @@ def two_cuts(fields, data_set):
     """The fields of one data set with two cuts: village, cell, y (the label), first, second."""
     first, second, label = TWO_CUTS[data_set]
     df = fields[fields.data_set == data_set].set_index("field_season_id")
-    cuts = data.query("select field_season_id, measurement, value from label_measurements "
-                      f"where measurement in ('{first}', '{second}')")
+    cuts = data.load_measurements(df.index, [first, second])
     cuts = cuts.pivot(index="field_season_id", columns="measurement", values="value").reindex(df.index)
     table = df[["village", "cell"]].assign(y=df.yield_t_ha, first=cuts[first], second=cuts[second])
     return table.dropna(subset=["first", "second"])
@@ -271,9 +277,8 @@ def ceiling(fields, stacks, draws=scores.DRAWS):
     return pd.DataFrame(lines)
 
 
-if __name__ == "__main__":
-    data_sets = sys.argv[1].split(",") if len(sys.argv) > 1 else data.SCORED
-    fields = data.load_fields()
+def fit_wrong_year(fields, data_sets):
+    """Fit both image years and all shuffled controls without requiring a completed foundation-model ladder."""
     this_season = with_indices(data.load_data_file_pictures("this_season"))
     year_before = with_indices(data.load_data_file_pictures("previous_year"))
 
@@ -300,11 +305,51 @@ if __name__ == "__main__":
     flags["rank_limit"] = 4 * np.sqrt(1.5 / flags.fields_in_cells_of_3.clip(lower=1))    # 4 sigma of chance
     flags["flag"] = (flags.true.abs() > flags.rank_limit) | (flags.wrong.abs() > flags.rank_limit)
     flags.to_csv(OUT / "shuffle_flags.csv", index=False)
-    # S1+/S6+ here. The paper's tab_ceiling comes from piece 22 (L2/L4).
-    table = ceiling(fields, read_stacks())
-    table.to_csv(OUT / "ceiling.csv", index=False)
-
     print(ranks.set_index(["data_set", "model"])[["true", "wrong", "shuffle"]].round(3))
     print(pairs[pairs.a == "true"].pivot(index="data_set", columns=["model", "b"], values="difference").round(3))
     print(f"leak test: {int(flags.flag.sum())} of {len(flags)} flagged")
-    print(table[["data_set", "scope", "arm", "reliability", "r2", "share"]].round(3))
+
+
+WRONG_FILES = ("predictions.parquet", "wrong_year.csv", "pairs.csv", "shuffle_flags.csv")
+
+
+def sha(path):
+    with Path(path).open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def wrong_year_source(data_sets):
+    """Bind a completed independent control to the frozen data, assignments, analysis and survey list."""
+    code = {Path(path).name: sha(path) for path in [__file__, features.__file__, models.__file__, scores.__file__,
+                                                    splits.__file__, data.__file__]}
+    return {"fold_protocol": data.FOLD_PROTOCOL, "fold_sha256": data.FOLD_SHA256,
+            "database_sha256": data.SOURCE_SHA256, "surveys": sorted(data_sets), "code": code}
+
+
+def complete_wrong_year(source):
+    receipt = OUT / "wrong_year_source.json"
+    if not receipt.is_file() or not all((OUT / name).is_file() for name in WRONG_FILES):
+        return False
+    saved = json.loads(receipt.read_text(encoding="utf-8"))
+    return saved.get("source") == source and saved.get("outputs") == {name: sha(OUT / name) for name in WRONG_FILES}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("surveys", nargs="?", help="comma-separated surveys (default: all scored surveys)")
+    parser.add_argument("--wrong-year-only", action="store_true", help="build the matched control before the ladder is ready")
+    args = parser.parse_args()
+    data_sets = args.surveys.split(",") if args.surveys else data.SCORED
+    fields = data.load_fields()
+    source = wrong_year_source(data_sets)
+    if not complete_wrong_year(source):
+        fit_wrong_year(fields, data_sets)
+        receipt = {"source": source, "outputs": {name: sha(OUT / name) for name in WRONG_FILES}}
+        interim = OUT / "wrong_year_source.tmp"
+        interim.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        interim.replace(OUT / "wrong_year_source.json")
+    if not args.wrong_year_only:
+        # S1+/S6+ here. The paper's tab_ceiling comes from piece 22 (L2/L4).
+        table = ceiling(fields, read_stacks(fields))
+        table.to_csv(OUT / "ceiling.csv", index=False)
+        print(table[["data_set", "scope", "arm", "reliability", "r2", "share"]].round(3))

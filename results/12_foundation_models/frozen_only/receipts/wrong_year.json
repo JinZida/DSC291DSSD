@@ -1,0 +1,15 @@
+{
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "rungs": [],
+  "inputs": {
+    "results/21_why/predictions.parquet": "c17d8bde9e5f4031508be70ecde20f3236681719414603746b7eb84fe9d2882b",
+    "results/21_why/wrong_year_source.json": "97764a97a6207be19bb9886ed165f9a3382673d54eb6adbf28d51df7bba42df0",
+    "results/21_why/wrong_year.csv": "7ac227b14c9f8077be09501d8f71a6f8162eef1bedc5c77c96f599d4f0869144",
+    "results/21_why/pairs.csv": "ee99ce78c6170d22573e056145f30769489f262d7cc2a4715847e74a5474c04d"
+  },
+  "outputs": {
+    "22_where/wrong_year_pooled.csv": "ca21f816e652bbfead9ebf67cc13fcba0cc4797c5cc662050f58c972f021cdbd"
+  }
+}

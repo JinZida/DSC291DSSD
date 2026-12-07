@@ -1,12 +1,12 @@
 data_set,country,role,kept,locked,open,open_strict,villages,cells,regions,years,harvest_years,open_by_season
-burundi_oaf,BDI,train only,1052,220,832,105,25,25,7,1,2017,A 832
-kenya_oaf,KEN,scored,23159,7831,15328,5126,2370,2370,52,5,2016 2017 2018 2019 2020,main 15328
-malawi_2022,MWI,scored,529,113,416,416,97,97,41,1,2022,main 416
-malawi_2023,MWI,scored,267,62,205,205,53,53,21,1,2023,main 205
+burundi_oaf,BDI,train only,1052,208,844,127,25,25,7,1,2017,A 844
+kenya_oaf,KEN,scored,23159,1898,21261,6414,2370,2370,52,5,2016 2017 2018 2019 2020,main 21261
+malawi_2022,MWI,scored,529,105,424,424,97,97,41,1,2022,main 424
+malawi_2023,MWI,scored,267,53,214,214,53,53,21,1,2023,main 214
 malawi_oaf_2020,MWI,scored,1738,348,1390,0,63,63,4,1,2020,main 1390
-rwanda_oaf,RWA,scored,1250,250,1000,676,215,312,28,3,2016 2019 2020,"A 476, B 524"
-tanzania_oaf,TZA,scored,1975,395,1580,1405,174,195,10,3,2018 2019 2020,"main 1570, masika 10"
-uganda_oaf,UGA,train only,246,50,196,91,22,22,3,1,2020,main 196
-zambia_oaf,ZMB,scored,1297,260,1037,1027,137,188,4,3,2018 2019 2020,main 1037
-zimbabwe_2024,ZWE,scored,2458,514,1944,1944,996,996,20,1,2024,main 1944
-zimbabwe_lacuna,ZWE,scored,2261,541,1720,1543,352,352,23,2,2022 2023,main 1720
+rwanda_oaf,RWA,scored,1250,250,1000,650,215,312,28,3,2016 2019 2020,"A 465, B 535"
+tanzania_oaf,TZA,scored,1975,395,1580,1400,174,195,10,3,2018 2019 2020,"main 1575, masika 5"
+uganda_oaf,UGA,train only,246,49,197,85,22,22,3,1,2020,main 197
+zambia_oaf,ZMB,scored,1297,260,1037,1022,137,188,4,3,2018 2019 2020,main 1037
+zimbabwe_2024,ZWE,scored,2458,491,1967,1967,996,996,20,1,2024,main 1967
+zimbabwe_lacuna,ZWE,scored,2261,452,1809,1635,352,352,23,2,2022 2023,main 1809

@@ -65,22 +65,22 @@ def test_the_numbers_follow_the_order_of_the_run():
 def test_the_words_of_the_run_list():
     module = run_all()
     how = {script: kind for _, script, _, kind in module.STEPS}
-    laptop = module.choose([])
-    assert laptop and all(how[script] == "run" for _, script, _, _ in laptop)
+    assert module.choose([]) == module.choose(["all"]) == module.STEPS
+    assert module.choose(["rq1"]) == [step for step in module.STEPS if step[0] == "rq1"]
     assert all(how[script] == "gpu" for _, script, _, _ in module.choose(["gpu"]))
     assert [script for _, script, _, _ in module.choose(["15"])] == ["1_rq1_value/15_finetune_facts.py"]
-    assert [script[:1] for _, script, _, _ in module.choose(["paper"])] == ["5"] * 5 + ["6"] * 6
+    assert [script[:1] for _, script, _, _ in module.choose(["paper"])] == ["5"] * 5 + ["6"] * 7
     talks = module.choose(["talk"])
     assert len(talks) == 5 and all(stage == "figures" and args == ["talk"] for stage, _, args, _ in talks)
-    assert len(module.choose(["paper", "talk"])) == 16
+    assert len(module.choose(["paper", "talk"])) == 17
     assert len(module.choose(["all"])) == sum(kind != "hand" for kind in how.values())
-    for words in (["99"], ["rq9"], ["01"]):                 # an unknown number, an unknown stage, an input step
+    for words in (["99"], ["rq9"], ["02"]):                 # unknown stage or retired input step
         with pytest.raises(SystemExit):
             module.choose(words)
 
 
 def test_each_results_folder_has_the_name_of_its_script():
-    stems = {path.stem for path in SCRIPTS} | {"13_finetune_gpu_run", "figures"}
+    stems = {path.stem for path in SCRIPTS} | {"figures"}
     for folder in (ROOT / "results").iterdir():
         if folder.is_dir():
             assert folder.name in stems, f"results/{folder.name} belongs to no script"
@@ -89,8 +89,11 @@ def test_each_results_folder_has_the_name_of_its_script():
 def test_the_saved_check_tables_have_the_column_names_of_the_code():
     """A check table (reproduce.csv) was written by the script of its folder: the script names each column."""
     scripts = {path.stem: path.read_text(encoding="utf-8") for path in SCRIPTS}
-    tables = sorted((ROOT / "results").glob("*/reproduce.csv"))
-    assert tables                       # pieces 33-36 had one too until 6 Dec (now in old/results)
+    results = ROOT / "results"
+    tables = sorted(results.glob("*/reproduce.csv")) + sorted(results.glob("*/frozen_only/*/reproduce.csv"))
+    assert tables
+    if (results / "14_ladder/metrics.csv").is_file():
+        assert results / "14_ladder/reproduce.csv" in tables
     for table in tables:
         with open(table, encoding="utf-8") as handle:
             for column in handle.readline().strip().split(","):

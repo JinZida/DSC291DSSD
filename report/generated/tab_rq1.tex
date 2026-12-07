@@ -1,26 +1,26 @@
 \begin{table*}[!htbp]
-\caption{RQ1. Each rung of the ladder is scored on the same buffered spatial folds. Columns give out-of-sample $R^2$ and the change in RMSE (\%) as each satellite rung is added. Negative changes indicate lower error. 95\,\% intervals use 2,000 paired re-draws of villages. \have}
+\caption{RQ1. Each rung of the ladder is scored on the same four spatial cluster folds. Columns give out-of-sample $R^2$ and the change in RMSE (\%) as each satellite rung is added. Negative changes indicate lower error. 95\,\% intervals use 2,000 paired re-draws of villages.}
 \label{tab:rq1}
 \centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lrrrrrrlll@{}}
+\begin{tabular}{@{}lrrrrrll@{}}
 \toprule
- & & \multicolumn{5}{c}{$R^2$ of the stack of the rung} & \multicolumn{3}{c}{RMSE change against the rung below (\%)} \\
-\cmidrule(lr){3-7}\cmidrule(l){8-10}
-Survey & Fields & \texttt{L0} place & \texttt{L1} + year & \texttt{L2} + spectral & \texttt{L3} + frozen FM$^\dagger$ & \texttt{L4} + fine-tuned & + spectral & + frozen FM$^\dagger$ & + fine-tuned \\
+ & & \multicolumn{4}{c}{Stack $R^2$} & \multicolumn{2}{c}{RMSE change against the rung below (\%)} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+Survey & Fields & \texttt{L0} place & \texttt{L1} + year & \texttt{L2} + spectral & \texttt{L3} + frozen$^\dagger$ & + spectral & + frozen$^\dagger$ \\
 \midrule
-Kenya & 15,328 & 0.158 & 0.188 & 0.200 & 0.202 & 0.202 & \textbf{$-$0.8 [$-$1.1, $-$0.5]} & $-$0.1 [$-$0.2, +0.0] & +0.0 [$-$0.0, +0.0] \\
-Malawi 2020 & 1,390 & 0.116 & 0.116 & 0.211 & 0.291 & 0.291 & \textbf{$-$5.6 [$-$7.7, $-$3.8]} & \textbf{$-$5.2 [$-$6.5, $-$3.7]} & $-$0.0 [$-$0.1, +0.1] \\
-Malawi 2022 & 416 & 0.297 & 0.268 & 0.505 & 0.541 & 0.541 & \textbf{$-$17.7 [$-$26.3, $-$10.0]} & $-$3.7 [$-$6.9, $-$0.5] & +0.0 [+0.0, +0.0] \\
-Malawi 2023 & 205 & $-$0.027 & $-$0.036 & 0.160 & 0.071 & 0.063 & \textbf{$-$9.9 [$-$14.6, $-$6.0]} & +5.1 [$-$0.8, +11.5] & \textbf{+0.5 [+0.1, +0.8]} \\
-Zimbabwe 2024 & 1,944 & 0.184 & 0.187 & 0.277 & 0.301 & 0.301 & \textbf{$-$5.7 [$-$7.7, $-$3.6]} & $-$1.7 [$-$3.1, $-$0.3] & +0.0 [+0.0, +0.0] \\
-Zimbabwe Lacuna & 1,720 & 0.228 & 0.227 & 0.328 & 0.355 & 0.358 & \textbf{$-$6.7 [$-$9.7, $-$3.4]} & $-$2.0 [$-$3.7, $-$0.3] & $-$0.3 [$-$0.5, +0.0] \\
-Tanzania & 1,580 & 0.202 & 0.224 & 0.250 & 0.261 & 0.262 & $-$1.7 [$-$3.2, $-$0.2] & $-$0.8 [$-$2.1, +0.6] & $-$0.0 [$-$0.1, +0.1] \\
-Zambia & 1,037 & 0.144 & 0.177 & 0.226 & 0.283 & 0.284 & $-$3.0 [$-$6.1, +0.1] & \textbf{$-$3.8 [$-$5.9, $-$1.4]} & $-$0.0 [$-$0.2, +0.2] \\
-Rwanda & 1,000 & 0.087 & 0.155 & 0.146 & 0.141 & 0.141 & +0.5 [$-$0.1, +1.2] & +0.3 [$-$0.1, +0.7] & +0.0 [+0.0, +0.0] \\
+Kenya & 21,261 & 0.077 & 0.076 & 0.095 & 0.108 & \textbf{$-$1.1 [$-$1.4, $-$0.8]} & \textbf{$-$0.7 [$-$1.2, $-$0.3]} \\
+Malawi 2020 & 1,390 & 0.111 & 0.111 & 0.205 & 0.278 & \textbf{$-$5.4 [$-$7.5, $-$3.2]} & \textbf{$-$4.7 [$-$6.3, $-$2.7]} \\
+Malawi 2022 & 424 & 0.375 & 0.353 & 0.494 & 0.532 & \textbf{$-$11.5 [$-$19.6, $-$3.6]} & $-$3.8 [$-$6.5, $-$0.8] \\
+Malawi 2023 & 214 & $-$0.009 & $-$0.009 & 0.069 & 0.116 & $-$4.0 [$-$9.3, +1.2] & $-$2.5 [$-$7.9, +2.3] \\
+Zimbabwe 2024 & 1,967 & 0.221 & 0.226 & 0.293 & 0.325 & \textbf{$-$4.4 [$-$6.3, $-$2.5]} & \textbf{$-$2.3 [$-$3.5, $-$1.0]} \\
+Zimbabwe Lacuna & 1,809 & 0.299 & 0.299 & 0.332 & 0.356 & $-$2.4 [$-$5.5, +0.9] & $-$1.8 [$-$3.2, $-$0.2] \\
+Tanzania & 1,580 & 0.236 & 0.225 & 0.237 & 0.234 & $-$0.8 [$-$2.7, +1.4] & +0.2 [$-$1.0, +1.3] \\
+Zambia & 1,037 & 0.135 & 0.209 & 0.288 & 0.302 & \textbf{$-$5.1 [$-$7.8, $-$2.4]} & $-$1.0 [$-$3.9, +2.0] \\
+Rwanda & 1,000 & $-$0.061 & $-$0.069 & $-$0.070 & $-$0.057 & +0.0 [$-$0.5, +0.8] & $-$0.6 [$-$2.0, +0.9] \\
 \midrule
-Median / pooled & & 0.158 & 0.187 & 0.226 & 0.283 & 0.284 & \textbf{$-$5.6 [$-$6.7, $-$4.6]} & \textbf{$-$1.3 [$-$2.2, $-$0.4]} & +0.0 [$-$0.0, +0.1] \\
+Median / pooled & & 0.135 & 0.209 & 0.237 & 0.278 & \textbf{$-$3.9 [$-$4.9, $-$2.6]} & \textbf{$-$1.9 [$-$2.7, $-$1.1]} \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Bold = a clear gain or loss: Holm-corrected $p<0.05$ over the nine surveys, or, in the last row, a pooled interval that excludes zero. Last row: the median $R^2$ of the nine surveys, and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding products. These products and the spectral and fine-tuning inputs can include post-harvest imagery.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Bold = a clear gain or loss: Holm-corrected $p<0.05$ over the nine surveys, or, in the last row, a pooled interval that excludes zero. Last row: the median $R^2$ of the nine surveys, and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding products. Annual embeddings and calendar-year spectral features can include post-harvest imagery.}
 \end{table*}

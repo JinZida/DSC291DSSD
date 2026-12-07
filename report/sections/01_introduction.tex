@@ -42,8 +42,11 @@ visit budget (RQ4).
 
 \subsection{Research questions}
 \RQ{RQ1}{Value}{How much do satellite features add to a model that knows only the place and the year?
+\ifdefined\FrozenResults
+\emph{We compare place, year, spectral features and frozen representations on the same held-out spatial clusters.}
+\else
 \emph{Test: a ladder from place to spectral features, frozen and fine-tuned foundation models and a learned
-combiner, each rung compared with the rung below on buffered spatial folds.}}
+combiner, each rung compared with the rung below on held-out spatial clusters.}\fi}
 
 \RQ{RQ2}{Where}{Does the skill lie between villages or inside them, and is the within-village signal this
 season's crop or a lasting trait of the land? \emph{Test: the exact decomposition
@@ -61,19 +64,14 @@ random visits and with a list based on predicted tonnes at the same quota.}}
 \subsection{Contributions}
 \begin{itemize}
 \item \textbf{What transfers to a country without labels (RQ3).} We compare rankings of village means
-and of field deviations on the same test fields, using local and foreign training data. Centring
-the features and yields by village-season improves the transferred ranking of field deviations
-in eight of nine surveys. We derive a condition under which a pooled ridge slope differs from the
-within-village slope and test the sensitivity of the observed gain to penalty and fold choices.
+and of field deviations on the same test fields, using local and foreign training data. We measure how the transferred ranking changes when both features and yields are centred within village-seasons. We derive a condition under which a pooled ridge slope differs from the
+within-village slope and test sensitivity to the ridge penalty and to when training yields are transformed.
 \item \textbf{Where the skill lies (RQ2).} The exact between/within decomposition of out-of-sample $R^2$ on nine
 crop-cut surveys. The identity is standard in multilevel statistics~\cite{snijders1994,rights2019}; to our
 knowledge it has not been applied to field-level smallholder yields.
-\item \textbf{What satellite data add to place and year (RQ1).} We evaluate on spatial folds with a
-2\,km buffer and compare the satellite models with a place-and-year baseline. On nine surveys it confirms that foundation models
-add little to simple spectral features~\cite{guoyang2026,adjei2026}; fine-tuning does not change this.
+\item \textbf{What satellite data add to place and year (RQ1).} We compare successive spectral and foundation-model rungs with a place-and-year baseline,
+using paired predictions on the same held-out spatial clusters in each survey.
 \item \textbf{What the ranking means for visits (RQ4).} We measure recall at a fixed visit quota.
-The transferred list finds more low-yielding fields than random visits. The additional gain
-from centring at that quota is uncertain.
-\item \textbf{A harmonised evaluation dataset:} crop cuts of eight countries, with frozen
-village folds, a common feature layer and a locked test fold.
+Random and tonnes-based lists provide reference points at the same visit budget.
+\item \textbf{A harmonised evaluation dataset:} crop cuts of eight countries, with shared spatial cluster folds, a common feature layer and a fold sealed for this analysis.
 \end{itemize}

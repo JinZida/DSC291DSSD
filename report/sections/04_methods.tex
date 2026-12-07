@@ -1,36 +1,39 @@
 \section{Methods}
 \label{sec:methods}
 
-\NOTE{Every name in typewriter font is the name of the same object in the code (\texttt{src/cropyield/},
-\texttt{scripts/}).}
+% \NOTE{Every name in typewriter font is the name of the same object in the code (\texttt{src/cropyield/},
+% \texttt{scripts/}).}
 
 \subsection{General framework}
 \label{sec:framework}
 The unit is a maize field in one season, with a crop-cut yield $y_i$ in t/ha, a position and a monthly Sentinel-2
 time series. We fit each model on training labels and score it on spatially held-out fields. We
 ask one question of every model: what does it add to a model that knows less? The question is posed as a ladder
-(Table~\ref{tab:ladder_def}): the lowest rung knows only where a field lies, each further rung adds one kind of
+(Figure~\ref{fig:modelsfelix}): the lowest rung knows only where a field lies, each further rung adds one kind of
 information, and the gain of a rung is its paired difference to the rung below on the same fields.
 
 \subsection{Spatial cross-validation}
 \label{sec:splits}
-Neighbouring fields are alike, so a model must be tested away from its training
-fields~\cite{roberts2017,ploton2020}. Within each survey, fields belong to five folds of spatial groups, frozen in the data file.
-Fold~0, with every field within 2\,km of it, is locked for one final test and is not used in this paper. Folds 1
-to 4 are test folds in turn (\texttt{village\_split}); every training field within 2\,km of a test field is
-removed from that fit. For within-survey evaluation we pool the four sets of test predictions. We repeat
-the buffered split within each training set (\texttt{inner\_folds}) to select ridge penalties and fine-tuning
-settings and to obtain predictions for learning stack weights. A unit test checks the 2\,km separation
-in the outer and inner splits.
+Training on nearby observations can inflate local accuracy~\cite{roberts2017,ploton2020}.
+We use one assignment throughout. We link retained field locations within 2\,km, including
+links across surveys and years. Every connected component remains in a single fold. The
+assignment balances the component loads across five folds by survey. The smallest distance
+between fields in different folds is \StudyNumber{separation}\,km. This separation follows
+from the grouping and requires no fold-specific removal of neighbouring fields.
 
-A \emph{village} is a chain of fields linked by gaps below 2\,km, and a \emph{village-season} is the set of its
-fields in one season. Within-village scores use village-seasons, and bootstrap draws sample entire villages.
-Some chains span folds (Appendix~C). After buffering, 4,259 test fields in Kenya and 232 in Zimbabwe Lacuna
-share a village-season with a distant training field. These are the only two surveys with such overlap.
+Fold~0 is sealed in this analysis. In a local test we hold out one of folds 1--4 within the
+survey and train on the other three. Each development field receives one test prediction.
+For tuning and stack weights we repeat the exclusion using the remaining fold IDs in the
+current training set. The country-transfer test holds out all development observations from
+the destination country, across its surveys. Its outer unit is a country. It uses the same
+four spatial fold IDs to tune and stack within the other countries in the primary analysis. The local and foreign
+predictions are evaluated on the same development fields.
 
-\paragraph{Two test settings.} We use \emph{held-out villages} (\texttt{village} in the code) as shorthand for
-the buffered spatial split within a survey. In the \emph{held-out country} setting (\texttt{country\_split}),
-training uses only fields from other countries. RQ1 and RQ2 use the first setting. RQ3 and RQ4 use both.
+We use the recorded within-survey spatial village group for scoring and resampling.
+Its fields in a single harvest year and season form a \emph{village-season}. The spatial
+folds can group several villages together, including across survey boundaries. A village
+remains together within a fold. Bootstrap draws resample villages within each survey.
+RQ1 and RQ2 use local tests. RQ3 and RQ4 additionally compare country transfer.
 
 \subsection{Place-and-year models}
 \label{sec:place}
@@ -48,14 +51,13 @@ harvest year (180 columns). The table \texttt{A1} gives the maximum and mean of 
 months (10 columns). We fit ridge heads on \texttt{A1} and \texttt{M}, and gradient-boosted trees on \texttt{M}
 (\texttt{G}). The calendar window can extend past harvest, making these estimates retrospective.
 
-\paragraph{Frozen foundation models.}
-A foundation model is, for our purpose, a function that was fitted without any yield label and turns the imagery
-of a field into one vector. We use seven (Table~\ref{tab:models}) and treat them alike: the encoder stays frozen
-and its vector receives a ridge head. Three differences matter for reading the results. \emph{What the encoder
+\paragraph{Frozen representations.}
+Six pretrained Earth-observation models and one random-filter representation turn a field's
+imagery into a fixed vector (Table~\ref{tab:models}). Each vector receives a ridge head.
+Three differences matter for reading the results. \emph{What the encoder
 reads, and who ran it.} Five stored representations use Sentinel-2 images from the growing season. AlphaEarth
 and TESSERA are annual maps released by their authors and incorporate other sensors. Comparisons with the
-spectral features therefore reflect differences in imagery and processing as well as encoding. Both annual
-products lack vectors for the 2,567 scored fields from 2016. TESSERA also lacks 23 later vectors. We impute
+spectral features therefore reflect differences in imagery and processing as well as encoding. Some development fields predate coverage by the annual products or lack a stored vector. We impute
 missing vectors with column-wise training medians, giving those fields a common prediction from each head
 within a fit. We also score the fitted heads on fields with observed vectors (\texttt{12\_foundation\_models}).
 \emph{Size.} The encoders span three orders of magnitude, from 0.4 to about 480 million parameters.
@@ -69,12 +71,19 @@ All ridge heads except the start head of fine-tuning share one recipe (\texttt{m
 percentile, standardisation, an unpenalised intercept, and a penalty chosen from 17 values on the inner folds.
 
 \paragraph{Fine-tuned foundation model.}
+\ifdefined\FrozenResults
+The final planned rung fine-tunes Presto on the same four spatial development folds.
+Its evaluation is pending. The frozen stack, \texttt{L3}, provides the local reference
+for the transfer comparisons in this edition.
+\else
 One model is also trained on our yields: Presto (Figure~\ref{fig:network}). Each month with a clear image gives
 six tokens, one per group of bands, and we hold the input coordinates constant across fields. Two transformer
 blocks of width 128 turn the $1+6c$ tokens of a field with $c$ months into one
 vector; the encoder has 0.40 million parameters. \texttt{P0} is this encoder as it was pre-trained, with a ridge
 head. \texttt{PF} starts from exactly that model, since its linear head is set to the ridge solution, and then
-trains the encoder and head on standardised yields with a squared-error loss. The learning rate of the head
+trains the encoder and head on standardised yields with a squared-error loss. The starting head chooses its
+ridge penalty on the remaining spatial folds. When fewer than two validation folds are usable, as in the
+deepest nested fits, it uses generalised cross-validation on its fitting fields. The learning rate of the head
 is ten times that of the encoder. Twelve settings vary the learning rate, weight decay, dropout and optimiser
 (AdamW or Adam). A fit
 takes the setting and the number of epochs (at most 40) with the lowest mean validation error on its inner folds,
@@ -92,6 +101,7 @@ two fixed tables, on the standardised yield. Bottom: one transformer block, and 
 read from the code.}
 \label{fig:network}
 \end{figure*}
+\fi
 
 \paragraph{The stack.}
 The model of rung $k$ is a weighted sum of the predictions of all members $m$ of the rungs up to $k$,
@@ -103,31 +113,30 @@ Each member predicts a training field from a fit that excludes it. The stack the
 how to combine these predictions using the training yields (\texttt{models.stack}).
 
 \paragraph{Learned combiners.}
+\ifdefined\FrozenResults
+The frozen-model results use the non-negative stack in equation~\ref{eq:stack}.
+The protocol for comparing alternative combiners requires predictions from every member
+through the fine-tuned rung.
+\else
 On the top rung we replace the weighted sum, with the same members and inner predictions, by an ordinary
 least-squares combination with free weights, a random forest, gradient-boosted trees and a neural network
 (\texttt{combine}). Their settings are in Appendix~D. The comparison asks whether the members
 interact in a way a weighted sum cannot express.
+\fi
 
-\begin{table}[!htbp]
-\caption{The ladder of RQ1. The model of a rung is the stack (equation~\ref{eq:stack}) of all members up to it.}
-\label{tab:ladder_def}
-\centering\scriptsize
-\begin{tabular}{@{}>{\RaggedRight}p{0.45cm}>{\RaggedRight}p{2.0cm}>{\RaggedRight}p{1.55cm}>{\RaggedRight\arraybackslash}p{3.3cm}@{}}
-\toprule
-Rung & Adds & Members & What a member sees and how it learns \\
-\midrule
-\texttt{L0} & place & \texttt{R1}, \texttt{D} & training yields nearby and in the district; means \\
-\texttt{L1} & year & \texttt{RG}, \texttt{SY}, \texttt{R1S} & training yields of the region, the season, and nearby in
-the same season; means \\
-\texttt{L2} & spectral features & \texttt{A1}, \texttt{M}, \texttt{G} & monthly bands and indices; ridge, boosted trees \\
-\texttt{L3} & frozen foundation models & \texttt{P}, \texttt{GL}, \texttt{GB}, \texttt{OE}, \texttt{AE},
-\texttt{TS}, \texttt{MK} & pretrained embeddings; a ridge head each \\
-\texttt{L4} & fine-tuned foundation model & \texttt{PF} & Presto, all layers trained on the yields \\
-\midrule
- & learned combiner & members of \texttt{L4} & another function in place of the weighted sum \\
-\bottomrule
-\end{tabular}
-\end{table}
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{artwork/56_models.png}
+\caption{Inputs, members and stacks in the model ladder. Each rung retains the earlier
+members. Two examples show how a seasonal Galileo vector and an annual AlphaEarth vector
+become yield predictions. Their encoders stay frozen while a ridge head learns from crop
+cuts. \ifdefined\FrozenResults Rungs L0--L3 are evaluated in this edition. L4 shows the
+planned fine-tuned Presto rung.\else L4 fine-tunes the Presto encoder and head.\fi}
+\Description{The left panel links place, year, spectral features and encoders to successive
+rungs. The right panels trace two different imagery sources through a frozen representation
+and a ridge head.}
+\label{fig:modelsfelix}
+\end{figure*}
 
 \subsection{Evaluation metrics and tests}
 \label{sec:scores}
@@ -186,13 +195,16 @@ it across fields with both cuts and after subtracting village-season means withi
 \label{sec:targets}
 
 \paragraph{Two ways to predict the same fields.}
-For the local prediction we train within each survey, using its buffered spatial folds (Section~\ref{sec:splits}).
-For transfer we hold out each of the six scored countries in turn and train on the open fields of the other
+For the local prediction we train within each survey, holding out its spatial cluster folds (Section~\ref{sec:splits}).
+For transfer we hold out each of the six scored countries in turn and train on the development fields of the other
 seven countries. Burundi and Uganda contribute training fields only. We evaluate the two predictions on
 the same fields of each survey. The between-village score is the Spearman correlation of observed and
 predicted village-season means, with one observation per village-season. The within-village score is the
 correlation of field deviations defined in Section~\ref{sec:where}. We average each score equally over
-the nine surveys. The two settings differ in the composition and size of their training sets.
+the nine surveys. Across surveys, \StudyNumber{rankFields} fields meet the three-field
+requirement for the within-village score. The two settings differ in the composition and
+size of their training sets. \hyperref[app:tuning]{Appendix~G.3} also evaluates a transfer stack
+that learns its weights by predicting one source country from the others.
 
 \paragraph{Three ways to train the same eight heads.}
 Each stack combines a ridge head on seasonal indices (\texttt{A1}), one on monthly features (\texttt{M})
@@ -209,16 +221,17 @@ at least three fields in the outer training set. Subtracting group means is the 
 in panel data~\cite{wooldridge2010,baltagi2005}. Here the fitted response is a field's deviation in t/ha.
 \end{enumerate}
 For $C$, we centre each input column over the available unlabelled observations in its village-season
-before splitting. Prediction thus assumes imagery for a group of fields, including the other fields in
-the target village-season. Imputation, clipping and scaling are learned in each fit. We evaluate $C$
+before splitting. In the destination country this requires village-season identifiers and imagery
+for the other fields in the group. Imputation, clipping and scaling are learned in each fit. We evaluate $C$
 only on within-village outcomes. It supplies no estimate of the village's mean yield.
 
 \paragraph{Which data choose the penalty and the weights?}
 Both decisions use only the outer training set. For each head we choose $\lambda$ from 17 log-spaced
-values from $10^{-3}$ to $10^5$ by minimising the mean of the inner folds' mean squared errors.
-The main procedure uses the existing spatial folds and 2\,km buffers within the training set.
-To learn the stack weights, we predict each training field by a head fitted without its spatial fold
-or buffer. Each such fit tunes its penalty again using only its remaining folds. We regress the outer
+values from $10^{-3}$ to $10^5$ by minimising mean squared validation error. We first average
+squared errors within each available source fold and then weight those fold means equally,
+irrespective of their number of fields.
+The main procedure holds out entire spatial folds within the training set.
+To learn the stack weights, we predict each training field by a head fitted without its spatial fold. Each such fit tunes its penalty again using only its remaining folds. We regress the outer
 training response on these predictions with non-negative weights and a free intercept
 (equation~\ref{eq:stack}). The final heads are tuned and refitted on the outer training set and
 combined with the learned weights. Outcomes in the outer test country enter only the evaluation.
@@ -228,7 +241,7 @@ For validation loss, $C$ uses deviations from the validation village-season mean
 fitting survey's moments where available, and the validation survey's own moments when it is wholly
 held out. These validation outcomes are used only to score candidate penalties. The three-field rule
 for $C$ is applied once, before inner splitting. \hyperref[app:tuning]{Appendix~G.3} compares this procedure with the
-earlier draft and with alternative choices of folds.
+outer-set response construction and with a fixed common penalty on the same folds.
 
 \paragraph{Why the training scale could matter.}
 Suppose greener fields give higher yields within each of three villages. The greenest
@@ -290,7 +303,7 @@ $k^2/m$ expected hits. For example, in a village of ten fields, two visits at ra
 Within each survey, recall is total hits divided by total reference places, $\sum_v k_v$.
 We report the mean of the nine survey recalls, with paired village resamples. The transferred
 centred list is compared with random visits, the transferred tonnes list and the local centred
-list, all at the same quota. Comparisons use the same eligible fields. Earlier analyses of
-these development folds informed the choice of contrasts. The imagery can include observations
+list, all at the same quota. Comparisons use the same eligible fields. Earlier exploratory
+analyses on overlapping fields informed the choice of contrasts. The imagery can include observations
 after harvest, so this exercise measures how well a list identifies low crop-cut yields for
 the observed season.
