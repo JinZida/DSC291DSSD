@@ -11,6 +11,8 @@ within 2 km of a field of fold 1 ... 4.
 import zlib
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 SEED = 20261029
@@ -61,6 +63,14 @@ def xyz(df):
 def chord(km):
     """The straight line through the earth between two points that are `km` apart on its surface."""
     return 2 * EARTH_RADIUS_KM * np.sin(km / (2 * EARTH_RADIUS_KM))
+
+
+def spatial_components(points):
+    """Connected components of all great-circle links of at most GAP_KM."""
+    pairs = cKDTree(points).query_pairs(chord(GAP_KM), output_type="ndarray")
+    graph = coo_matrix((np.ones(len(pairs), dtype=bool), pairs.T),
+                       shape=(len(points), len(points)))
+    return connected_components(graph, directed=False)[1]
 
 
 def near(points, others, km):
