@@ -1,13 +1,16 @@
 """All-year clustering and cross-survey spatial separation."""
+import gzip
+import hashlib
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import duckdb
 import numpy as np
 import pandas as pd
 import pytest
 
-from cropyield import data, spatial_cluster_folds
+from cropyield import data, spatial_cluster_folds, splits
 from cropyield.spatial_cluster_folds import assign, verify
 
 
@@ -33,50 +36,60 @@ class AllYearSpatialFolds(unittest.TestCase):
 
 @pytest.fixture
 def cluster_data(tmp_path, monkeypatch):
-    # The metadata-only database has a historical lock in fold 0 and a buffered lock in fold 1.
-    fields = pd.DataFrame({
-        "field_season_id": [f"id-{i:02d}" for i in range(20)],
-        "data_set": "survey", "country_iso3": "AAA", "season_year": 2020,
-        "latitude": 0.0, "longitude": np.arange(20) / 10,
-        "village": [f"village-{i:02d}" for i in range(20)], "season": "A",
-        "region_fold": np.arange(20) % 5, "fold": np.arange(20) % 4 + 1, "locked": False,
-        **{f"gap_{k}": False for k in range(1, 5)},
-    })
-    fields.loc[0, "fold"] = 0
-    fields.loc[1, "fold"] = 1
-    fields.loc[[0, 1], "locked"] = True
-    database = tmp_path / "open.duckdb"
+    # Give the source a different historical fold to prove model readers use the pinned map.
+    fields = pd.DataFrame({"field_season_id": [f"id-{i:02d}" for i in range(20)],
+                           "data_set": "survey", "country_iso3": "AAA", "season_year": 2020,
+                           "latitude": 0.0, "longitude": np.arange(20) / 10,
+                           "village": [f"village-{i:02d}" for i in range(20)], "season": "A",
+                           "district": "d", "region": "r", "strict": True, "keep": True})
+    assigned = assign(fields)[["field_season_id", "spatial_cluster", "fold"]]
+    raw = assigned.to_csv(index=False, lineterminator="\n").encode()
+    frozen = tmp_path / "freeze.csv.gz"
+    frozen.write_bytes(gzip.compress(raw, mtime=0))
+    monkeypatch.setattr(data, "PUBLISHED_FOLDS", frozen)
+    monkeypatch.setattr(data, "FOLD_SHA256", hashlib.sha256(raw).hexdigest())
+    fields["yield_t_ha"] = np.where(assigned.fold.eq(0), 999., np.arange(len(fields)))
+    fields["fold"] = (assigned.fold + 1) % 5
+    database = tmp_path / "team.duckdb"
     with duckdb.connect(str(database)) as con:
-        con.execute("create table labels as select field_season_id, data_set, country_iso3, season_year,"
-                    " latitude, longitude, true as keep from fields")
-        con.execute("create table folds as select * from fields")
+        con.execute("create table labels as select * from fields")
+        con.execute("create table folds as select * exclude (yield_t_ha) from fields")
+        con.execute("create schema raw_v1")
+        con.execute("create schema raw_oaf5")
+        con.execute("create table raw_v1.label_measurements as select field_season_id, 'cut' as measurement, "
+                    "yield_t_ha as value from fields")
+        con.execute("create table raw_oaf5.label_measurements as select * from raw_v1.label_measurements limit 0")
     monkeypatch.setattr(data, "DATA_FILE", str(database))
+    monkeypatch.setattr(data, "SOURCE_SHA256", hashlib.sha256(database.read_bytes()).hexdigest())
     monkeypatch.setattr(spatial_cluster_folds, "MANIFEST", tmp_path / "clusters" / "folds.parquet")
-    return fields
+    return assigned
 
 
-def test_cluster_overlay_preserves_the_original_open_cohort(cluster_data):
-    original = cluster_data[~cluster_data.locked].sample(frac=1, random_state=93)
-    original = original.assign(yield_t_ha=np.arange(len(original)))
-    combined = spatial_cluster_folds.attach(original)
-    pd.testing.assert_frame_equal(combined.drop(columns="cluster_fold"), original)
-    assert set(combined.cluster_fold) == set(range(5))
-    saved = pd.read_parquet(spatial_cluster_folds.MANIFEST)
-    assert set(saved.field_season_id) == set(cluster_data.field_season_id)
-    assert "yield_t_ha" not in saved
-    expected = saved.set_index("field_season_id").loc[original.field_season_id].fold
-    np.testing.assert_array_equal(combined.cluster_fold, expected)
-    pd.testing.assert_frame_equal(spatial_cluster_folds.attach(combined), combined)
+def test_model_inputs_and_measurements_use_pinned_development_ids(cluster_data):
+    df = data.load_fields()
+    expected = cluster_data[cluster_data.fold.ne(0)].reset_index(drop=True)
+    pd.testing.assert_frame_equal(df[expected.columns], expected, check_dtype=False)
+    cuts = data.load_measurements(df.field_season_id, ["cut"])
+    assert set(cuts.field_season_id) == set(df.field_season_id)
+    assert 999 not in set(df.yield_t_ha) | set(cuts.value)
+    sealed = cluster_data.loc[cluster_data.fold.eq(0), "field_season_id"].iloc[0]
+    for requested in ([sealed], [df.field_season_id.iloc[0], sealed], ["unknown"]):
+        with pytest.raises(ValueError, match="development"):
+            data.load_measurements(requested, ["cut"])
+    with pytest.raises(ValueError, match="development"):
+        splits.country_split(cluster_data.assign(country_iso3="AAA"), "AAA")
+    with pytest.raises(ValueError, match="development"):
+        splits.village_split(cluster_data, 1)
+    with pytest.raises(ValueError, match="development"):
+        splits.village_split(df, 0)
 
-    for i in (0, 1):
-        with pytest.raises(ValueError, match="original open cohort"):
-            spatial_cluster_folds.attach(cluster_data.iloc[[i]])
-    for name in ("longitude", "fold", "season_year", "gap_2", "cluster_fold"):
-        altered = combined.copy()
-        row = altered.index[0]
-        altered.loc[row, name] = (not altered.loc[row, name]) if name == "gap_2" else altered.loc[row, name] + 1
-        with pytest.raises(ValueError, match=f"disagree in {name}"):
-            spatial_cluster_folds.attach(altered)
+
+def test_a_modified_spatial_freeze_is_rejected_before_outcomes(cluster_data):
+    changed = cluster_data.copy()
+    changed.loc[0, "fold"] = (changed.loc[0, "fold"] + 1) % 5
+    data.PUBLISHED_FOLDS.write_bytes(gzip.compress(changed.to_csv(index=False).encode()))
+    with pytest.raises(ValueError, match="frozen release"):
+        data.load_fields()
 
 
 def test_cluster_manifest_detects_a_changed_file(cluster_data):
@@ -98,16 +111,34 @@ def test_concurrent_builders_return_the_same_complete_manifest(cluster_data):
 
 
 def test_inner_cluster_folds_partition_only_the_supplied_rows():
-    fields = pd.DataFrame({"cluster_fold": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]})
-    rows = np.array([9, 0, 7, 4, 5])
-    folds = spatial_cluster_folds.inner_folds(fields, rows)
-    assert [[*test] for _, test in folds] == [[0, 5], [7], [9, 4]]
+    fields = pd.DataFrame({"fold": [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]})
+    rows = np.array([9, 1, 7, 4, 6])
+    folds = splits.inner_folds(fields, rows)
+    assert [[*test] for _, test in folds] == [[1, 6], [7], [9, 4]]
     for train, test in folds:
         assert not set(train) & set(test)
         assert set(train) | set(test) == set(rows)
-        assert not set(fields.cluster_fold.iloc[train]) & set(fields.cluster_fold.iloc[test])
+        assert not set(fields.fold.iloc[train]) & set(fields.fold.iloc[test])
     with pytest.raises(ValueError, match="at least two"):
-        spatial_cluster_folds.inner_folds(fields, np.array([0, 5]))
+        splits.inner_folds(fields, np.array([4, 9]))
+    with pytest.raises(ValueError, match="development"):
+        splits.inner_folds(fields, np.array([0, 1, 2]))
+
+
+def test_fold_audit_counts_neighbours_across_borders_and_rejects_missing_fields():
+    import runpy
+
+    audit = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/0_data/06_folds.py"))
+    df = pd.DataFrame({"field_season_id": ["one", "two"], "data_set": ["a", "b"],
+                       "country_iso3": ["AAA", "BBB"], "latitude": [0., 0.], "longitude": [0., .005]})
+    train, test = np.array([0]), np.array([1])
+    folds = [("country", "BBB", train, test)]
+    assert list(audit["roles"](df, folds).role) == ["train", "test"]
+    with pytest.raises(ValueError, match="partition"):
+        audit["roles"](df, [("country", "BBB", train, train)])
+    summary = audit["split_audit"](audit["distances"](df, folds)).iloc[0]
+    assert 0 < summary.min_km_to_train < 1 and summary.share_within_2km == 1
+    assert audit["share_within_2km"](splits.xyz(df), [(train, test)]) == 1
 
 
 if __name__ == "__main__":

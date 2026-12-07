@@ -1,14 +1,8 @@
-"""Build the five all-year spatial folds from retained field metadata.
+"""Reconstruct Zida's all-year spatial groups from retained field locations.
 
-From the repository root run: PYTHONPATH=src python -m cropyield.spatial_cluster_folds
-The input defaults to data/team_data_open_v1.duckdb (override with CROPYIELD_DATA).
-Join the output to prepared data by field_season_id. When holding out a fold, the
-other available fold labels already satisfy the 2 km separation requirement.
-
-The manifest describes all retained coordinates, including those in the historical lock.
-For development fits, attach(data.load_fields()) adds cluster_fold to the original open
-cohort. The existing fold column identifies the historical partition. Values 0 through
-4 of cluster_fold are all eligible for validation on that open cohort.
+The versioned map in protocol/zida_folds.csv.gz fixes the exact group and fold
+of every field-season. Fold 0 is sealed throughout the unified development run.
+Use data.load_fields() and splits.inner_folds() to fit on folds 1 through 4.
 """
 import os
 from pathlib import Path
@@ -26,12 +20,8 @@ SEED = 20261206
 
 
 def source_fields():
-    return data.query("""
-        select l.field_season_id, l.data_set, l.country_iso3, l.season_year,
-               f.village, l.latitude, l.longitude
-        from labels l left join folds f using (field_season_id)
-        where l.keep order by l.field_season_id
-    """)
+    columns = ["field_season_id", "data_set", "country_iso3", "season_year", "village", "latitude", "longitude"]
+    return data.field_metadata()[columns]
 
 
 def assign(fields):
@@ -102,6 +92,8 @@ def verify(fields):
 def load_manifest():
     """Reconstruct Zida's folds from metadata and check or create the local manifest."""
     fields = verify(assign(source_fields()))
+    frozen = data.fold_manifest()
+    pd.testing.assert_frame_equal(fields[frozen.columns], frozen, check_exact=True, check_dtype=False)
     if not MANIFEST.exists():
         MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=MANIFEST.parent) as directory:
@@ -116,52 +108,6 @@ def load_manifest():
                 pass  # A concurrent builder published its complete manifest first. Check it below.
     pd.testing.assert_frame_equal(fields, pd.read_parquet(MANIFEST), check_exact=True, check_dtype=False)
     return fields
-
-
-def attach(open_fields):
-    """Add cluster_fold to original open fields in the caller's order, verifying their metadata."""
-    required = ["field_season_id", "data_set", "country_iso3", "season_year", "village",
-                "latitude", "longitude", "fold"]
-    missing = set(required) - set(open_fields.columns)
-    if missing:
-        raise ValueError(f"Missing field metadata {sorted(missing)}")
-    ids = open_fields.field_season_id
-    if ids.empty or ids.isna().any() or not ids.is_unique:
-        raise ValueError("Expected unique open field-season IDs")
-
-    original = data.query("""
-        select field_season_id, fold, locked, coalesce(season, '') as season,
-               region_fold, gap_1, gap_2, gap_3, gap_4
-        from folds where not locked and fold between 1 and 4
-    """).set_index("field_season_id")
-    if not original.index.is_unique:
-        raise ValueError("The original open cohort contains duplicate field-season IDs")
-    if not ids.isin(original.index).all():
-        raise ValueError("Cluster evaluation requires fields from the original open cohort")
-    manifest = load_manifest().rename(columns={"fold": "cluster_fold"}).set_index("field_season_id")
-    if not ids.isin(manifest.index).all():
-        raise ValueError("An open field is missing from the cluster manifest")
-    expected = manifest.loc[ids].join(original, validate="one_to_one")
-    expected["cell"] = expected.village + "|" + expected.season_year.astype(str) + "|" + expected.season
-    for column in expected.columns.intersection(open_fields.columns):
-        if not np.array_equal(open_fields[column].to_numpy(), expected[column].to_numpy()):
-            raise ValueError(f"Open field metadata disagree in {column}")
-    return open_fields.assign(cluster_fold=expected.cluster_fold.to_numpy())
-
-
-def inner_folds(df, rows):
-    """Hold out each cluster fold present in these fitting rows, including cluster fold zero.
-
-    attach() verifies separation across all surveys, which also holds for subsets of these rows.
-    """
-    rows = np.asarray(rows)
-    if rows.ndim != 1 or rows.dtype.kind not in "iu" or np.any(rows < 0) or np.any(rows >= len(df)):
-        raise ValueError("Expected valid fitting row positions")
-    labels = df.cluster_fold.to_numpy()[rows]
-    present = np.unique(labels)
-    if len(present) < 2 or not np.isin(present, range(N_FOLDS)).all():
-        raise ValueError("Expected at least two spatial cluster folds in the fitting rows")
-    return [(rows[labels != k], rows[labels == k]) for k in present]
 
 
 def main():

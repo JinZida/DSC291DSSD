@@ -4,33 +4,23 @@ import json
 import os
 from pathlib import Path
 
+from cropyield import data
+
 RECEIPT = "finetune_source.json"
 INPUTS = ("predictions.parquet", "inner_predictions.parquet", "curves.parquet", "choices.csv", "paired.csv",
           "chosen.csv", "curves_summary.csv", "best_per_setting.csv")
 
 
 def run_directory(results_dir, required_files=()):
-    """Use locally produced piece-13 outputs when present, otherwise use the published GPU run.
-
-    CROPYIELD_FINETUNE_SOURCE may explicitly select 'current' or 'archive'. Each caller lists
-    the files it needs so charts can also be built from the checked-in summaries alone.
-    """
-    results_dir = Path(results_dir)
-    current = results_dir / "13_finetune"
-    archive = results_dir / "13_finetune_gpu_run"
-    choice = os.environ.get("CROPYIELD_FINETUNE_SOURCE")
-    if choice is None:
-        selected = current if current.is_dir() else archive
-    elif choice in ("current", "archive"):
-        selected = current if choice == "current" else archive
-    else:
-        raise ValueError("CROPYIELD_FINETUNE_SOURCE must be 'current' or 'archive'")
+    """Use the Presto fit made on the all-year spatial folds. The former GPU archive has different folds."""
+    if os.environ.get("CROPYIELD_FINETUNE_SOURCE", "current") != "current":
+        raise ValueError("The active analysis requires the current piece-13 run on Zida's spatial folds.")
+    selected = Path(results_dir) / "13_finetune"
     if not selected.is_dir():
-        raise FileNotFoundError(f"Missing selected fine-tuning run {selected}. Run piece 13 or supply the archived run.")
+        raise FileNotFoundError(f"Missing fine-tuning run {selected}. Run piece 13 on the all-year spatial folds.")
     for name in required_files:
         if not (selected / name).is_file():
-            raise FileNotFoundError(f"Missing {selected / name}. Supply the inputs from the same fine-tuning run "
-                                    "or select a complete run with CROPYIELD_FINETUNE_SOURCE.")
+            raise FileNotFoundError(f"Missing {selected / name}. Complete piece 13 on the all-year spatial folds.")
     return selected
 
 
@@ -48,23 +38,22 @@ def current_source(directory):
     for name in INPUTS:
         path = directory / name
         if not path.is_file():
-            raise FileNotFoundError(f"Missing {path}. Complete piece 13 or select the archived run.")
+            raise FileNotFoundError(f"Missing {path}. Complete piece 13 on the all-year spatial folds.")
         with path.open("rb") as file:
             checksums[name] = hashlib.file_digest(file, "sha256").hexdigest()
-    return {"source": directory.name, "sha256": hashlib.sha256(json.dumps(checksums, sort_keys=True).encode()).hexdigest()}
+    return {"source": directory.name, "fold_protocol": data.FOLD_PROTOCOL, "fold_sha256": data.FOLD_SHA256,
+            "sha256": hashlib.sha256(json.dumps(checksums, sort_keys=True).encode()).hexdigest()}
 
 
 def source_of(run):
-    """The published GPU manifest works on a paper-only checkout without the per-field predictions."""
-    if run.name == "13_finetune_gpu_run":
-        manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
-        return {"source": run.name, "sha256": manifest["made_from"]["predictions_sha256"]}
+    """The completed run receipt identifies the active fold manifest even on a summary-only checkout."""
     receipt = run / RECEIPT
-    if not receipt.exists():     # locally completed before piece 13 wrote receipts
-        return current_source(run)
+    if run.name != "13_finetune" or not receipt.is_file():
+        raise ValueError(f"Missing a current all-year spatial fold receipt in {run}. Complete piece 13.")
     source = json.loads(receipt.read_text(encoding="utf-8"))
-    if source.get("source") != run.name or not source.get("sha256"):
-        raise ValueError(f"Incomplete fine-tuning run in {run}. Complete piece 13 or select the archived run.")
+    if (source.get("source") != run.name or not source.get("sha256")
+            or source.get("fold_protocol") != data.FOLD_PROTOCOL or source.get("fold_sha256") != data.FOLD_SHA256):
+        raise ValueError(f"Incomplete fine-tuning run or different spatial folds in {run}. Complete piece 13.")
     return source
 
 

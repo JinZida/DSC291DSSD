@@ -1,0 +1,169 @@
+% =====================================================================================================================
+% RQ1 and RQ2 (Felix Yu). Put under \section{Results}. Figures and estimates follow the common all-year folds. References: dsc.bib.
+% All numbers are from development folds 1-4.
+% =====================================================================================================================
+% The two boxes used below; \providecommand does nothing if main.tex already defines them.
+\providecommand{\draftbox}[3]{\par\smallskip\noindent
+  \fcolorbox{#1}{#1!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+  \small\sffamily\raggedright\textcolor{#1}{\textbf{#2}} #3}}\par\smallskip}
+\providecommand{\RQ}[3]{\draftbox{blue!70!black}{#1\quad #2.}{#3}}
+\providecommand{\lead}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+
+\subsection{RQ1 Value}
+\label{sec:rq1}\label{sec:rq1felix}
+\RQ{RQ1}{Value}{How much do satellite features add to a model that knows only the place and the year?}
+
+\paragraph{Question and data.}
+Neighbouring fields share soil, weather and farming practices, so where and when a field was
+grown already predicts part of its yield~\cite{ploton2020}. RQ1 asks what satellite information
+adds beyond that, and which kind adds it. We use the nine scored surveys
+(\StudyNumber{scored} crop-cut field-seasons). Each survey supplies its own training and test
+observations. With each of folds 1--4 held out in turn, every test field is at least 2\,km from
+the nearest training field at its recorded location (Section~\ref{sec:splits}).
+
+\paragraph{A ladder of stacks.}
+Each rung adds one kind of information (Figure~\ref{fig:modelsfelix}). The first two use place (\texttt{L0}) and place and
+year (\texttt{L1}). The spectral rung (\texttt{L2}) adds ten monthly Sentinel-2 band medians,
+five indices derived from them, and seasonal summaries of the indices. The next rung
+(\texttt{L3}) adds seven frozen representations. Five use seasonal imagery, including
+untrained random filters as a control. AlphaEarth and TESSERA are annual products.
+Each member earns its stack weight from predictions on training fields held out of that
+member's fit (equation~\eqref{eq:stack}).\ifdefined\FrozenResults\else{} A final rung
+(\texttt{L4}) adds Presto fine-tuned on yields.\fi
+
+\paragraph{Spectral imagery lowers prediction error in most surveys.}
+We compare the two predictions on each field, then resample whole villages together to
+estimate the change in RMSE. When combining surveys, each gets one vote. Spectral features
+reduce RMSE in eight of the nine surveys. The paired change survives Holm correction in
+Kenya, Malawi 2020, Malawi 2022, Zimbabwe 2024 and Zambia (Table~\ref{tab:rq1}).
+The survey-mean change is \StudyNumber{spectralRMSE}\,\%. Median held-out $R^2$ rises from
+\StudyNumber{yearR} for place and year to \StudyNumber{spectralR} with spectral features.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/51_ladder.png}
+\caption{RQ1 on held-out spatial clusters. (a) Each thin line traces one survey's $R^2$. The
+dark line gives the median. (b) Adding spectral features to place and year changes RMSE
+by a different amount in each survey. Filled circles pass the paired Holm-corrected test.
+(c) Equal-survey mean changes in RMSE. Seasonal and annual groups are each compared with
+the spectral rung. Filled circles have pointwise 95\,\% intervals excluding zero.
+(d) Each dot gives a survey's $R^2$ for a single member and the bar gives the median.
+Random filters are available in six surveys.}
+\Description{Four panels show the model ladder, paired error changes by survey, mean
+changes by input group and the spread of single-member scores.}
+\label{fig:ladder}\label{fig:rq1felix}
+\end{figure*}
+
+\paragraph{Where the gain comes from.}
+Adding all frozen representations to the spectral rung changes RMSE by
+\StudyNumber{frozenRMSE}\,\%. Both groups contribute when tested separately against the
+same spectral baseline. The seasonal group changes RMSE by \StudyNumber{seasonalRMSE}\,\%
+and the two annual maps by \StudyNumber{annualRMSE}\,\%. These two comparisons share a
+baseline, so their effects cannot be added. The groups also differ in sensor inputs and
+temporal coverage (Table~\ref{tab:models}).
+\ifdefined\FrozenResults
+The frozen stack reaches median $R^2$ \StudyNumber{topR}. This edition ends the ladder
+here while fine-tuned Presto is being evaluated on the same assignment.
+\else
+Adding fine-tuned Presto changes the stack's RMSE by \StudyNumber{pfRMSE}\,\%. For Presto
+alone the selected setting changes validation RMSE by \StudyNumber{pfValidation}\,\%
+relative to its frozen twin. The corresponding held-out change is \StudyNumber{pfTest}\,\%
+(Figure~\ref{fig:curves}). The complete ladder reaches median $R^2$ \StudyNumber{topR}.
+Figure~\ref{fig:ladder}c compares a random forest and boosted trees with the weighted
+sum on the same predictions. Figure~\ref{fig:members} shows the individual members and weights.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/52_finetune_curves.png}
+\caption{Fine-tuning of Presto. (a) Learning curves per survey, as shares of the variance: training loss
+(orange) and validation error on the inner folds (blue) of the setting with the lowest mean validation error;
+mean of the twelve curve runs of a survey (four test folds, three inner folds each). Here $n$ is their median
+training-set size. Grey: the other eleven settings; dotted: the frozen network, before any step. (b) RMSE of the fine-tuned
+network against its frozen twin: on the validation folds at the chosen setting and number of epochs (open blue;
+line: the four fits of a survey) and on the test folds (green, 95\,\% interval; filled: clear after Holm
+correction).}
+\label{fig:curves}
+\end{figure*}
+\fi
+
+\input{generated/tab_rq1}
+
+\subsection{RQ2 Where}
+\label{sec:rq2}\label{sec:rq2felix}
+\RQ{RQ2}{Where}{Does the skill lie between villages or inside them, and how much does
+the within-village ranking depend on observing the harvest year?}
+
+\paragraph{Overall accuracy combines village and field differences.}
+One $R^2$ mixes telling villages apart with telling their fields apart. The first can guide
+decisions about areas. The second matters when only some fields in a village can receive
+a visit. Satellite models of welfare have shown how different these tasks can
+be~\cite{aiken2023,fisker2026}. We first separate the contributions to the yield score.
+We then replace this year's imagery with last year's to ask how much of the field ranking
+survives. Finally we compare two independent crop cuts to assess how consistently yield
+can be measured within a field.
+
+Figure~\ref{fig:rq2designfelix} illustrates these three steps.
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=.92\linewidth]{artwork/56_rq2_design.png}
+\caption{How RQ2 is built. (a--c) In this simulated example each field yield is its
+village mean plus a deviation. (d) Decomposing held-out $R^2$, substituting a previous
+image year and comparing two crop cuts answer different questions about field-level skill.}
+\Description{Three example villages have distinct means and variation among their fields.
+A diagram links the score decomposition to the image-year and measurement checks.}
+\label{fig:rq2designfelix}
+\end{figure*}
+
+\paragraph{Most of the stack's skill comes from differences between villages.}
+Each yield and prediction can be written as a village-season mean plus a field deviation.
+Their contributions to the out-of-fold $R^2$ add exactly (equation~\eqref{eq:split}).
+The top stack's mean $R^2$ is \StudyNumber{meanR}, with \StudyNumber{betweenPart}
+from differences between village-seasons and \StudyNumber{insidePart} from differences
+among their fields. Differences between villages account for \StudyNumber{betweenShare}\,\%
+of the mean score, although they account for only \StudyNumber{varBetween}\,\% of the
+observed yield variance. Restricting the analysis to village-seasons with at least three
+fields gives \StudyNumber{largeBetween} between and \StudyNumber{largeInside} inside
+(Figure~\ref{fig:split}, Table~\ref{tab:rq2}).
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/53_where_the_skill_lies.png}
+\caption{RQ2 on held-out spatial clusters. (a) Between-village and within-village
+contributions sum to mean $R^2$. (b) The corresponding top-stack contributions in each
+survey use the colours in (a). (c) On the same fields, ridge regression ranks field
+deviations using harvest-year or previous-year imagery. Grey ticks give shuffled scores.
+(d) In Zimbabwe 2024 the grey bars show the estimated reliability of the mean of two
+crop cuts. Blue bars show the top stack's $R^2$ on the same fields. Labels give $R^2$
+as a percentage of estimated reliability.}
+\Description{Four panels separate predictive skill by spatial scale and survey, compare
+image years, and show the gap between crop-cut reliability and prediction accuracy.}
+\label{fig:split}\label{fig:rq2felix}
+\end{figure*}
+
+\input{generated/tab_rq2}
+
+\paragraph{Imagery improves field rankings within villages.}
+On average across surveys, the rank correlation of field deviations is \StudyNumber{placeYearRank}
+for place and year, \StudyNumber{spectralRank} after adding spectral features and
+\StudyNumber{frozenRank} with the frozen representations. For the last step the within-village
+contribution to $R^2$ changes by \StudyNumber{frozenInsideGain}. The between-village change
+is \StudyNumber{frozenBetweenGain}. The reduction in total error from adding the frozen representations
+therefore has a measurable counterpart in how well fields are distinguished.
+
+\paragraph{Harvest-year imagery ranks fields more accurately.}
+We matched the current and previous year's imagery on the same calendar months and
+26,709 fields. Ridge regression ranks field deviations at \StudyNumber{RidgeNow} using
+harvest-year imagery and \StudyNumber{RidgePrevious} with imagery a year earlier. The paired
+difference is \StudyNumber{RidgeYearGain}. Boosted trees give \StudyNumber{TreeYearGain}
+for the same comparison. Aligning imagery with the harvest year helps, although the
+contrast alone cannot separate crop growth from changes in weather or management.
+In Zimbabwe 2024 the estimated within-village reliability of the mean of two crop cuts is
+\StudyNumber{boxReliability}. The top stack's within-village $R^2$ on the corresponding
+fields is \StudyNumber{boxSkill} (Appendix~E). Disagreement between cuts accounts for
+only part of this gap. Error shared by the two cuts is invisible to this check.
+
+\lead{From local prediction to transfer.} At home, the models earn most of their score
+by separating village means. A country without labels supplies neither these means nor
+the ranking of fields around them. RQ3 asks which of the two can be learned elsewhere.

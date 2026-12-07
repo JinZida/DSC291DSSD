@@ -1,0 +1,12 @@
+data_set,sealed,prior_development,prior_scored,prior_training_only,historically_locked,legacy_linked,earlier_prediction_confirmed,legacy_cohort_evidence_only,no_identified_prior_use
+burundi_oaf,208,208,0,208,0,0,0,0,0
+kenya_oaf,1898,1652,1652,0,246,59,59,0,187
+malawi_2022,105,82,82,0,23,23,0,23,0
+malawi_2023,53,38,38,0,15,12,12,0,3
+malawi_oaf_2020,348,7,7,0,341,0,0,0,341
+rwanda_oaf,250,235,235,0,15,0,0,0,15
+tanzania_oaf,395,343,343,0,52,0,0,0,52
+uganda_oaf,49,44,0,44,5,0,0,0,5
+zambia_oaf,260,233,233,0,27,0,0,0,27
+zimbabwe_2024,491,370,370,0,121,121,5,116,0
+zimbabwe_lacuna,452,301,301,0,151,151,122,29,0

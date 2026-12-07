@@ -9,7 +9,7 @@ exact split, R2 = s x r2_between + (1 - s) x r2_inside. This is an oracle calibr
 ranking results. The head and stack predictions were made without these test yields.
 
 8 inputs (A1, M, P, GL, GB, OE, AE, TS) and their stack S x 3 targets (tonnes, z, centred c)
-x home (buffered spatial folds) / abroad (new country). The stack is the unit of RQ3; each head on its own tests the math.
+x home (all-year spatial folds 1–4) / abroad (new country). The stack is the unit of RQ3; each head on its own tests the math.
 A centred head estimates deviations. Its between part is omitted even if preprocessing leaves small cell means.
 Combination: the village means of the z head + the field deviations of the c head.
 Additional paired stack contrasts compare centred with z and the centring gain abroad with the gain at home.
@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from cropyield import scores
+from cropyield import scores, transfer
 
 PRED = Path("results/31_targets/predictions.parquet")
 OUT = Path("results/32_transfer_split")
@@ -70,8 +70,8 @@ def score_head(part, seed): # the main scoring function. NOTE: a "c" head has no
 
 
 def pooled(draws):
-    """Mean over the data sets in each re-draw, then its 95 % interval and two-sided p."""
-    mean = np.nanmean(np.vstack(draws), axis=0)
+    """Equal mean over all surveys in each draw. A missing survey makes that draw undefined."""
+    mean = np.mean(np.vstack(draws), axis=0)
     low, high = scores.interval(mean)
     return {"mean": float(mean[0]), "low": low, "high": high, "p": scores.p_value(mean)}
 
@@ -145,8 +145,8 @@ def local_order(pred):
     return pd.DataFrame(rows)
 
 
-if __name__ == "__main__":
-    pred = pd.read_parquet(PRED, filters=[("run", "==", "new")], # filter only for the non placebo ones
+def main(path=PRED):
+    pred = transfer.read_predictions(path, filters=[("run", "==", "new")], # filter only for the non placebo ones
                            columns=["setting", "data_set", "arm", "field_season_id", "y", "p", "cell", "village"])
     lines, draws = [], {}
     for k, (data_set, survey) in enumerate(pred.groupby("data_set", sort=True)): # This loop: for each data set, it runs 2 settings × 9 inputs × 3 targets = 54 heads.
@@ -162,7 +162,7 @@ if __name__ == "__main__":
             if target != "tonnes":                     # z and c heads are not on the t/ha scale
                 line["r2_raw"] = np.nan # R2 only on the t/ha scale
             # The conclusion reference in the original note below refers to an earlier draft.
-            line["r2_cal"] = line["s"] * line["r2_between_cal"] + (1 - line["s"]) * line["r2_inside_cal"] # FUTURE WORK, not part of the core: R2 after a perfect level and scale (the 0.093 of the conclusion)
+            line["r2_cal"] = line["s"] * line["r2_between_cal"] + (1 - line["s"]) * line["r2_inside_cal"] # FUTURE WORK: R2 after a perfect level and scale (the earlier draft's 0.093)
             lines.append({"setting": setting, "data_set": data_set, "input": inp, "target": target, **line})
             draws[(setting, inp, target)] = draws.get((setting, inp, target), []) + [(between, inside)]
     table = pd.DataFrame(lines)
@@ -180,11 +180,11 @@ if __name__ == "__main__":
                 difference = [x[index] - y[index] for x, y in zip(draws[(setting, inp, a)], draws[(setting, inp, b)])] # the difference in each re-draw, per data set
                 summary.append({"setting": setting, "input": inp, "model": f"{a} - {b}", "score": score,
                                 **pooled(difference)}) # again pooled -> mean() difference over all datasets here
-    # The original T1 notes below use "held-out villages" as shorthand for the local buffered spatial folds.
-    # Fields from the same recorded village can occur in different folds outside the 2 km buffer.
+    # The original T1 notes used "held-out villages" for an older buffered assignment that could split a village.
+    # The current all-year assignment keeps each recorded village and spatial component in one fold.
     # THE TEST OF T1 ("what travels", links RQ2 and RQ3): held-out country minus held-out villages for the same head,
     # on the same fields and villages (checked: identical in all 9 data sets), so the same seed gives paired re-draws.
-    # Example, the stack on tonnes: order OF villages -0.158 (clearly lost), order INSIDE villages -0.045 (lost less).
+    # Historical example from the previous assignment: the stack on tonnes lost -0.158 OF villages and -0.045 INSIDE.
     # home = held-out villages (setting "village"), abroad = held-out country (setting "country"). The test of T1 in the paper.
     for inp in INPUTS:                                # abroad minus home, for each head and score
         for target in TARGETS:
@@ -216,3 +216,7 @@ if __name__ == "__main__":
     show = pd.DataFrame(summary)
     print(show[~show["model"].str.contains("-")].pivot_table(index=["setting", "model"], columns=["score", "input"],
                                                           values="mean").round(3).to_string())
+
+
+if __name__ == "__main__":
+    main()

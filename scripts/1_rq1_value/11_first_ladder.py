@@ -1,9 +1,10 @@
-"""11  The ladder: place models, picture models and stacks, on the village folds.
+"""11  The ladder: place models, picture models and stacks, on the fixed all-year spatial folds.
 
 RQ1: do pictures add to a place model that knows the year?  (stack S1+ against stack S0+)
 
 For each data set, and for each test fold k = 1, 2, 3, 4:
-    1. split:   test = the fields of fold k; train = the other folds minus the 2 km gap
+    1. split:   test = the fields of fold k; train = the other development folds.
+                Whole spatial clusters stay together across years, with more than 2 km between folds.
     2. fit the place models, Ridge on A1 and M, and boosted trees on M on the train rows.
        Predict the test rows with each fitted model.
     3. stack:   each single model also predicts each train row, from a fit that did not see
@@ -13,7 +14,7 @@ Then score the test rows of the 4 folds together.
 The same run with shuffled yields is the leak test. It flags a suspiciously high R2 or
 an inside-village rank far from zero.
 
-Reads the open data file (fields, folds, 2 km gaps) and the team pictures.
+Reads the development fields and calendar-month pictures from the shared team release.
 Writes results/11_first_ladder/: predictions.parquet, metrics.csv, paired.csv, shuffle_flags.csv, two_folds.csv
 Run from the repository folder:   python scripts/1_rq1_value/11_first_ladder.py      (about 20 minutes)
 """
@@ -70,7 +71,7 @@ if __name__ == "__main__":
                     y = ladder.shuffled(y)
                 X_A1 = A1.reindex(df.field_season_id).to_numpy()
                 X_M = M.reindex(df.field_season_id).to_numpy()
-                # test = fold k; train = the other folds minus the 2 km gap
+                # test = fold k; train = the other development folds, separated by the 2 km clustering rule
                 folds = [(k, *splits.village_split(df, k)) for k in splits.OPEN_FOLDS]
                 pred = ladder.run_folds(df, y, ridge_inputs={"A1": X_A1, "M": X_M}, tree_inputs={"G": X_M},
                                         folds=folds)

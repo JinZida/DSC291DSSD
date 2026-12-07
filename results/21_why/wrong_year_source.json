@@ -1,0 +1,32 @@
+{
+  "source": {
+    "fold_protocol": "zida-all-years-2km-fold0",
+    "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+    "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+    "surveys": [
+      "kenya_oaf",
+      "malawi_2022",
+      "malawi_2023",
+      "malawi_oaf_2020",
+      "rwanda_oaf",
+      "tanzania_oaf",
+      "zambia_oaf",
+      "zimbabwe_2024",
+      "zimbabwe_lacuna"
+    ],
+    "code": {
+      "21_why.py": "297be605603d1a2e474d7c2608e04a4dcee00de7a5befb912168c5c508589ced",
+      "features.py": "481b2e16d49297da83846c9a7201ae7544afbd812903bd6e4bbad098c76e1ea7",
+      "models.py": "d82f1500bb70a83678cee3e0c143ada8e489df4a10f84a911022656766f5fb41",
+      "scores.py": "dc6a3e08c228b59439ac1969af140193685434d262a48aee2fe3a9248e4c2e6d",
+      "splits.py": "c675487a605f90877451d660770c08e2970306751f0553644c548e02b51a23e5",
+      "data.py": "a4db540609852b6b6649a501e3fb39ac59e7a465c94abc4583245bf616ecce1d"
+    }
+  },
+  "outputs": {
+    "predictions.parquet": "c17d8bde9e5f4031508be70ecde20f3236681719414603746b7eb84fe9d2882b",
+    "wrong_year.csv": "7ac227b14c9f8077be09501d8f71a6f8162eef1bedc5c77c96f599d4f0869144",
+    "pairs.csv": "ee99ce78c6170d22573e056145f30769489f262d7cc2a4715847e74a5474c04d",
+    "shuffle_flags.csv": "4e30d6b61900cd80df64e167486e177d928b491f8a29effbcaa890edf3ad6350"
+  }
+}

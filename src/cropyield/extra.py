@@ -1,4 +1,4 @@
-"""Inputs with no picture, from the open copy (used by piece 31; old piece 07b, in old/, used it too):
+"""Environmental inputs for development fields from the common database (used by piece 31):
 
     TR   terrain: elevation, slope, relief                                   (n, 3)
     SO   soil: the 14 SoilGrids layers that end in "cm_mean"                  (n, 14)
@@ -9,7 +9,7 @@ A value that the table marks as not valid becomes empty (NaN).
 import numpy as np
 import pandas as pd
 
-from cropyield.data import query
+from cropyield.data import feature_rows
 
 MONTHS = 9                       # the longest season has 9 months
 TERRAIN = ["elevation_m", "slope_deg", "relief_3x3_m"]
@@ -39,17 +39,17 @@ def one_value_per_month(table, ids, column, valid):
 
 
 def load_terrain(ids):
-    return one_value_per_field(query("select * from extra_terrain"), ids, TERRAIN, "terrain_valid")
+    return one_value_per_field(feature_rows("extra_terrain", ids), ids, TERRAIN, "terrain_valid")
 
 
 def load_soil(ids):
-    soil = query("select * from extra_soil")
+    soil = feature_rows("extra_soil", ids)
     layers = [name for name in soil.columns if name.endswith("cm_mean")]
     return one_value_per_field(soil, ids, layers, "soilgrids_valid")
 
 
 def load_weather(ids):
-    tables = {name: query(f"select * from {name}") for name in ["extra_weather_agera5", "extra_rain_chirps"]}
+    tables = {name: feature_rows(name, ids) for name in ["extra_weather_agera5", "extra_rain_chirps"]}
     return np.stack([one_value_per_month(tables[name], ids, column, valid) for name, column, valid in WEATHER], axis=2)
 
 

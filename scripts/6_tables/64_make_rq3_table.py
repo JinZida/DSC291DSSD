@@ -1,14 +1,16 @@
 """The RQ3 tables: the three targets for the stack and its 8 linear heads; the stack per survey; its weights.
 
-Reads the saved results (pieces 31 and 32); fits nothing. Writes to report/generated/:
+Reads the saved results (pieces 31, 32 and 34); fits nothing. Writes to report/generated/:
     tab_rq3.tex          main text: the three targets and their paired differences (stack + 8 heads, mean of 9)
     tab_targets.tex      appendix: the stack per survey
     tab_weights.tex      appendix: which models the stack trusts in a held-out country
+    tab_penalty_by_survey.tex   appendix: all nine surveys across the fixed ridge grid
 Run from the repository folder:   python scripts/6_tables/64_make_rq3_table.py
 (or: python run_all.py paper)
 """
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]            # the repository folder
@@ -65,7 +67,7 @@ def targets_table(p32):
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\par\smallskip\parbox{\linewidth}{\footnotesize The centred fit centres inputs and yields and "
               r"restricts training to village-seasons with at least three fields in the outer training set. "
-              r"Country holdouts retain Burundi and Uganda for training. Local fits use buffered folds 1--4 within "
+              r"Country holdouts retain Burundi and Uganda for training. Local fits use spatial cluster folds 1--4 within "
               r"each survey.}", r"\end{table*}"]
     (OUT / "tab_rq3.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -124,12 +126,53 @@ def weights_table():
     (OUT / "tab_weights.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def penalty_table(grid, weights):
+    """Keep every survey in the fixed-penalty grid and the two tuned stack comparisons."""
+    contrast = grid.query("weight_rule == 'spatial' and metric == 'rank_inside' and arm == 'C-T'")
+    # pivot rejects duplicate survey/penalty results instead of silently averaging them.
+    scores = contrast.pivot(index="alpha", columns="data_set", values="value").sort_index()
+    if (set(scores.columns) != {*NAMES, "pooled"} or len(scores) != 17
+            or not np.allclose(scores.index, np.logspace(-3, 5, 17))
+            or not np.isfinite(scores.to_numpy()).all()):
+        raise ValueError("Expected all 17 fixed penalties for each of the nine surveys and their mean")
+    if not np.allclose(scores[list(NAMES)].mean(axis=1), scores["pooled"], rtol=0, atol=1e-10):
+        raise ValueError("The pooled fixed-penalty estimates must give the nine surveys equal weight")
+    tuned = weights.query("metric == 'rank_inside' and arm == 'C-T'").pivot(
+        index="data_set", columns="protocol", values="value")
+    if (set(tuned.index) != {*NAMES, "pooled"} or set(tuned.columns) != {"spatial", "country_weights"}
+            or not np.isfinite(tuned.to_numpy()).all()
+            or not np.allclose(tuned.loc[list(NAMES)].mean(), tuned.loc["pooled"], rtol=0, atol=1e-10)):
+        raise ValueError("Expected both tuned weight rules for nine equally weighted surveys")
+    lines = [r"\begin{table*}[!htbp]", r"\centering\small",
+             r"\caption{Change in transferred field-deviation rank from training on village deviations instead of "
+             r"tonnes. The first four columns summarise the same 17 fixed penalties in each survey. The last two "
+             r"give the gains with spatially tuned heads, by how the stack weights were fitted.}",
+             r"\label{tab:penalty-survey}", r"\setlength{\tabcolsep}{6pt}",
+             r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+             r" & \multicolumn{4}{c}{Common fixed penalty, spatial weights} & "
+             r"\multicolumn{2}{c}{Tuned heads, weight holdout} \\",
+             r"\cmidrule(lr){2-5}\cmidrule(lr){6-7}",
+             r"Survey & Min & Max & $\lambda$ at max & Above $+0.10$ & Spatial fold & Source country \\", r"\midrule"]
+    for key, name in [*NAMES.items(), ("pooled", "Mean of nine")]:
+        row = scores[key]
+        exponent = np.log10(row.idxmax())
+        if key == "pooled":
+            lines.append(r"\midrule")
+        lines.append(f"{name} & {signed(row.min())} & {signed(row.max())} & "
+                     f"$10^{{{exponent:g}}}$ & {int((row > 0.10).sum())}/17 & "
+                     f"{signed(tuned.loc[key, 'spatial'])} & {signed(tuned.loc[key, 'country_weights'])}" + r" \\")
+    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table*}"])
+    (OUT / "tab_penalty_by_survey.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main():
     targets_table(pd.read_csv(RESULTS / "32_transfer_split/pooled.csv").set_index(["setting", "input", "model",
                                                                                   "score"]))
     stack_table()
     weights_table()
-    print("wrote tab_rq3.tex, tab_targets.tex and tab_weights.tex in", OUT)
+    penalty_table(pd.read_csv(RESULTS / "34_tuning_checks/fixed_lambda.csv"),
+                  pd.read_csv(RESULTS / "34_tuning_checks/country_weights.csv"))
+    print("wrote the RQ3 target, stack weight and penalty tables in", OUT)
 
 
 if __name__ == "__main__":

@@ -20,8 +20,12 @@ def test_the_lock():
     df = data.load_fields()
     assert set(df.fold) == {1, 2, 3, 4}                      # fold 0 is not there
     assert df.yield_t_ha.notna().all()
-    locked = data.query("select count(*) as n from folds where locked or fold = 0").n[0]
-    assert locked == 10_584 and len(df) == 25_648            # the counts of the paper
+    frozen = data.fold_manifest()
+    sealed = set(frozen.loc[frozen.fold.eq(0), "field_season_id"])
+    assert len(sealed) == 4_509 and len(df) == 31_723
+    assert set(df.field_season_id) == set(frozen.field_season_id) - sealed
+    assert df.set_index("field_season_id").fold.equals(
+        frozen.loc[frozen.fold.ne(0)].set_index("field_season_id").fold)
 
 
 def test_no_training_field_within_2_km_of_a_test_field():

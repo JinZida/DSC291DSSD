@@ -1,4 +1,4 @@
-"""Boundary checks for RQ3 label construction and the country tuning sensitivity."""
+"""Boundary checks for RQ3 label construction and nested spatial tuning."""
 import importlib.util
 
 import numpy as np
@@ -94,25 +94,13 @@ def test_non_ridge_models_receive_the_same_fitting_target(monkeypatch):
     np.testing.assert_array_equal(y, [1, 4, 50])
 
 
-def test_country_penalty_split_excludes_cross_border_neighbors_and_keeps_auxiliaries():
-    rq3 = module("31_targets")
-    df = pd.DataFrame({"country_iso3": ["KEN", "TZA", "TZA", "UGA", "BDI", "MWI"],
-                       "latitude": [0.] * 6, "longitude": [0., 0.001, 1., 2., 3., 4.]})
-    train = np.arange(5)  # MWI is the outer test
-    folds = rq3.country_penalty_folds(df, train)
-    assert [list(v) for _, v in folds] == [[0], [1, 2]]
-    assert [list(t) for t, _ in folds] == [[2, 3, 4], [3, 4]]
-
-
-def test_country_tuning_at_both_depths_with_spatial_weight_predictions(monkeypatch):
+def test_spatial_tuning_at_both_depths_uses_only_source_fields(monkeypatch):
     rq3 = module("31_targets")
     df = pd.DataFrame([
         {"country_iso3": c, "data_set": c, "cell": f"{c}_{k}", "fold": k,
          "latitude": 0., "longitude": n + k * .01}
         for n, c in enumerate(rq3.HELD + ["UGA", "BDI"]) for k in range(1, 5) for _ in range(3)
     ])
-    for k in splits.OPEN_FOLDS:
-        df[f"gap_{k}"] = False
     rng = np.random.default_rng(23)
     y = rng.normal(size=len(df))
     X = {"A1": rng.normal(size=(len(df), 2))}
@@ -123,12 +111,12 @@ def test_country_tuning_at_both_depths_with_spatial_weight_predictions(monkeypat
 
     def inspect(x, labels, a, b, inner, **kw):
         assert set(df.country_iso3.iloc[a]) == set(df.country_iso3) - {"KEN"}
-        assert len(inner) == 5
+        assert len(inner) == df.fold.iloc[a].nunique()
         for t, v in inner:
             assert set(t) <= set(a) and set(v) <= set(a)
-            assert set(df.country_iso3.iloc[t]).isdisjoint(df.country_iso3.iloc[v])
+            assert set(df.fold.iloc[t]).isdisjoint(df.fold.iloc[v])
             assert {"BDI", "UGA"} <= set(df.country_iso3.iloc[t])
-        assert {df.country_iso3.iloc[v[0]] for _, v in inner} == set(rq3.HELD) - {"KEN"}
+        np.testing.assert_array_equal(np.sort(np.concatenate([v for _, v in inner])), np.sort(a))
         if not np.array_equal(b, test):
             assert set(df.fold.iloc[a]).isdisjoint(df.fold.iloc[b])
             held.extend(b)
@@ -137,7 +125,7 @@ def test_country_tuning_at_both_depths_with_spatial_weight_predictions(monkeypat
     monkeypatch.setattr(models, "ridge", inspect)
     def fit():
         log = []
-        preds, weights = rq3.fit_all(df, y, X, X, {}, train, test, rq3.country_penalty_folds, log)
+        preds, weights = rq3.fit_all(df, y, X, X, {}, train, test, log=log)
         return np.column_stack(list(preds.values())), weights, log
 
     before = fit()
@@ -160,17 +148,48 @@ def test_one_sided_centred_response_is_rebuilt_after_an_inner_gap(monkeypatch):
             calls.append(labels.copy())
         return original(x, labels, v, alphas)
     monkeypatch.setattr(models, "ridge_predict", inspect)
-    rq3.fit_arms(df, y, X, X, np.arange(6), np.array([6]),
-                 lambda d, t: [(np.array([0, 1]), np.array([3, 4, 5]))])
+    monkeypatch.setattr(splits, "inner_folds", lambda d, t: [(np.array([0, 1]), np.array([3, 4, 5]))])
+    rq3.fit_arms(df, y, X, X, np.arange(6), np.array([6]))
     np.testing.assert_array_equal(calls, [[-2., 2.], [1., 5.]])
 
 
-def test_country_rule_routes_results_separately(monkeypatch):
-    monkeypatch.setenv("CROPYIELD_COUNTRY_INNER", "country")
-    first, next_piece = module("31_targets"), module("33_why_centring")
-    assert first.OUT.as_posix() == "results/31_targets/country_inner"
-    assert next_piece.PRED31 == first.OUT / "predictions.parquet"
-    assert next_piece.OUT.as_posix() == "results/33_why_centring/country_inner"
-    monkeypatch.setenv("CROPYIELD_COUNTRY_INNER", "typo")
+@pytest.mark.parametrize("rule", ["country", "typo"])
+def test_retired_validation_override_cannot_silently_change_folds(monkeypatch, rule):
+    monkeypatch.setenv("CROPYIELD_COUNTRY_INNER", rule)
     with pytest.raises(ValueError, match="CROPYIELD_COUNTRY_INNER"):
         module("31_targets")
+
+
+def test_country_classifier_uses_the_same_development_folds_for_both_inputs(monkeypatch):
+    why = module("33_why_centring")
+    df = pd.DataFrame([(country, k) for country in ["A", "B"] for k in splits.OPEN_FOLDS for _ in range(2)],
+                      columns=["country_iso3", "fold"])
+    x = np.column_stack([np.arange(len(df)), (df.country_iso3 == "B").astype(float)])
+    original = models.prepare
+    tested = []
+
+    def inspect(a, b):
+        train, test = a[:, 0].astype(int), b[:, 0].astype(int)
+        assert set(df.fold.iloc[train]).isdisjoint(df.fold.iloc[test])
+        assert df.fold.iloc[test].nunique() == 1
+        tested.extend(test)
+        return original(a, b)
+
+    monkeypatch.setattr(models, "prepare", inspect)
+    result = why.place_classifier(x, x, df)
+    np.testing.assert_array_equal(np.sort(tested), np.repeat(np.arange(len(df)), 2))
+    assert len(result) == 2 and (result.chance == 0.5).all()
+
+
+def test_equal_survey_average_retains_undefined_draws():
+    scores = module("32_transfer_split").pooled([np.array([0.2, 0.4, 0.5]), np.array([np.nan, np.nan, 0.3])])
+    assert np.isnan(scores["mean"])
+    np.testing.assert_allclose([scores["low"], scores["high"]], 0.4)
+
+
+def test_one_sided_comparison_rejects_mismatched_field_outcomes():
+    why = module("33_why_centring")
+    table = pd.DataFrame({"arm": why.ARMS, "field_season_id": 1, "setting": "country", "y": [1, 1, 1, 1, 2],
+                          "p": 0., "village": "v", "cell": "c", "data_set": why.data.SCORED[0]})
+    with pytest.raises(ValueError, match="Unmatched field outcomes"):
+        why.rank_tables(table)

@@ -38,11 +38,15 @@ ONE TRAINING RUN on the train rows:
        setting and the number of epochs (early stop); the final runs then train that many epochs.
 """
 import functools
+import hashlib
 import importlib.util
+import json
 import os
 from collections import OrderedDict
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 import torch
 from torch import nn
 
@@ -298,10 +302,12 @@ def head_start(ds, train, usable, mean, sd):
     """The head that a run starts from: the Ridge of z on the frozen vectors of the train fields with a
     month (`usable`). The penalty is chosen on the inner folds of the train rows. Gives (weights, bias,
     centre): the head gives weights @ (vector - centre) + bias."""
+    available = np.unique(ds["df"].fold.to_numpy()[train])
+    if not np.isin(available, splits.OPEN_FOLDS).all():
+        raise ValueError("The Presto head can only fit development folds 1–4")
     X, z = ds["vectors"][usable], (ds["y"][usable] - mean) / sd
-    folds = splits.inner_folds(ds["df"], train)
-    if len(folds) < 2 or min(len(inner_train) for inner_train, _ in folds) == 0:
-        folds = []                                              # the rows lie in one fold only
+    # At the deepest level the rows lie in one fold only; the existing GCV rule uses those rows alone.
+    folds = splits.inner_folds(ds["df"], train) if len(available) >= 2 else []
     at = {row: number for number, row in enumerate(usable)}     # row of df -> row of X
     folds = [(np.array([at[row] for row in inner_train if row in at], dtype=int),
               np.array([at[row] for row in inner_val if row in at], dtype=int)) for inner_train, inner_val in folds]
@@ -347,7 +353,15 @@ def train_network(ds, train, setting, seed, epochs, val=None):
     rng = np.random.default_rng(seed)
     usable = train[ds["count"][train] > 0]                      # a field with no month is never shown
     if len(usable) >= 2:
-        model.set_head(*head_start(ds, train, usable, mean, sd))
+        starts = ds.get("head_cache")
+        if starts is None:
+            start = head_start(ds, train, usable, mean, sd)
+        else:
+            key = train.tobytes()
+            if key not in starts:
+                starts[key] = head_start(ds, train, usable, mean, sd)
+            start = starts[key]
+        model.set_head(*start)
     curve = [validation(model, ds, val, mean, sd, 0, np.nan)] if val is not None else []
     for epoch in range(1, epochs + 1):
         model.train()                                           # dropout on
@@ -381,14 +395,60 @@ def train_and_predict(ds, train, test, setting, epochs, seed):
     return predict(model, ds, test, mean, sd)
 
 
+def checkpoint_directory(root, df, pictures, fold_sha):
+    """Bind reusable fits to this survey's ordered rows, labels, pictures, spatial folds and training code."""
+    digest = hashlib.sha256(fold_sha.encode())
+    columns = ["field_season_id", "fold", "yield_t_ha", *[c for c in df if c.startswith("gap_")]]
+    for frame in [df[columns], pictures.reindex(df.field_season_id)]:
+        digest.update(pd.util.hash_pandas_object(frame, index=False).to_numpy(dtype="<u8").tobytes())
+    for path in [__file__, PRESTO_CODE, PRESTO_WEIGHTS, splits.__file__]:
+        with open(path, "rb") as file:
+            digest.update(hashlib.file_digest(file, "sha256").digest())
+    digest.update(json.dumps([BANDS, GRID, SEEDS, EPOCHS, ALPHAS.tolist(), torch.__version__, np.__version__,
+                              torch.version.cuda, str(DEVICE)], sort_keys=True).encode())
+    directory = Path(root) / str(df.data_set.iloc[0]) / digest.hexdigest()
+    if os.name == "nt":
+        location = str(directory.resolve())
+        if not location.startswith("\\\\?\\"):
+            location = "UNC" + location[1:] if location.startswith("\\\\") else location
+            directory = Path("\\\\?\\" + location)
+    return directory
+
+
+def saved_fit(ds, memo, name, seed, epochs, train, evaluated, kind, compute):
+    """Reuse one complete numerical fit, optionally checkpointing each curve or prediction across restarts."""
+    rows = hashlib.sha256(len(train).to_bytes(8, "little"))
+    rows.update(np.asarray(train, dtype="<i8").tobytes())
+    rows.update(np.asarray(evaluated, dtype="<i8").tobytes())
+    key = f"{kind}_{name}_{seed}_{epochs}_{rows.hexdigest()}"
+    if key in memo:
+        return memo[key]
+    directory = ds.get("checkpoint_dir")
+    path = directory / f"{key}.jsonl" if directory is not None else None
+    if path is not None and path.is_file():
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if kind == "predict":
+            value = np.asarray(value, dtype=float)
+    else:
+        value = compute()
+        if path is not None:
+            directory.mkdir(parents=True, exist_ok=True)
+            # A partial write can never look like a completed fit after a restart.
+            temporary = path.with_suffix(f".{os.getpid()}.tmp.jsonl")
+            temporary.write_text(json.dumps(value.tolist() if kind == "predict" else value), encoding="utf-8")
+            temporary.replace(path)
+            if len(memo) % 12 == 0:
+                print(f"    {ds['df'].data_set.iloc[0]} {directory.name}: {len(memo) + 1} fits available", flush=True)
+    memo[key] = value
+    return value
+
+
 # ---------------------------------------------------------------- choose the setting and the epochs
 
 def curve(ds, train, val, name, seed, memo):
     """The 41 lines of the curve of one setting (epochs 0 ... 40). The same run is made only once."""
-    key = (name, seed, train.tobytes(), val.tobytes())
-    if key not in memo:
-        memo[key] = train_network(ds, train, GRID[name], seed, EPOCHS, val)[3]
-    return memo[key]
+    return saved_fit(ds, memo, name, seed, EPOCHS, train, val, "curve",
+                     lambda: train_network(ds, train, GRID[name], seed, EPOCHS, val)[3])
 
 
 def choose(curves):
@@ -418,7 +478,8 @@ def fit(ds, train, test, names, seeds, memo):
             lines += [{"inner_fold": number, "config": name, "seed": seeds[0], "n_train": len(inner_train),
                        "n_val": len(inner_val), **line} for line in found]
     name, epochs, error, table = choose(curves)
-    each = {seed: train_and_predict(ds, train, test, GRID[name], epochs, seed) for seed in seeds}
+    each = {seed: saved_fit(ds, memo, name, seed, epochs, train, test, "predict",
+                            lambda: train_and_predict(ds, train, test, GRID[name], epochs, seed)) for seed in seeds}
     choice = {"config": name, "epochs": epochs, "val_mse": error, "n_fit": len(train), "n_predicted": len(test),
               "best_per_config": table}
     return np.mean(list(each.values()), axis=0), each, choice, lines

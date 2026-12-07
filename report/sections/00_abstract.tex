@@ -1,20 +1,23 @@
 \begin{abstract}
-Satellite models of smallholder maize yield are usually judged by one $R^2$. We ask what such a score contains,
-and which part of it survives a move to a country that has no yield labels. We use 24,620 crop-cut field-seasons
-from nine surveys in six sub-Saharan countries, monthly Sentinel-2 reflectance and seven frozen
-representations. Within each survey we evaluate predictions on spatial folds with a 2\,km buffer
-and decompose $R^2$ exactly into between- and within-village contributions. Satellite data raise the
-median $R^2$ from 0.19 (place and year alone) to 0.28. Simple spectral features supply more than
-four fifths of the reduction in error. Frozen embeddings supply the rest, with no clear gain from
-fine-tuning. Four fifths of the skill lies between villages. We then predict the same fields using
-only training yields from other countries. For a stack of eight ridge models trained on yield in
-t/ha, the mean rank correlation of village-season means falls from 0.56 to 0.40, and that of field
-deviations from 0.28 to 0.23. A ridge identity shows how differences between village means can
-affect the ordering of neighbours. Centring the inputs and yields by village-season raises the
-transferred correlation of deviations from 0.232 to 0.288 (paired gain 0.056, 95\,\% interval
-0.039 to 0.075). In a retrospective exercise, visiting the lowest-ranked fifth of each village's
-surveyed fields would reach 31.2\,\% of its lowest-yielding fifth on average across surveys.
-Random visits would reach 20.1\,\% and the stack trained on t/ha would reach 30.7\,\%. The
-increment from centring at this quota is uncertain ($+0.5$ percentage points, $-2.0$ to $+2.8$).
-All comparisons are exploratory and use development folds.
+A field-level yield score reflects how well a model identifies productive villages and ranks
+fields within each village. We study \StudyNumber{scored} crop-cut field-seasons from nine surveys
+in six African countries, using Sentinel-2 imagery and seven frozen representations. A single
+all-year spatial assignment keeps connected locations together. Four folds support development
+and one fold is sealed for this analysis.
+\ifdefined\FrozenResults The local model comparison in this edition ends at the frozen-embedding rung.\fi{}
+Adding satellite data to place and year changes the
+median $R^2$ from \StudyNumber{yearR} to \StudyNumber{topR}. The between-village component
+accounts for \StudyNumber{betweenShare}\,\% of the top stack's mean $R^2$.
+Holding out each scored country, we compare three procedures on the same destination fields.
+The tonnes-trained stack's rank correlation of village means falls from
+\StudyNumber{homeBetween} locally to \StudyNumber{abroadBetween} abroad. Centring the satellite
+inputs and training yields by village-season raises the transferred rank of field deviations
+from \StudyNumber{abroadT} to \StudyNumber{abroadC},
+a paired change of \StudyNumber{abroadGain} with a 95\,\% village-bootstrap interval.
+At a visit quota of one fifth per village-season, the centred list would identify
+\StudyNumber{recC}\,\% of the weakest fifth on average across the nine surveys, compared with
+\StudyNumber{recChance}\,\% for random visits and \StudyNumber{recT}\,\% for the
+tonnes-based list. The paired interval for the change over tonnes includes zero
+(\StudyNumber{visitTargetGain} percentage points). Centring improved the overall ordering.
+Its additional benefit for selecting the lowest-yielding fields at this quota remains uncertain.
 \end{abstract}

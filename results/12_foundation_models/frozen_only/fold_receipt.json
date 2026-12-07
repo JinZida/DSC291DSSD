@@ -1,0 +1,59 @@
+{
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "groups": {
+    "ladder": {
+      "rungs": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "inputs": {
+        "results/11_first_ladder/predictions.parquet": "8cab7d5137bbfe70fe43c35ab8fba799eaf24a431e040b39a0abaa281be554af",
+        "results/12_foundation_models/predictions.parquet": "41a64cb259767d4cbea35629b56f77288f76fdb056c45848bbfaf468047c4571",
+        "results/11_first_ladder/metrics.csv": "341af2ac9258bee1a774a85f86d0d67409e065cc8f5249a61760d3a361a2b837",
+        "results/12_foundation_models/metrics.csv": "15234affc2846f0878bfaca2c98dd9e1d62dc9d6b2f67e4e2ffa0c03a15796d3"
+      },
+      "outputs": {
+        "14_ladder/metrics.csv": "4c543e323b61ad72f4058dfbb22464561eb1f5a9a4cfe22311f9ef94751f0898",
+        "14_ladder/steps.csv": "690a70606f2413a331307640cad5ea9a6bd82b0a81f8083be1a5e1fbf6780a40",
+        "14_ladder/pooled.csv": "edab56729527625eeacb451868ced5ab3d66254a77732ef170058853e6117acb"
+      }
+    },
+    "where": {
+      "rungs": [
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "inputs": {
+        "results/11_first_ladder/predictions.parquet": "8cab7d5137bbfe70fe43c35ab8fba799eaf24a431e040b39a0abaa281be554af",
+        "results/12_foundation_models/predictions.parquet": "41a64cb259767d4cbea35629b56f77288f76fdb056c45848bbfaf468047c4571"
+      },
+      "outputs": {
+        "22_where/pooled.csv": "c124e92c392b8c913776e3f4076aeeb593b09c145fa818695b4fd614f3225c79",
+        "22_where/pooled_steps.csv": "86faff7f819527078aac04b88ff933b794f657528312a3faa9b93fe3d31f46d6",
+        "22_where/between_minus_inside.csv": "6d3ea0bf1197e0c509155138999ac52305933ab12d30c82247fd60f3208ef4e4",
+        "22_where/ceiling.csv": "86c79f6ac2bc52f991ccce64e79757e504515e3a9c32d46774d04afe6b154336",
+        "22_where/same_pictures.csv": "34618799fb79cbc3b61260ac9582e353bebf0350111aecfa1cfcb43048c35e59",
+        "15_finetune_facts/agreement.csv": "db110f21e54c76be8313d07f0853bc6e8d4554b93245bb8c6b5e4405b91ac24c",
+        "15_finetune_facts/agreement_summary.csv": "72b9393ea6c70af1c3cd41535b2a32481d6734917a98149719ccf9391f026af4"
+      }
+    },
+    "wrong_year": {
+      "rungs": [],
+      "inputs": {
+        "results/21_why/predictions.parquet": "c17d8bde9e5f4031508be70ecde20f3236681719414603746b7eb84fe9d2882b",
+        "results/21_why/wrong_year_source.json": "97764a97a6207be19bb9886ed165f9a3382673d54eb6adbf28d51df7bba42df0",
+        "results/21_why/wrong_year.csv": "7ac227b14c9f8077be09501d8f71a6f8162eef1bedc5c77c96f599d4f0869144",
+        "results/21_why/pairs.csv": "ee99ce78c6170d22573e056145f30769489f262d7cc2a4715847e74a5474c04d"
+      },
+      "outputs": {
+        "22_where/wrong_year_pooled.csv": "ca21f816e652bbfead9ebf67cc13fcba0cc4797c5cc662050f58c972f021cdbd"
+      }
+    }
+  }
+}

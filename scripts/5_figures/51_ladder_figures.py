@@ -1,11 +1,11 @@
 """51  The charts of the step-up ladder (piece 14). No model is fitted.
 
-    51  the ladder                  (a) R2 of each rung per data set and the median; (b) what each rung adds: the
-                                    pooled RMSE change against the rung below, and of each combiner against the stack
+    51  the ladder                  paper: rung R2, spectral gain by survey, pooled increments and single members.
+                                    The talk version highlights the ladder and paired changes with numerical labels.
     51  members and weights         (a) R2 of every single member per data set; (b) the weights of the top stack
 
-Writes results/figures/51_ladder.png and 51_members_and_weights.png; with the word "paper" after the command the
-same charts go to results/figures/paper/ with no title and no note in the image.
+Writes 51_ladder.png and 51_members_and_weights.png. The four-panel ladder is exported to Overleaf
+as 56_rq1_results.png, retaining the contributor's asset name.
 Run from the repository folder:   python scripts/5_figures/51_ladder_figures.py [paper]
 """
 import importlib.util
@@ -14,6 +14,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from cropyield import author_figures
 from cropyield.finetune_results import require_same_run, run_directory
 
 
@@ -29,11 +30,11 @@ F, w, save, dot = W.F, W.w, W.save, W.dot
 BLUE, ORANGE, AQUA, GRAY, INK, MUTED, LIGHT = W.BLUE, W.ORANGE, W.AQUA, W.GRAY, W.INK, W.MUTED, W.LIGHT
 R = Path("results/14_ladder")
 STEPS = ["L0", "L1", "L2", "L3", "L4"]
-STEP_NAMES = ["place", "+ year", "+ spectral\nfeatures", "+ frozen\nfoundation\nmodels", "+ fine-tuned\nfoundation\nmodel"]
-ROW_NAMES = ["+ year", "+ spectral features", "+ frozen\nfoundation models", "+ fine-tuned\nfoundation model"]
+STEP_NAMES = ["place", "+ year", "+ spectral\nfeatures", "+ frozen\nrepresentations", "+ fine-tuned\nPresto"]
+ROW_NAMES = ["+ year", "+ spectral features", "+ frozen\nrepresentations", "+ fine-tuned Presto"]
 FAMILIES = [("place", GRAY, ["R1", "D"]), ("year", "#6b6a66", ["RG", "SY", "R1S"]),
             ("spectral features", BLUE, ["A1", "M", "G"]),
-            ("frozen foundation models", ORANGE, ["P", "GL", "GB", "OE", "AE", "TS", "MK"]),
+            ("frozen representations", ORANGE, ["P", "GL", "GB", "OE", "AE", "TS", "MK"]),
             ("fine-tuned", AQUA, ["PF"])]
 MEMBER_NAMES = {"R1": "10 nearest fields", "D": "district mean", "RG": "region mean", "SY": "season mean",
                 "R1S": "10 nearest, same season", "A1": "ridge, season indices", "M": "ridge, monthly bands",
@@ -50,17 +51,25 @@ def clear_counts(steps, a, b):
     return int((clear & (part.rmse_difference < 0)).sum()), int((clear & (part.rmse_difference > 0)).sum())
 
 
-def fig_ladder(metrics, steps, pooled):
-    r2 = metrics.pivot(index="data_set", columns="arm", values="r2").loc[F.ORDER, STEPS]
+def fig_ladder(metrics, steps, pooled, rungs=STEPS, side=None):
+    if W.PAPER:
+        side = pd.read_csv(R / "side_pooled.csv") if side is None else side
+        members = pd.read_csv(R.parent / "12_foundation_models/metrics.csv").query("run == 'new'")
+        members = pd.concat([members, metrics[metrics.arm == "PF"]], ignore_index=True)
+        fig = author_figures.rq1(metrics, steps, pooled, side, members, rungs, F.NAMES)
+        save(fig, "51_ladder.png", "", "")
+        return
+    r2 = metrics.pivot(index="data_set", columns="arm", values="r2").loc[F.ORDER, rungs]
+    top_rung = rungs[-1]
     fig, axes = plt.subplots(1, 2, figsize=(14.5, 5.0), gridspec_kw={"width_ratios": [1.2, 1.0], "wspace": 0.62})
 
     ax = axes[0]                                                    # (a) the ladder itself
-    x = np.arange(len(STEPS))
+    x = np.arange(len(rungs))
     for data_set, row in r2.iterrows():
         ax.plot(x, row.to_numpy(), color="#b9c6d8", lw=1.3, marker="o", ms=3.5, zorder=2)
-    labels_y = W.F.spread(r2["L4"].to_numpy(), 0.034)
+    labels_y = W.F.spread(r2[top_rung].to_numpy(), 0.034)
     for (data_set, row), ly in zip(r2.iterrows(), labels_y):
-        ax.plot([x[-1] + 0.04, x[-1] + 0.2], [row["L4"], ly], color="#b9c6d8", lw=0.7, zorder=1)
+        ax.plot([x[-1] + 0.04, x[-1] + 0.2], [row[top_rung], ly], color="#b9c6d8", lw=0.7, zorder=1)
         ax.text(x[-1] + 0.23, ly, F.NAMES[data_set], fontsize=7.5, color=MUTED, va="center")
     median = r2.median()
     ax.plot(x, median.to_numpy(), color=INK, lw=2.6, marker="o", ms=7, zorder=4, label=w("median of 9 data sets",
@@ -70,15 +79,16 @@ def fig_ladder(metrics, steps, pooled):
                 fontweight="bold", color=INK, zorder=5,
                 bbox=dict(facecolor="#fcfcfb", edgecolor="none", pad=1.0))
     ax.axhline(0, color=MUTED, lw=0.8)
-    ax.set_xticks(x, STEP_NAMES, fontsize=8)
-    ax.set_xlim(-0.3, len(STEPS) + 0.55)
+    ax.set_xticks(x, STEP_NAMES[:len(rungs)], fontsize=8)
+    ax.set_xlim(-0.3, len(rungs) + 0.55)
     ax.set_ylabel(w("R² on spatial folds", "out-of-sample R² (spatial folds)"))
     ax.set_title(w("the ladder", "(a) the ladder: each rung is a stack of all rungs below"), loc="left", fontsize=10.5)
     ax.legend(loc="upper left", frameon=False, fontsize=8.5)
 
     ax = axes[1]                                                    # (b) what each rung adds
-    rows = [(b, a, name) for a, b, name in zip(STEPS[:-1], STEPS[1:], ROW_NAMES)]
-    rows += [(c, "L4", name) for c, name in COMBINERS.items()]
+    rows = [(b, a, name) for a, b, name in zip(rungs[:-1], rungs[1:], ROW_NAMES)]
+    if top_rung == "L4":
+        rows += [(c, "L4", name) for c, name in COMBINERS.items()]
     for i, (a, b, name) in enumerate(rows):
         y0 = len(rows) - 1 - i - (0.6 if a in COMBINERS else 0.0)
         line = pooled[(pooled.a == a) & (pooled.b == b)].iloc[0]
@@ -95,10 +105,11 @@ def fig_ladder(metrics, steps, pooled):
             fontsize=7.5, color=MUTED, va="center")
     ax.text(1.60, top, w("clear gains /\nlosses (of 9)", "clear gain /\nloss (of 9)"),
             transform=ax.get_yaxis_transform(), fontsize=7.5, color=MUTED, ha="center", va="center")
-    split_y = len(rows) - 1 - 3 - 0.8
-    ax.axhline(split_y, color=LIGHT, lw=1)
-    ax.text(-0.03, split_y - 0.02, w("combiner against the weighted sum", "combiner, against the weighted sum:"),
-            transform=ax.get_yaxis_transform(), fontsize=7.5, color=MUTED, ha="right", va="top")
+    if top_rung == "L4":
+        split_y = len(rows) - 1 - 3 - 0.8
+        ax.axhline(split_y, color=LIGHT, lw=1)
+        ax.text(-0.03, split_y - 0.02, w("combiner against the weighted sum", "combiner, against the weighted sum:"),
+                transform=ax.get_yaxis_transform(), fontsize=7.5, color=MUTED, ha="right", va="top")
     ax.axvline(0, color=MUTED, lw=1)
     ax.set_yticks([])
     ax.set_ylim(-1.1, len(rows) - 0.1)
@@ -106,10 +117,10 @@ def fig_ladder(metrics, steps, pooled):
                     "pooled change in RMSE relative to the rung below (%)   ← better"))
     ax.set_title(w("what each rung adds", "(b) what each rung adds"), loc="left", fontsize=10.5)
     fig.subplots_adjust(right=0.78)
-    save(fig, "51_ladder.png", "RQ1  The step-up ladder: spectral features add, foundation models add little, fine-tuning adds nothing",
-         "Piece 14, village folds 1-4 with a 2 km gap. Left: R2 of the stack of each rung, one thin line per data set. Right: "
+    save(fig, "51_ladder.png", "What each model adds beyond place and year",
+         "Piece 14, four development folds of whole spatial clusters. Left: R2 of the stack of each rung, one thin line per data set. Right: "
          "mean relative RMSE change over the 9 data sets against the rung below (2,000 re-draws of villages); filled = "
-         "interval excludes 0. Combiners use the members of the top rung. † annual products with months after harvest.")
+         "interval excludes 0. Annual products can include months after harvest.")
 
 
 def fig_members(metrics, weights):
@@ -155,7 +166,7 @@ def fig_members(metrics, weights):
                  loc="left", fontsize=10.5)
     fig.colorbar(image, ax=ax, fraction=0.035, pad=0.02).ax.tick_params(labelsize=8)
     save(fig, "51_members_and_weights.png", "RQ1  The members on their own, and where the stack puts its weight",
-         "Piece 14. Left: each member's own R2 on buffered spatial folds. Right: non-negative weights of the stack of the top rung, "
+         "Piece 14. Left: each member's own R2 on held-out spatial clusters. Right: non-negative weights of the stack of the top rung, "
          "learned on inner-fold predictions; empty = weight below 0.005; a dash = the data set has no such member. "
          "† annual products with months after harvest.")
 

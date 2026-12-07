@@ -1,0 +1,24 @@
+{
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "rungs": [
+    "L0",
+    "L1",
+    "L2",
+    "L3"
+  ],
+  "inputs": {
+    "results/11_first_ladder/predictions.parquet": "8cab7d5137bbfe70fe43c35ab8fba799eaf24a431e040b39a0abaa281be554af",
+    "results/12_foundation_models/predictions.parquet": "41a64cb259767d4cbea35629b56f77288f76fdb056c45848bbfaf468047c4571"
+  },
+  "outputs": {
+    "22_where/pooled.csv": "c124e92c392b8c913776e3f4076aeeb593b09c145fa818695b4fd614f3225c79",
+    "22_where/pooled_steps.csv": "86faff7f819527078aac04b88ff933b794f657528312a3faa9b93fe3d31f46d6",
+    "22_where/between_minus_inside.csv": "6d3ea0bf1197e0c509155138999ac52305933ab12d30c82247fd60f3208ef4e4",
+    "22_where/ceiling.csv": "86c79f6ac2bc52f991ccce64e79757e504515e3a9c32d46774d04afe6b154336",
+    "22_where/same_pictures.csv": "34618799fb79cbc3b61260ac9582e353bebf0350111aecfa1cfcb43048c35e59",
+    "15_finetune_facts/agreement.csv": "db110f21e54c76be8313d07f0853bc6e8d4554b93245bb8c6b5e4405b91ac24c",
+    "15_finetune_facts/agreement_summary.csv": "72b9393ea6c70af1c3cd41535b2a32481d6734917a98149719ccf9391f026af4"
+  }
+}

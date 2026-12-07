@@ -79,10 +79,12 @@ def test_sensitivity_visit_columns_share_main_tie_and_quota_rule():
     np.testing.assert_allclose(result["chance"], 1/7)
 
 
-def test_the_same_field_must_have_the_same_crop_cut_in_all_lists(tmp_path):
+def test_the_same_field_must_have_the_same_crop_cut_in_all_lists(tmp_path, monkeypatch):
     visits = load_script("scripts/4_rq4_use/41_visit_lists.py")
-    fields = pd.DataFrame({"run": "new", "data_set": "sample", "cell": "c", "village": "v",
+    fields = pd.DataFrame({"run": "new", "data_set": "kenya_oaf", "cell": "c", "village": "v",
                            "field_season_id": np.arange(5), "y": np.arange(5), "p": np.arange(5)})
+    meta = fields[["field_season_id", "data_set"]].assign(fold=1)
+    monkeypatch.setattr(visits.transfer.data, "field_metadata", lambda: meta)
     pred = pd.concat([fields.assign(arm=a, setting=s) for a,s in [("S","country"),("Sc","country"),("Sc","village")]],
                      ignore_index=True)
     path = tmp_path / "pred.parquet"
@@ -174,7 +176,7 @@ def test_three_targets_plots_the_score_and_interval_for_every_head_and_stack(mon
                 [segment] = actual[2 * j].get_segments()
                 np.testing.assert_allclose(segment[:, 0], [row.low, row.high])
                 np.testing.assert_allclose(actual[2 * j + 1].get_offsets()[0, 0], row.mean)
-        assert "Buffered" in fig.axes[0].get_title(loc="left")
+        assert "Spatial clusters" in fig.axes[0].get_title(loc="left")
         assert "Held-out country" in fig.axes[1].get_title(loc="left")
         assert fig.axes[0].get_xlim() == fig.axes[1].get_xlim()
         fig.canvas.draw()
@@ -206,8 +208,9 @@ def test_tuning_figure_keeps_absolute_scores_and_complete_penalty_paths():
         return dict(data_set="pooled", value=value, low=value-0.01, high=value+0.01, **labels)
 
     metrics = ["rank_inside", "recall"]
-    protocols = pd.DataFrame([row(value, protocol=key, metric=metric, arm=arm)
-                              for key in ["spatial", "original", "felix", "country_weights"]
+    protocols = pd.DataFrame([row(value + (0.01 if key == "country_weights" and arm == "C" else 0.),
+                                  protocol=key, metric=metric, arm=arm)
+                              for key in ["spatial", "original", "country_weights"]
                               for metric in metrics for arm, value in [("T", 0.215), ("C", 0.305), ("C-T", 0.09)]])
     alphas = np.logspace(-3, 5, 17)
     grid = pd.DataFrame([row(delta, weight_rule=rule, alpha=alpha, metric=metric, arm="C-T")
@@ -217,26 +220,16 @@ def test_tuning_figure_keeps_absolute_scores_and_complete_penalty_paths():
     try:
         table, ranks, recall = f.axes
         text = {a.get_text() for a in table.texts}
-        assert {"0.215", "0.305", "21.5", "30.5"} <= text
-        for axis, expected in [(ranks, [-0.01, 0.03]), (recall, [-1, 3])]:
-            for line, gain in zip(axis.lines[:2], expected):
-                np.testing.assert_array_equal(line.get_xdata(), alphas)
-                np.testing.assert_allclose(line.get_ydata(), gain)
+        assert {"0.215", "0.305", "21.5", "30.5", "Weights from country holdouts", "0.315", "31.5"} <= text
+        for axis, expected in [(ranks, -0.01), (recall, -1)]:
+            line = axis.lines[0]
+            np.testing.assert_array_equal(line.get_xdata(), alphas)
+            np.testing.assert_allclose(line.get_ydata(), expected)
+            assert len(axis.collections) == 1   # one confidence band for the one spatial weight rule
     finally:
         m.plt.close(f)
     with pytest.raises(ValueError, match="Incomplete"):
         m.tuning_figure(grid.iloc[1:], protocols)
-    base = protocols[protocols.protocol == "spatial"].drop(columns="protocol")
-    clusters = pd.concat([base.assign(setting="abroad"), base.assign(setting="local", value=0.123),
-                          base.assign(data_set="s1", setting="abroad", value=0.333)])
-    new = m.include_clusters(protocols, clusters)
-    assert len(new[new.protocol == "clusters"]) == len(base)
-    f = m.tuning_figure(grid, new)
-    try:
-        text = {a.get_text() for a in f.axes[0].texts}
-        assert "Five spatial cluster folds" in text and "0.123" not in text and "0.333" not in text
-    finally:
-        m.plt.close(f)
 
 
 def test_table_separates_the_three_rank_scores_from_paired_contrasts(tmp_path, monkeypatch):

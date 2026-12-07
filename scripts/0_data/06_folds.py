@@ -1,56 +1,27 @@
-"""06  The folds: which fields train and which fields test in each split, and how far apart they are.
+"""06  Audit the one frozen spatial partition and its history using metadata only.
 
-Each model of the paper is scored on fields that it did not see. So we measure the km to its training fields.
-This piece fits no model and uses no yield. It works on the open fields (folds 1 to 4).
-
-The four splits (see src/cropyield/splits.py):
-    village   test = the fields of one frozen village fold k (1-4); train = the other folds minus the 2 km gap
-    region    test = the fields of one region fold r (0-4); train = the other fields, minus each field
-              within 2 km of a test field of the same country
-    random    test = a random fifth of each data set; no gap (a diagnostic: too easy on purpose)
-    country   test = all fields of one country; train = the fields of all other countries
-
-Here the region split runs on all open fields together. So a test field of another data set in the
-same country also makes a 2 km gap. Old piece 05 (in old/) fitted the region split per data set, so its training rows
-can differ. The km table comes from here, as in the old code (do not change it to one data set at a
-time: that changes the km numbers of the paper).
-
-Steps:
-    1. for each split and fold: the role of each open field (test, train, or out = in the gap)
-    2. for each test field: the km to the nearest training field -> the median km per data set and split
-    3. the inner folds inside each training set (they choose the Ridge penalty and the stack weights):
-       an inner test field must never have an inner training field within 2 km
-    4. "places" = chains of fields with gaps up to 2 km, over all years: why a place cannot be a fold
-
-Writes results/06_folds/: folds.parquet (step 1), split_audit.csv (step 2; old piece 05 read its
-median_km_to_train), inner_audit.csv (step 3), places.csv (step 4)
-Run from the repository folder (C:/Dev/DSC291DSSD), with PYTHONPATH=src (or: python run_all.py 06):
-    python scripts/0_data/06_folds.py      (about 15 seconds)
+Local and nested validation rotate whole Zida groups across development folds 1–4.
+Country transfer withholds all development fields in one target country. The sealed
+fields enter only the geometry and historical membership audit. No yields are read.
 """
+import hashlib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from cropyield import data, splits
-from cropyield.splits import spatial_components as chains
 
 OUT = Path("results/06_folds")
 
 
 def all_splits(df):
-    """Every fold of the four splits, as (split, fold, train rows, test rows)."""
+    """Each spatial development fold and each scored target country, as (split, fold, train rows, test rows)."""
     folds = []
     for k in splits.OPEN_FOLDS:
         train, test = splits.village_split(df, k)
         folds.append(("village", k, train, test))
-    for r in range(5):
-        train, test = splits.region_split(df, r)          # on all open fields together (see the top)
-        folds.append(("region", r, train, test))
-    for j in range(5):
-        train, test = splits.random_split(df, j)
-        folds.append(("random", j, train, test))
-    for country in sorted(df.country_iso3.unique()):
+    for country in sorted(df.loc[df.data_set.isin(data.SCORED), "country_iso3"].unique()):
         train, test = splits.country_split(df, country)
         folds.append(("country", country, train, test))
     return folds
@@ -59,11 +30,12 @@ def all_splits(df):
 # ---------------------------------------------------------------- step 1: the role of each field
 
 def roles(df, folds):
-    """One row per open field and fold: its role is test, train or out (out = in the 2 km gap)."""
+    """Every development field has exactly one role in each spatial or country holdout."""
     tables = []
     for split, fold, train, test in folds:
-        role = np.full(len(df), "out", dtype=object)
-        role[train] = "train"
+        if not np.array_equal(np.sort(np.r_[train, test]), np.arange(len(df))):
+            raise ValueError(f"{split} {fold} does not partition the development fields")
+        role = np.full(len(df), "train", dtype=object)
         role[test] = "test"
         tables.append(pd.DataFrame({"field_season_id": df.field_season_id, "data_set": df.data_set,
                                     "split_type": split, "split_fold": str(fold), "role": role}))
@@ -110,39 +82,35 @@ def split_audit(km_table):
     """One line per data set and split: how far are the test fields from the training fields?"""
     lines = []
     for (split, data_set), part in km_table.groupby(["split_type", "data_set"], sort=False):
-        # Three distances. The 2 km rule holds per country: so min_km_to_train and share_within_2km use the
-        # same country. The km of the paper is to the training fields of the same data set. In the
-        # country split no field of its own data set trains: there it is the km to any training field.
+        # The separation check covers all countries. The local median describes the within-survey
+        # fit. A country holdout uses the distance to the nearest available field in any source country.
         km = part.km_any if split == "country" else part.km_same_data_set
         km = km[np.isfinite(km)]
         # train_rows_mean: the training fields of this data set, one number per fold, then the mean over the folds
         lines.append({"data_set": data_set, "split": split, "test_rows": len(part),
                       "test_folds_with_rows": part.split_fold.nunique(),
                       "train_rows_mean": part.groupby("split_fold").train_rows_same_data_set.first().mean(),
-                      "min_km_to_train": part.km_same_country.min(),
-                      "share_within_2km": (part.km_same_country < splits.GAP_KM).mean(),
+                      "min_km_to_train": part.km_any.min(),
+                      "share_within_2km": (part.km_any <= splits.GAP_KM).mean(),
                       "median_km_to_train": np.median(km) if len(km) else np.nan})
     return pd.DataFrame(lines)
 
 
 # ---------------------------------------------------------------- step 3: the inner folds
 
-def share_within_2km(points, country, inner):
-    """The share of inner test rows that have an inner training row of the same country within 2 km."""
+def share_within_2km(points, inner):
+    """Share of inner validation fields within 2 km of any fitting field, including across borders."""
     close, total = 0, 0
     for inner_train, inner_test in inner:
-        for name in np.unique(country[inner_test]):
-            here_test = inner_test[country[inner_test] == name]
-            here_train = inner_train[country[inner_train] == name]
-            close += splits.near(points[here_test], points[here_train], splits.GAP_KM).sum()
+        close += (km_to_nearest(points[inner_test], points[inner_train]) <= splits.GAP_KM).sum()
         total += len(inner_test)
     return close / total
 
 
 def inner_audit(df, folds):
     """One line per split, fold and data set (country split: all training rows together).
-    The column names keep the prefix new_ of the old file (new = the frozen folds with their gaps)."""
-    points, country, data_set = splits.xyz(df), df.country_iso3.to_numpy(), df.data_set.to_numpy()
+    The new_ column prefix is retained for readers of the audit table."""
+    points, data_set = splits.xyz(df), df.data_set.to_numpy()
     lines = []
     for split, fold, train, test in folds:
         if split == "country":
@@ -155,7 +123,7 @@ def inner_audit(df, folds):
             inner = splits.inner_folds(df, rows)
             lines.append({"split": split, "split_fold": str(fold), "data_set": group, "train_rows": len(rows),
                           "new_inner_folds": len(inner),
-                          "new_share_within_2km": share_within_2km(points, country, inner),
+                          "new_share_within_2km": share_within_2km(points, inner),
                           "new_inner_fit_share": np.mean([len(fit) for fit, _ in inner]) / len(rows),
                           "largest_inner_fold_share": max(len(held) for _, held in inner) / len(rows)})
     return pd.DataFrame(lines)
@@ -163,23 +131,9 @@ def inner_audit(df, folds):
 
 # ---------------------------------------------------------------- step 4: places
 
-def positions_of_kept_fields():
-    """Every kept field-season, the locked ones too: data set, village, fold, lock and position. No yield."""
-    df = data.query("""
-        select f.field_season_id, f.data_set, f.country_iso3, f.village, f.fold, f.locked, l.latitude, l.longitude
-        from folds f join labels l using (field_season_id)
-        order by f.field_season_id
-    """)
-    df["open"] = ~df.locked & df.fold.isin(splits.OPEN_FOLDS)
-    return df
-
-
 def places(kept):
-    """A place = a chain in one country, over all years and data sets (locked fields count with their
-    position only). One line per data set: how big are its places?"""
-    place = np.empty(len(kept), dtype=object)
-    for country, rows in kept.groupby("country_iso3").indices.items():
-        place[rows] = [f"{country}_p{label}" for label in chains(splits.xyz(kept.iloc[rows]))]
+    """Size of intact all-year spatial groups in each survey's development fields."""
+    place = kept.spatial_cluster
     lines = []
     for data_set, part in kept.assign(place=place)[kept.open].groupby("data_set", sort=False):
         size = part.groupby("place").size()
@@ -189,17 +143,74 @@ def places(kept):
     return pd.DataFrame(lines)
 
 
+def holdout_history(manifest):
+    """Trace exposure by ID using the archived release's exact development prediction membership.
+
+    The saved local and country prediction files have identical field IDs. Their ID-only
+    checksum below binds this audit to the released 24,620 scored development fields.
+    No predictions, measurements or outcomes are needed to reproduce these flags.
+    """
+    previous = data._read("""
+        select f.field_season_id, f.locked as historical_lock, f.old_row, f.old_fold,
+               l.legacy_cohort, f.data_set
+        from folds f join labels l using (field_season_id)
+        order by f.field_season_id
+    """)
+    history = manifest[["field_season_id", "fold", "spatial_cluster"]].merge(
+        previous, on="field_season_id", validate="one_to_one")
+    if len(history) != len(manifest):
+        raise ValueError("Missing historical membership for a retained field")
+    history["prior_development"] = ~history.historical_lock
+    history["prior_scored"] = history.prior_development & history.data_set.isin(data.SCORED)
+    recorded_ids = "\n".join(sorted(history.loc[history.prior_scored, "field_season_id"]))
+    if hashlib.sha256(recorded_ids.encode()).hexdigest() != "04e44934b33dd318222a37282741e1704e54c9df54fa8629595387bf15795a18":
+        raise ValueError("Historical field IDs disagree with the archived transfer predictions")
+    history = history.loc[history.fold == 0].copy()
+    history["sealed"] = True
+    history["prior_training_only"] = history.prior_development & ~history.prior_scored
+    history["historically_locked"] = history.historical_lock
+    history["legacy_linked"] = history.historical_lock & (history.old_row | history.legacy_cohort.notna())
+    history["no_identified_prior_use"] = history.historical_lock & ~history.legacy_linked
+    # A recorded prediction key is stronger evidence than membership in a legacy cohort.
+    witnesses = pd.read_csv(data.ROOT / "protocol/earlier_prediction_witnesses.csv")
+    sources = pd.read_csv(data.ROOT / "protocol/historical_prediction_sources.csv")
+    backed = witnesses.merge(sources[["historical_file", "match_key", "source_id_sha256"]],
+                             validate="many_to_one", how="inner")
+    if (len(backed) != len(witnesses) or not witnesses.field_season_id.is_unique or
+            not witnesses.field_season_id.isin(history.loc[history.legacy_linked, "field_season_id"]).all()):
+        raise ValueError("Invalid or unsupported historical prediction evidence")
+    history["earlier_prediction_confirmed"] = history.field_season_id.isin(witnesses.field_season_id)
+    history["legacy_cohort_evidence_only"] = history.legacy_linked & ~history.earlier_prediction_confirmed
+    categories = ["prior_scored", "prior_training_only", "legacy_linked", "no_identified_prior_use"]
+    if not history[categories].sum(axis=1).eq(1).all():
+        raise ValueError("Historical membership categories do not partition fold 0")
+    count_cols = ["sealed", "prior_development", "prior_scored", "prior_training_only",
+                  "historically_locked", "legacy_linked", "earlier_prediction_confirmed",
+                  "legacy_cohort_evidence_only", "no_identified_prior_use"]
+    counts = history.groupby("data_set")[count_cols].sum().astype(int).reset_index()
+    return history.sort_values("field_season_id"), counts
+
+
 if __name__ == "__main__":
-    df = data.load_fields()                    # the open fields, in the order of the field id
+    from cropyield import spatial_cluster_folds
+    manifest = spatial_cluster_folds.load_manifest()
+    if manifest.groupby("spatial_cluster").country_iso3.nunique().gt(1).any():
+        raise ValueError("Country transfer would split an all-year spatial component")
+    kept = manifest.assign(open=manifest.fold.between(1, 4))
+    df = kept.loc[kept.open].reset_index(drop=True)
+    history, counts = holdout_history(manifest)
     folds = all_splits(df)
 
     OUT.mkdir(parents=True, exist_ok=True)
+    counts.to_csv(OUT / "holdout_history.csv", index=False)
+    history.to_csv(OUT / "holdout_field_history.csv.gz", index=False, lineterminator="\n",
+                   compression={"method": "gzip", "mtime": 0})
     roles(df, folds).to_parquet(OUT / "folds.parquet", index=False)
     audit = split_audit(distances(df, folds))
     audit.to_csv(OUT / "split_audit.csv", index=False)
     inner = inner_audit(df, folds)
     inner.to_csv(OUT / "inner_audit.csv", index=False)
-    chain_table = places(positions_of_kept_fields())
+    chain_table = places(kept)
     chain_table.to_csv(OUT / "places.csv", index=False)
 
     print("median km from a test field to the nearest training field:")

@@ -19,7 +19,7 @@ TS is also missing for a few later fields.
 For each data set:
     1. a model counts when some field has its vector. AE and TS must also have a vector for
        95 % of the fields of 2017 and later.
-    2. the ladder of piece 11 (village folds 1 to 4, the 2 km gap, the inner folds), with one
+    2. the ladder of piece 11 (all-year spatial folds 1 to 4, the same fold IDs for tuning), with one
        more Ridge head for each model that counts, and three more stacks:
            S5+ = S1+ and P, GL, GB, MK     S6+ = S5+ and AE (the main stack)     S7+ = S6+ and OE, TS
 Then score the test rows of the 4 folds together, and test the stacks in pairs on the same fields.
@@ -29,7 +29,7 @@ paired_with_a_vector.csv compares S6+ and S1+ on fields with AE in surveys with 
 The same run with shuffled yields is the leak test. It flags a suspiciously high R2 or
 an inside-village rank far from zero.
 
-Reads the open data file (fields, folds, 2 km gaps, stored vectors) and the team pictures.
+Reads the development rows of the shared release, the fixed spatial folds, stored vectors and calendar-month pictures.
 Writes results/12_foundation_models/: predictions.parquet, coverage.csv, metrics.csv, paired.csv,
     pooled.csv, with_a_vector.csv, paired_with_a_vector.csv, shuffle_flags.csv
 Run from the repository folder:   python scripts/1_rq1_value/12_foundation_models.py      (about 50 minutes)
