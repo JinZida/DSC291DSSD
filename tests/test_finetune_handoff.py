@@ -171,7 +171,7 @@ def test_paper_requires_the_same_completed_run_for_every_derived_input(tmp_path)
         provenance.require_same_run(current, ladder)
 
 
-def test_checkpoints_are_specific_to_data_targets_train_and_evaluation_rows(tmp_path):
+def test_checkpoints_are_specific_to_data_targets_train_and_evaluation_rows(tmp_path, monkeypatch):
     pytest.importorskip("torch")
     import numpy as np
     from cropyield import finetune
@@ -179,10 +179,15 @@ def test_checkpoints_are_specific_to_data_targets_train_and_evaluation_rows(tmp_
     df = pd.DataFrame({"field_season_id": ["a", "b", "c"], "data_set": "survey", "fold": [1, 2, 3],
                        "yield_t_ha": [1., 2., 3.]})
     pictures = pd.DataFrame({"b02_m1": [.1, .2, .3]}, index=df.field_season_id)
+    weights = tmp_path / "pretrained.pt"
+    weights.write_bytes(b"first set of weights")
+    monkeypatch.setattr(finetune, "PRESTO_WEIGHTS", weights)
     directory = finetune.checkpoint_directory(tmp_path, df, pictures, "original")
     assert directory != finetune.checkpoint_directory(tmp_path, df, pictures + .01, "original")
     assert directory != finetune.checkpoint_directory(tmp_path, df.assign(yield_t_ha=12.), pictures, "original")
     assert directory != finetune.checkpoint_directory(tmp_path, df, pictures, "other spatial partition")
+    weights.write_bytes(b"second set of weights")
+    assert directory != finetune.checkpoint_directory(tmp_path, df, pictures, "original")
     ds = {"df": df, "checkpoint_dir": directory}
     made = []
 
