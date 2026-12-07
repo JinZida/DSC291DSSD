@@ -1,0 +1,72 @@
+{
+  "database_sha256": "17fe82d849c7afff71ff20152fff42b912458ffecc75dec1f54d2d67e6149fd9",
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "retained": 36232,
+  "sealed": 4509,
+  "development": 31723,
+  "scored_development": 30682,
+  "presto_run_sha256": "1861c6ca9a6254de1297600b6ff215b1e215989a647b5eef199cfdf57335f612",
+  "files": {
+    "11_first_ladder/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 792522,
+      "sha256": "8cab7d5137bbfe70fe43c35ab8fba799eaf24a431e040b39a0abaa281be554af"
+    },
+    "12_foundation_models/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 1398928,
+      "sha256": "41a64cb259767d4cbea35629b56f77288f76fdb056c45848bbfaf468047c4571"
+    },
+    "13_finetune/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 276138,
+      "sha256": "9b3203bf731f4062f13f9fc05c64f2cb5f24924d6c6cb1748d36712863482c8e"
+    },
+    "13_finetune/shuffled_predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 122728,
+      "sha256": "12bd6eaa526f8a7e0a67216cd35123a7798bd25762f59066cdcbcdfabe1fb1de"
+    },
+    "13_finetune/inner_predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 276138,
+      "sha256": "7d3cd84bb8d1604ea2c080242108a7eaca0eb66ba9c2764f891704e83a8c0f51"
+    },
+    "14_ladder/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 791510,
+      "sha256": "b6dc4df465bb5336a2c2a8acb02fc874e4e523fbaf92cabd5fc741e325f5c25c"
+    },
+    "14_ladder/inner.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 1546116,
+      "sha256": "c0a57be7220fa4eb747fc32a6639bd98aca297be964d381b7b8dd48199d947b2"
+    },
+    "21_why/predictions.parquet": {
+      "field_seasons": 26709,
+      "prediction_rows": 106836,
+      "sha256": "c17d8bde9e5f4031508be70ecde20f3236681719414603746b7eb84fe9d2882b"
+    },
+    "31_targets/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 5031848,
+      "sha256": "e396b9f2acb4a2a7d92f4f1008e6474237c8814c57a9c2ffc282f8a892f25665"
+    },
+    "33_why_centring/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 2454560,
+      "sha256": "e82c6fc4aa65d909483391e4f4a13b7ed19ae8fcd1739bd5204f9196c19b1ab5"
+    },
+    "34_tuning_checks/predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 30682,
+      "sha256": "b254874a120f338b81dd19924f8091cafca6bede6be403571239cbe39a72f08c"
+    },
+    "34_tuning_checks/country_weight_predictions.parquet": {
+      "field_seasons": 30682,
+      "prediction_rows": 30682,
+      "sha256": "1aa9c64c28348b059afd0d31f6de9b3df80f5069f7840dcf0f879cbd99ea6043"
+    }
+  }
+}

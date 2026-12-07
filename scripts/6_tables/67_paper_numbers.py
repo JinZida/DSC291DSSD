@@ -21,7 +21,7 @@ def number(value, digits=3, signed=False):
     if not math.isfinite(value):
         raise ValueError(f"Nonfinite manuscript value: {value}")
     value = round(value, digits) or 0.
-    shown = f"{value:{'+' if signed else ''}.{digits}f}"
+    shown = f"{value:{'+' if signed and value else ''}.{digits}f}"
     return rf"\ensuremath{{{shown}}}"
 
 

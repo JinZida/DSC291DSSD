@@ -224,18 +224,26 @@ def test_learning_curve_labels_use_only_the_training_counts_of_inner_fits(tmp_pa
     monkeypatch.delenv("CROPYIELD_FINETUNE_SOURCE", raising=False)
     piece = tmp_path / "13_finetune"
     piece.mkdir()
-    pd.DataFrame(dict(data_set="kenya_oaf", config="g01", epoch=[0, 1], val_r2=[0.2, 0.3],
-                      train_loss=[1, 0.8])).to_csv(piece / "curves_summary.csv", index=False)
+    pd.DataFrame(dict(data_set="kenya_oaf", config=np.repeat(["g01", "g02", "g03"], 3), epoch=[0, 1, 2] * 3,
+                      val_r2=[0.2, 0.3, 0.25, 0.2, -2, 0.25, 0.2, -1, -5.4],
+                      train_loss=[1, 1.6, 0.8] * 3)).to_csv(piece / "curves_summary.csv", index=False)
     pd.DataFrame([dict(data_set="kenya_oaf", config="g01", best_epoch=1, val_mse=0.7)]).to_csv(
         piece / "best_per_setting.csv", index=False)
     pd.DataFrame(dict(data_set="kenya_oaf", level=["outer", "inner", "inner", "inner"],
                       n_fit=[1700, 900, 1200, 1], arm=["PF", "PF", "PF", "other"])).to_csv(
         piece / "choices.csv", index=False)
-    pd.DataFrame(dict(data_set=["kenya_oaf", "pooled"], validation=-1., validation_min=-2., validation_max=0.,
-                      test=0., test_low=-1., test_high=1., test_p_holm=1.)).to_csv(tmp_path / "promised.csv", index=False)
+    pd.DataFrame(dict(data_set=["kenya_oaf", "pooled"], validation=0.04, validation_min=-2., validation_max=1.,
+                      test=-0.025, test_low=-1., test_high=1., test_p_holm=1.)).to_csv(tmp_path / "promised.csv", index=False)
     fig = piece52.fig_curves(facts=tmp_path)
     try:
-        assert fig.axes[0].get_title(loc="right") == "n = 1,050"
+        curve, effects = fig.axes
+        assert curve.get_title(loc="right") == "n = 1,050"
+        upper = curve.get_ylim()[1]
+        assert 1.6 < upper < 3.0
+        assert set(curve.texts[0].get_text().splitlines()) == {"g02  3.00 (ep. 1)", "g03  6.40 (ep. 2)"}
+        assert set(map(tuple, curve.collections[0].get_offsets())) == {(1, upper), (2, upper)}
+        labels = [text.get_text() for text in effects.texts]
+        assert labels.count("0.0") == 4 and "+0.0" not in labels and "−0.0" not in labels
     finally:
         piece52.plt.close(fig)
 

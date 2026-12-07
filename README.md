@@ -4,7 +4,7 @@ What satellite pictures can tell us about smallholder maize yield in Africa (DSC
 
 Download the [paper](report/main.pdf). The [editable sections](report/sections) and [figures](report/figures) accompany it.
 The [frozen-model submission](report/submission_before_presto.pdf) covers the four-rung model comparison
-and the complete RQ3 and RQ4 analyses. Compile `report/before_presto.tex` for that edition in the repository.
+and the complete RQ3 and RQ4 analyses. Rebuild that edition from its frozen aggregates with `python run_all.py interim`.
 The full build adds fine-tuned Presto after the common-split audit and records the run in `results/unified_run.json`.
 
 ## Reproduce the paper

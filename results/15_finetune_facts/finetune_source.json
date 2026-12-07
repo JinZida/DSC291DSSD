@@ -1,0 +1,6 @@
+{
+  "source": "13_finetune",
+  "fold_protocol": "zida-all-years-2km-fold0",
+  "fold_sha256": "ec1063d62cda4a7d8903760213c0dbf59eb9591e6c03129cb2f0852cfd52bfdd",
+  "sha256": "1861c6ca9a6254de1297600b6ff215b1e215989a647b5eef199cfdf57335f612"
+}

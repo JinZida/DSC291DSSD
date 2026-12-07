@@ -60,22 +60,36 @@ def curve_lines(summary, best, data_set):
     return error, loss, best_setting(best, data_set)
 
 
-def panel_curves(ax, summary, best, fields, data_set):
-    error, loss, top = curve_lines(summary, best, data_set)
-    for config in error.columns:
-        if config != top.config:
-            ax.plot(error.index, error[config], color=GRAY, lw=0.8, alpha=0.5, zorder=1)
+def panel_curves(ax, curves, fields, data_set, upper):
+    error, loss, top = curves
+    others = error.drop(columns=top.config)
+    for config in others:
+        ax.plot(error.index, others[config], color=GRAY, lw=0.8, alpha=0.5, zorder=1)
+    peaks = others.max().sort_values(ascending=False)
+    off_scale = peaks[peaks > upper]
+    if not off_scale.empty:
+        epochs = others[off_scale.index].idxmax()
+        ax.scatter(epochs, np.full(len(epochs), upper), marker="^", s=25, color=DARK,
+                   edgecolors=PAGE, linewidths=0.5, clip_on=False, zorder=5)
+        labels = [f"{config}  {peak:.2f} (ep. {epochs[config]})" for config, peak in off_scale.items()]
+        ax.text(0.98, 0.97, "\n".join(labels), transform=ax.transAxes, ha="right", va="top",
+                color=DARK, fontsize=8.5, bbox=dict(facecolor=PAGE, edgecolor="none", pad=0.4))
     ax.axhline(error[top.config].iloc[0], color=INK, lw=1.0, ls=(0, (1.5, 2)), zorder=2)
     ax.plot(loss.index, loss[top.config], color=ORANGE, lw=2.0, zorder=3)
     ax.plot(error.index, error[top.config], color=BLUE, lw=2.0, zorder=4)
     ax.scatter([top.best_epoch], [error.loc[top.best_epoch, top.config]], s=50, color=BLUE, edgecolor=PAGE,
                linewidth=1.5, zorder=5)
-    ax.set_xlim(0, 40)
+    ax.set_xlim(-0.7, 40.7)
+    ax.set_ylim(0, upper)
     ax.set_xticks([0, 10, 20, 30, 40])
-    ax.locator_params(axis="y", nbins=4)
+    ax.locator_params(axis="y", nbins=5)
     ax.tick_params(labelsize=8.5)
     ax.set_title(F.NAMES[data_set], loc="left", fontsize=10, fontweight="bold", color=INK, pad=4)
     ax.set_title(f"n = {fields:,.0f}", loc="right", fontsize=8.5, color=MUTED, pad=4)
+
+
+def signed_percent(value):
+    return "0.0" if round(value, 1) == 0 else f"{value:+.1f}".replace("-", "−")
 
 
 def panel_promised(ax, table):
@@ -96,9 +110,9 @@ def panel_promised(ax, table):
                    edgecolor=PAGE if clear else AQUA, linewidth=1.7, zorder=3)
         ax.text(-0.03, y0, name, transform=ax.get_yaxis_transform(), ha="right", va="center", fontsize=9.5,
                 color=INK, fontweight=weight)
-        ax.text(1.09, y0, f"{row.validation:+.1f}".replace("-", "−"), transform=ax.get_yaxis_transform(),
+        ax.text(1.09, y0, signed_percent(row.validation), transform=ax.get_yaxis_transform(),
                 ha="center", va="center", fontsize=9.5, color=BLUE, fontweight=weight)
-        ax.text(1.27, y0, f"{row.test:+.1f}".replace("-", "−"), transform=ax.get_yaxis_transform(), ha="center",
+        ax.text(1.27, y0, signed_percent(row.test), transform=ax.get_yaxis_transform(), ha="center",
                 va="center", fontsize=9.5, color=GREEN, fontweight="bold" if clear or mean else "normal")
     ax.text(1.09, 1.012, "validation", transform=ax.transAxes, ha="center", va="bottom", fontsize=8.5, color=BLUE)
     ax.text(1.27, 1.012, "test", transform=ax.transAxes, ha="center", va="bottom", fontsize=8.5, color=GREEN)
@@ -121,6 +135,10 @@ def fig_curves(piece=None, facts=FACTS):
     choices = pd.read_csv(piece / "choices.csv")
     # Each validation curve trains on an inner fit, once per inner fold of each outer fold.
     fields = choices[(choices.arm == "PF") & (choices.level == "inner")].groupby("data_set").n_fit.median()
+    curves = {data_set: curve_lines(summary, best, data_set) for data_set in F.ORDER}
+    selected_peak = max(max(error[top.config].max(), loss[top.config].max()) for error, loss, top in curves.values())
+    # Use the same scale for all surveys, including every selected curve and its frozen starting value.
+    upper = np.ceil(2 * max(1, selected_peak * 1.04)) / 2
     fig = plt.figure(figsize=(15.5, 6.3))
     grid = fig.add_gridspec(3, 6, width_ratios=[1, 1, 1, 0.80, 1.5, 0.50], wspace=0.09, hspace=0.32, top=0.835,
                             bottom=0.095, left=0.055, right=0.995)
@@ -128,7 +146,7 @@ def fig_curves(piece=None, facts=FACTS):
     for at, data_set in enumerate(F.ORDER):
         ax = fig.add_subplot(grid[at // 3, at % 3], sharex=first, sharey=first)
         first = first or ax
-        panel_curves(ax, summary, best, fields[data_set], data_set)
+        panel_curves(ax, curves[data_set], fields[data_set], data_set, upper)
         if at // 3 < 2:
             plt.setp(ax.get_xticklabels(), visible=False)
         else:
@@ -143,15 +161,15 @@ def fig_curves(piece=None, facts=FACTS):
     start = right.get_position().x0 - 0.082
     fig.text(0.052, 0.965, w("the curves of fine-tuned Presto", "(a) learning curves of fine-tuned Presto"),
              fontsize=11.5, color=INK, ha="left", va="center")
-    fig.text(start, 0.965, w("promised and delivered", "(b) the gain on validation folds and on test folds"),
+    fig.text(start, 0.965, w("RMSE change on validation and test folds", "(b) RMSE change on validation and test folds"),
              fontsize=11.5, color=INK, ha="left", va="center")
     look = dict(frameon=False, fontsize=8.8, handlelength=1.6, columnspacing=1.3, borderaxespad=0.0,
                 handletextpad=0.5)
     fig.legend(handles=[plt.Line2D([], [], color=ORANGE, lw=2, label="training loss"),
                         plt.Line2D([], [], color=BLUE, lw=2, marker="o", markersize=6.5, markeredgecolor=PAGE,
-                                   label="validation error (inner folds) and its lowest point"),
+                                   label="validation error and selected epoch"),
                         plt.Line2D([], [], color=INK, lw=1, ls=(0, (1.5, 2)), label="frozen network (no step)"),
-                        plt.Line2D([], [], color=GRAY, lw=0.9, label="the other 11 settings")],
+                        plt.Line2D([], [], color=GRAY, lw=0.9, label="other settings (▲ = off-scale peak)")],
                loc="lower left", bbox_to_anchor=(0.05, 0.89), ncol=4, **look)
     fig.legend(handles=[plt.Line2D([], [], color=BLUE, lw=1.2, marker="o", markersize=7, markerfacecolor=PAGE,
                                    markeredgewidth=1.7, label="validation folds, at the chosen point"),
