@@ -1,18 +1,26 @@
-"""22 - Where does the skill lie? (RQ2)  Fits nothing; rescores saved predictions.
+"""22  Where does the skill lie (RQ2)? The ladder of piece 14 and the wrong-year test of piece 21, scored once more.
 
-A. Split of R2 for each rung L0-L4: R2 = part between + part inside, as the
-   mean of the nine data sets with village-bootstrap intervals; per data set,
-   between minus inside with Holm over the 9.
-B. The same, on village-seasons of 3+ fields only.
-C. Wrong-year ranks of piece 21, mean of the nine data sets.
-D. Two-cut ceiling for L2 and L4 (Table 12).
-E. Share of fields whose imagery equals another field's in the same village-season.
+Scores use saved predictions. The two-cut and same-picture checks also read the open data and team pictures.
 
-In:  results/14_ladder/predictions.parquet, results/21_why/predictions.parquet,
-     data file, team pictures
-Out: results/22_where/ - pooled, pooled_steps, between_minus_inside,
-     wrong_year_pooled, ceiling, same_pictures   (Table 6, Figure 5, Appendix E)
-Run: python scripts/2_rq2_where/22_where.py   (~15 min)
+A. THE SPLIT OF EACH RUNG, OVER THE NINE DATA SETS. R2 = part between + part inside (cropyield.scores.split_r2).
+   For each rung L0 ... L4: R2, the two parts, R2 between, R2 inside and the rank inside villages, as the mean
+   of the 9 data sets with a 95 % interval. In each re-draw of villages we take the mean of the 9 data sets;
+   data set i has its own re-draws (seed [SEED, i]). The same for the difference of two rungs.
+   Per data set: part between minus part inside (is "mostly between" clear?), Holm over the 9 data sets.
+B. LARGE VILLAGE-SEASONS ONLY. A village-season of one field is all "between". So A once more on the test
+   fields of village-seasons with 3 or more fields.
+C. THE WRONG YEAR, OVER THE NINE DATA SETS. The three ranks of piece 21 (this season's pictures, last
+   season's pictures, the shuffle) as the mean of the 9 data sets, and their paired differences.
+D. TWO CUTS OF ONE FIELD. The ceiling of piece 21 for the stacks of the ladder (L2 and L4).
+E. THE SAME PICTURES. The share of fields whose team pictures match another field's pictures
+   in the same village-season after rounding to six decimals. Identical inputs receive the same
+   prediction from a given model that uses only those inputs.
+
+Reads results/14_ladder/predictions.parquet and results/21_why/predictions.parquet.
+The paper uses these results in tab_rq2, the split figure, tab_wrongyear and tab_ceiling.
+Writes results/22_where/: pooled.csv, pooled_steps.csv, between_minus_inside.csv, wrong_year_pooled.csv,
+ceiling.csv, same_pictures.csv
+Run from the repository folder:   python scripts/2_rq2_where/22_where.py      (about 15 minutes)
 """
 import importlib.util
 from pathlib import Path
@@ -22,6 +30,7 @@ import pandas as pd
 from threadpoolctl import threadpool_limits
 
 from cropyield import data, scores
+from cropyield.finetune_results import finish_derived, require_same_run, run_directory, source_of, write_receipt
 
 OUT = Path("results/22_where")
 STEPS = ["L0", "L1", "L2", "L3", "L4"]
@@ -174,6 +183,9 @@ def same_pictures(fields, pictures):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    run = run_directory(OUT.parent)
+    require_same_run(run, OUT.parent / "14_ladder")
+    source = source_of(run)
     ladder = pd.read_parquet("results/14_ladder/predictions.parquet")
     ladder = ladder[ladder.arm.isin(STEPS)]
 
@@ -185,6 +197,7 @@ if __name__ == "__main__":
             steps.append(pooled_steps(found, PAIRS).assign(scope=scope))
             parts.append(between_minus_inside(found, sizes, STEPS).assign(scope=scope))
             print(scope, "done")
+        write_receipt(OUT)
         pd.concat(pooled, ignore_index=True).to_csv(OUT / "pooled.csv", index=False)
         pd.concat(steps, ignore_index=True).to_csv(OUT / "pooled_steps.csv", index=False)
         pd.concat(parts, ignore_index=True).to_csv(OUT / "between_minus_inside.csv", index=False)
@@ -199,6 +212,8 @@ if __name__ == "__main__":
 
         scored = fields[fields.data_set.isin(data.SCORED)].reset_index(drop=True)
         same_pictures(scored, data.load_pictures()).to_csv(OUT / "same_pictures.csv", index=False)
+    require_same_run(run, OUT.parent / "14_ladder")
+    finish_derived(OUT, run, source)
 
     table = pd.read_csv(OUT / "pooled.csv")
     print(table[table.scope == "all fields"].pivot(index="arm", columns="score", values="value").round(3).to_string())

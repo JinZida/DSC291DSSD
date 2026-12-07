@@ -1,27 +1,67 @@
-"""14 - Step-up ladder (RQ1): what does each kind of model add?
+"""14  The step-up ladder (RQ1): what does each kind of model add to a model that knows the place and the year?
 
-Rungs (each stack adds members to the rung below):
-  L0 place          R1, D
-  L1 + year         RG, SY, R1S
-  L2 + spectral     A1, M, G
-  L3 + frozen FM    P, GL, GB, OE, AE, TS, MK
-  L4 + fine-tuned   PF  (read from the saved GPU run of piece 13)
-Stack weights: non-negative least squares on inner-fold predictions.
-Combiners (OLS, RF, GBT, MLP) replace the weighted sum on the L4 members.
-Their settings were fixed after one smoke test on Malawi 2023 (Appendix D).
-Side check: L3 with only season-made models (L3s) or only annual products (L3a).
-Start-up check: L0-L2 must equal S0, S0+, S1+ of piece 11; L3 must equal S7+ of 12.
+One ladder. Each step adds members to the stack of the step before:
 
-In:  data file, team pictures, results/13_finetune_gpu_run/parts, results of 11 and 12
-Out: results/14_ladder/ - predictions, inner, weights, reproduce, metrics, steps,
-     pooled, side_metrics, side_steps, side_pooled   (Table 5, Figure 3)
-Run: python scripts/1_rq1_value/14_ladder.py         (~1 h)
-     python scripts/1_rq1_value/14_ladder.py side    (side check only)
+    L0  place                          R1   the mean yield of the 10 nearest training fields
+                                       D    the mean yield of the training fields of the same district
+    L1  + year                         RG   the mean yield of the training fields of the same region
+                                       SY   ... of the same season
+                                       R1S  ... of the 10 nearest training fields of the same season
+    L2  + spectral features            A1   Ridge on 10 season numbers (peak and mean of 5 vegetation indices)
+                                       M    Ridge on the monthly table (10 bands and 5 indices x 12 months)
+                                       G    boosted trees on the monthly table
+    L3  + frozen foundation models     P GL GB OE AE TS MK   a Ridge head on each stored vector (piece 12)
+    L4  + fine-tuned foundation model  PF   Presto after training all its layers on our yields (piece 13)
+
+THE STACK of step k is the model of that step:
+
+    yhat_i  =  w_0  +  sum over the members m of steps 0..k of   w_m * yhat_(i,m)          every w_m >= 0
+
+The weights are learned by non-negative least squares (cropyield.models.stack) on predictions of the TRAIN fields
+that each member made from a fit that did not see them (the inner folds, each with its own 2 km gap). So a
+member gets weight only for what it adds out of sample, and no test yield is used. A member that a data set
+does not have (D, MK) is left out there.
+
+THE COMBINER (the last step): the same members and the same inner predictions as L4, but another function in
+place of the weighted sum:
+    NNLS  the weighted sum above (= L4)
+    OLS   a weighted sum with free weights (they may be negative)
+    RF    a random forest on the member predictions
+    GBT   boosted trees on the member predictions (the settings of cropyield.models.trees)
+    MLP   a small neural net (one hidden layer of 16 units) on the standardised member predictions and the
+          standardised yield, with a strong weight penalty and early stopping on a fifth of the train fields;
+          the mean of 5 seeds
+The settings of RF, GBT and MLP were fixed before the full run. One change was made after a
+smoke test on the smallest data set (Malawi 2023, about 150 train fields): a first net with two hidden layers,
+a weak penalty and no early stopping learned the train fields by heart (R2 about -10), so the net below is
+smaller, has a strong penalty and stops early. The full run was made once, with these settings.
+
+Split: village folds 1-4 inside each data set, with the 2 km gap (piece 11). Scores pool the 4 test folds.
+For the paper, PF comes from the saved GPU run of the earlier build in results/13_finetune_gpu_run/parts.
+We read its predictions of the test fields and the train fields (inner folds) for each village fold.
+When piece 13 has run locally, the same predictions come from its predictions.parquet and inner_predictions.parquet.
+CROPYIELD_FINETUNE_SOURCE selects archive or current explicitly. Every other member is fitted here.
+
+Before scoring, reproduce.csv compares L0, L1 and L2 with S0, S0+ and S1+ from piece 11
+and L3 with S7+ from piece 12. Their predictions should match to numerical precision.
+
+SIDE CHECK (which frozen models carry rung L3?). Two of the seven are annual products of other groups (AE, TS):
+they cover the calendar year. The other five were made from the months of the season. From the saved
+predictions, two more stacks:   L3s = L2 and P, GL, GB, OE, MK        L3a = L2 and AE, TS
+
+Reads the open data file, team pictures, saved PF predictions and the results of pieces 11 and 12.
+The paper uses these results in tab_rq1 and the ladder figure.
+Writes results/14_ladder/: predictions.parquet (test fields: members, steps, combiners), inner.parquet (the inner
+predictions of the members), weights.csv, reproduce.csv, metrics.csv, steps.csv, pooled.csv, side_metrics.csv,
+side_steps.csv, side_pooled.csv
+Run from the repository folder:   python scripts/1_rq1_value/14_ladder.py      (about 1 hour, 5 processes)
+                                  python scripts/1_rq1_value/14_ladder.py side (only the side check, from the saved files)
 """
 import importlib.util
 import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
+from itertools import repeat
 from pathlib import Path
 
 import numpy as np
@@ -31,9 +71,10 @@ from sklearn.neural_network import MLPRegressor
 from threadpoolctl import threadpool_limits
 
 from cropyield import data, features, ladder, models, scores, splits
+from cropyield.finetune_results import finish_derived, require_same_run, run_directory, source_of, write_receipt
 
 OUT = Path("results/14_ladder")
-PARTS = Path("results/13_finetune_gpu_run/parts")     # the saved run of piece 13
+ARCHIVED_RUN = "13_finetune_gpu_run"     # the saved run of piece 13
 LADDER = [("L0", "place", ["R1", "D"]),
           ("L1", "+ year", ["RG", "SY", "R1S"]),
           ("L2", "+ spectral features", ["A1", "M", "G"]),
@@ -75,12 +116,32 @@ def member_predictions(df, y, ridge_inputs, tree_inputs, train, test):
     return preds, inner
 
 
-def fine_tuned(data_set):
+def fine_tuned(data_set, source=None):
     """The saved predictions of PF: {fold: id -> prediction} for the test fields and for the train fields."""
-    outer = pd.read_parquet(PARTS / f"{data_set}__PF__outer.parquet")
-    inner = pd.read_parquet(PARTS / f"{data_set}__PF__inner.parquet")
-    by_fold = lambda table: {k: part.set_index("field_season_id").p for k, part in table.groupby("fold")}
-    return by_fold(outer), by_fold(inner)
+    source = run_directory(Path("results")) if source is None else source
+    columns = ["fold", "field_season_id", "p"]
+    if source.name == ARCHIVED_RUN:
+        files = [(source / "parts" / f"{data_set}__PF__{level}.parquet", None) for level in ("outer", "inner")]
+    else:
+        pf = [("data_set", "==", data_set), ("arm", "==", "PF")]
+        files = [(source / "predictions.parquet", pf), (source / "inner_predictions.parquet", pf + [("run", "==", "new")])]
+    predictions = []
+    for path, filters in files:
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing {path}. Supply the saved PF predictions or run piece 13.")
+        table = pd.read_parquet(path, columns=columns, filters=filters)
+        if (set(table.fold) != set(splits.OPEN_FOLDS) or table.duplicated(["fold", "field_season_id"]).any()
+                or not np.isfinite(table.p).all()):
+            raise ValueError(f"Incomplete or duplicate PF predictions for {data_set} in {path}")
+        predictions.append({k: part.set_index("field_season_id").p for k, part in table.groupby("fold")})
+    return predictions[0], predictions[1]
+
+
+def align_fine_tuned(p, ids, data_set, fold):
+    """Arrange the saved predictions in field order and require exactly this fold's field IDs."""
+    if len(p) != len(ids) or not pd.Index(ids).isin(p.index).all():
+        raise ValueError(f"PF field IDs differ from the expected split for {data_set}, fold {fold}")
+    return p.loc[ids].to_numpy()
 
 
 # ---------------------------------------------------------------- the stack and the combiners
@@ -119,7 +180,7 @@ def combine(name, P_inner, y_train, P_test):
 
 # ---------------------------------------------------------------- one data set
 
-def one_data_set(data_set):
+def one_data_set(data_set, finetune_run=None):
     """All members, steps and combiners of one data set, on its four village folds."""
     with threadpool_limits(4 if data_set == "kenya_oaf" else 2):
         fields = data.load_fields()
@@ -131,17 +192,17 @@ def one_data_set(data_set):
         X_A1 = features.season_table(M).reindex(ids).to_numpy()
         vectors = {name: data.load_vectors(name, fields.field_season_id) for name in data.VECTOR_TABLES}
         X_vectors, _ = piece12.vector_inputs(vectors, here, df)
-        pf_test, pf_inner = fine_tuned(data_set)
+        pf_test, pf_inner = fine_tuned(data_set, finetune_run)
 
         tables, inner_tables, weights = [], [], []
         for k in splits.OPEN_FOLDS:
             train, test = splits.village_split(df, k)
             preds, inner = member_predictions(df, y, {"A1": X_A1, "M": X_M, **X_vectors}, {"G": X_M}, train, test)
             # PF is not refitted here: read from the saved GPU run
-            preds["PF"] = pf_test[k].reindex(ids[test]).to_numpy()
+            # A local piece-13 run can also supply these outer and inner predictions.
+            preds["PF"] = align_fine_tuned(pf_test[k], ids[test], data_set, k)
             inner["PF"] = np.full(len(df), np.nan)
-            inner["PF"][train] = pf_inner[k].reindex(ids[train]).to_numpy()
-            assert np.isfinite(preds["PF"]).all() and np.isfinite(inner["PF"][train]).all(), (data_set, k)
+            inner["PF"][train] = align_fine_tuned(pf_inner[k], ids[train], data_set, k)
 
             members = []
             # each rung's stack = all members up to that rung
@@ -211,15 +272,21 @@ def side_check(pred, inner):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["side"]:
+        require_same_run(run_directory(Path("results")), OUT)
         with threadpool_limits(8):
             side_check(pd.read_parquet(OUT / "predictions.parquet"), pd.read_parquet(OUT / "inner.parquet"))
         print(pd.read_csv(OUT / "side_pooled.csv").round(3).to_string())
         sys.exit()
     data_sets = sys.argv[1].split(",") if len(sys.argv) > 1 else data.SCORED
     OUT.mkdir(parents=True, exist_ok=True)
+    finetune_run = run_directory(Path("results"))
+    source = source_of(finetune_run)
+    print("PF predictions from", finetune_run, flush=True)
     with ProcessPoolExecutor(max_workers=WORKERS) as workers:
-        found = list(workers.map(one_data_set, sorted(data_sets, key=lambda d: d != "kenya_oaf")))   # Kenya first
+        found = list(workers.map(one_data_set, sorted(data_sets, key=lambda d: d != "kenya_oaf"),
+                                 repeat(finetune_run)))   # Kenya first
     pred = pd.concat([f[0] for f in found], ignore_index=True)
+    write_receipt(OUT)
     pred.to_parquet(OUT / "predictions.parquet", index=False)
     pd.concat([f[1] for f in found], ignore_index=True).to_parquet(OUT / "inner.parquet", index=False)
     pd.concat([f[2] for f in found], ignore_index=True).to_csv(OUT / "weights.csv", index=False)
@@ -233,6 +300,8 @@ if __name__ == "__main__":
         scores.paired_table(pred, PAIRS, family=len(data.SCORED)).to_csv(OUT / "steps.csv", index=False)
         pooled(pred, PAIRS).to_csv(OUT / "pooled.csv", index=False)
         side_check(pred, pd.read_parquet(OUT / "inner.parquet"))
+    if set(data_sets) == set(data.SCORED):
+        finish_derived(OUT, finetune_run, source)
     r2 = pd.read_csv(OUT / "metrics.csv").pivot(index="data_set", columns="arm", values="r2")
     print(r2[STEPS + COMBINERS].round(3).to_string())
     print(pd.read_csv(OUT / "pooled.csv").round(3).to_string())

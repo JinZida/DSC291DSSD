@@ -13,7 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = sorted((ROOT / "scripts").glob("[0-6]_*/*.py"))
 # loaded by a script, never run alone
-HELPERS = {"curation_optics.py", "figure_style.py", "ordinal_target.py", "visit_rules.py"}
+HELPERS = {"curation_optics.py", "figure_style.py"}
 KEPT = [*SCRIPTS, *sorted((ROOT / "src" / "cropyield").glob("*.py")), *sorted((ROOT / "tests").glob("*.py")),
         *sorted((ROOT / "notebook").glob("*.ipynb")), ROOT / "run_all.py", ROOT / "README.md"]
 # the names from before the renumbering (old/RENUMBERED.csv): a kept file must not name them
@@ -68,10 +68,12 @@ def test_the_words_of_the_run_list():
     laptop = module.choose([])
     assert laptop and all(how[script] == "run" for _, script, _, _ in laptop)
     assert all(how[script] == "gpu" for _, script, _, _ in module.choose(["gpu"]))
-    assert [extra for _, _, extra, _ in module.choose(["37"])] == [["fit", "GB", "abroad"], ["fit", "GB", "home"],
-                                                                 ["fit", "NN", "abroad"], ["fit", "NN", "home"], []]
-    assert [script[:1] for _, script, _, _ in module.choose(["paper"])] == ["5"] * 5 + ["6"] * 5
-    assert len(module.choose(["all"])) == sum(kind != "hand" for kind in how.values()) + 4      # piece 37 has 5 steps
+    assert [script for _, script, _, _ in module.choose(["15"])] == ["1_rq1_value/15_finetune_facts.py"]
+    assert [script[:1] for _, script, _, _ in module.choose(["paper"])] == ["5"] * 5 + ["6"] * 6
+    talks = module.choose(["talk"])
+    assert len(talks) == 5 and all(stage == "figures" and args == ["talk"] for stage, _, args, _ in talks)
+    assert len(module.choose(["paper", "talk"])) == 16
+    assert len(module.choose(["all"])) == sum(kind != "hand" for kind in how.values())
     for words in (["99"], ["rq9"], ["01"]):                 # an unknown number, an unknown stage, an input step
         with pytest.raises(SystemExit):
             module.choose(words)
@@ -88,7 +90,7 @@ def test_the_saved_check_tables_have_the_column_names_of_the_code():
     """A check table (reproduce.csv) was written by the script of its folder: the script names each column."""
     scripts = {path.stem: path.read_text(encoding="utf-8") for path in SCRIPTS}
     tables = sorted((ROOT / "results").glob("*/reproduce.csv"))
-    assert len(tables) >= 5
+    assert tables                       # pieces 33-36 had one too until 6 Dec (now in old/results)
     for table in tables:
         with open(table, encoding="utf-8") as handle:
             for column in handle.readline().strip().split(","):
@@ -103,6 +105,48 @@ def test_each_chart_of_the_paper_is_drawn_by_the_script_with_its_number():
     for chart in charts:
         scripts = list((ROOT / "scripts" / "5_figures").glob(chart.name[:2] + "_*.py"))
         assert len(scripts) == 1 and chart.name in scripts[0].read_text(encoding="utf-8"), chart.name
+
+
+def test_figure_refresh_reads_the_active_manuscript_and_populates_an_empty_directory(tmp_path, monkeypatch):
+    runner = run_all()
+    monkeypatch.setattr(runner, "ROOT", tmp_path)
+    made = tmp_path / "results" / "figures" / "paper"
+    made.mkdir(parents=True)
+    report = tmp_path / "report"
+    sections = report / "sections"
+    sections.mkdir(parents=True)
+    (report / "main.tex").write_text(r"\input{sections/results}", encoding="utf-8")
+    (sections / "results.tex").write_text(
+        "\n".join([r"\includegraphics[width=\linewidth]{figures/54_three_targets.png}",
+                   r"\input{sections/appendix.tex} % \input{sections/draft}",
+                   r"\input{generated/table}", r"% \includegraphics{figures/54_unused.png}"]), encoding="utf-8")
+    (sections / "appendix.tex").write_text(r"\input{generated/panel}", encoding="utf-8")
+    (report / "generated").mkdir()
+    (report / "generated/panel.tex").write_text(r"\includegraphics{figures/55_visit_lists.png}", encoding="utf-8")
+    (sections / "draft.tex").write_text(r"\includegraphics{figures/54_draft.png}", encoding="utf-8")
+    (made / "54_three_targets.png").write_bytes(b"first")
+    (made / "54_draft.png").write_bytes(b"unused")
+    runner.paper_figures({"54"})
+    charts = report / "figures"
+    assert [f.name for f in charts.iterdir()] == ["54_three_targets.png"]
+    assert (charts / "54_three_targets.png").read_bytes() == b"first"
+    (made / "54_three_targets.png").write_bytes(b"new")
+    with pytest.raises(FileNotFoundError, match="55_visit_lists.png"):
+        runner.paper_figures()
+    assert (charts / "54_three_targets.png").read_bytes() == b"first"
+    (made / "55_visit_lists.png").write_bytes(b"second")
+    runner.paper_figures()
+    assert {f.name: f.read_bytes() for f in charts.iterdir()} == {
+        "54_three_targets.png": b"new", "55_visit_lists.png": b"second"}
+
+
+def test_each_table_of_the_paper_is_written_by_a_table_script():
+    """The hard rule of the README: a table enters the paper only as a file that a 6x script writes."""
+    sections = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "report" / "sections").glob("*.tex"))
+    included = set(re.findall(r"^[ \t]*\\input\{generated/(\w+)\}", sections, flags=re.M))
+    makers = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "scripts" / "6_tables").glob("6*_*.py"))
+    for table in sorted(included):
+        assert f"{table}.tex" in makers, f"no script in scripts/6_tables writes {table}.tex"
 
 
 def test_the_readme_names_every_script():

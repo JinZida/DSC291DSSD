@@ -14,6 +14,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from cropyield.finetune_results import require_same_run, run_directory
 
 
 def load_module(name, path):
@@ -71,7 +72,7 @@ def fig_ladder(metrics, steps, pooled):
     ax.axhline(0, color=MUTED, lw=0.8)
     ax.set_xticks(x, STEP_NAMES, fontsize=8)
     ax.set_xlim(-0.3, len(STEPS) + 0.55)
-    ax.set_ylabel(w("R² on unseen villages", "out-of-sample R² (unseen villages)"))
+    ax.set_ylabel(w("R² on spatial folds", "out-of-sample R² (spatial folds)"))
     ax.set_title(w("the ladder", "(a) the ladder: each rung is a stack of all rungs below"), loc="left", fontsize=10.5)
     ax.legend(loc="upper left", frameon=False, fontsize=8.5)
 
@@ -154,12 +155,13 @@ def fig_members(metrics, weights):
                  loc="left", fontsize=10.5)
     fig.colorbar(image, ax=ax, fraction=0.035, pad=0.02).ax.tick_params(labelsize=8)
     save(fig, "51_members_and_weights.png", "RQ1  The members on their own, and where the stack puts its weight",
-         "Piece 14. Left: each member's own R2 on unseen villages. Right: non-negative weights of the stack of the top rung, "
+         "Piece 14. Left: each member's own R2 on buffered spatial folds. Right: non-negative weights of the stack of the top rung, "
          "learned on inner-fold predictions; empty = weight below 0.005; a dash = the data set has no such member. "
          "† annual products with months after harvest.")
 
 
 if __name__ == "__main__":
+    require_same_run(run_directory(R.parent), R)
     metrics, steps = pd.read_csv(R / "metrics.csv"), pd.read_csv(R / "steps.csv")
     pooled, weights = pd.read_csv(R / "pooled.csv"), pd.read_csv(R / "weights.csv")
     fig_ladder(metrics, steps, pooled)

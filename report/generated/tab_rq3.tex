@@ -1,0 +1,25 @@
+\begin{table*}[!htbp]
+\caption{Spearman correlations of observed and predicted field deviations for the stack and its eight ridge heads. Each estimate gives the nine surveys equal weight. Differences compare the fits on the same fields and include pointwise 95\,\% intervals from 2,000 paired village resamples within each survey. Bold intervals exclude zero.}
+\label{tab:rq3}
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrlll@{}}
+\toprule
+ & \multicolumn{5}{c}{Held-out country} & Local spatial folds \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-7}
+Model & Tonnes & z-score & Centred & z-score $-$ tonnes & Centred $-$ tonnes & Centred $-$ tonnes \\
+\midrule
+Stack of the eight & 0.232 & 0.260 & 0.288 & \textbf{+0.028 [+0.017, +0.042]} & \textbf{+0.056 [+0.039, +0.075]} & $-$0.008 [$-$0.041, +0.020] \\
+\midrule
+Seasonal indices & 0.173 & 0.213 & 0.229 & \textbf{+0.040 [+0.028, +0.053]} & \textbf{+0.056 [+0.038, +0.076]} & +0.000 [$-$0.014, +0.016] \\
+Monthly bands & 0.103 & 0.151 & 0.173 & \textbf{+0.048 [+0.029, +0.066]} & \textbf{+0.070 [+0.031, +0.108]} & +0.005 [$-$0.029, +0.032] \\
+Presto & 0.170 & 0.194 & 0.222 & \textbf{+0.024 [+0.011, +0.038]} & \textbf{+0.052 [+0.032, +0.073]} & \textbf{+0.031 [+0.010, +0.053]} \\
+Galileo-tiny & 0.185 & 0.211 & 0.253 & \textbf{+0.026 [+0.014, +0.040]} & \textbf{+0.068 [+0.048, +0.090]} & +0.011 [$-$0.011, +0.035] \\
+Galileo-base & 0.210 & 0.234 & 0.260 & \textbf{+0.025 [+0.008, +0.041]} & \textbf{+0.050 [+0.032, +0.069]} & +0.011 [$-$0.007, +0.034] \\
+OlmoEarth & 0.196 & 0.228 & 0.248 & \textbf{+0.032 [+0.020, +0.044]} & \textbf{+0.052 [+0.035, +0.068]} & +0.007 [$-$0.011, +0.024] \\
+AlphaEarth & 0.129 & 0.141 & 0.144 & +0.012 [$-$0.001, +0.026] & +0.015 [$-$0.002, +0.035] & $-$0.018 [$-$0.040, +0.007] \\
+TESSERA & 0.190 & 0.222 & 0.263 & \textbf{+0.032 [+0.018, +0.045]} & \textbf{+0.073 [+0.051, +0.096]} & +0.016 [$-$0.003, +0.037] \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize The centred fit centres inputs and yields and restricts training to village-seasons with at least three fields in the outer training set. Country holdouts retain Burundi and Uganda for training. Local fits use buffered folds 1--4 within each survey.}
+\end{table*}

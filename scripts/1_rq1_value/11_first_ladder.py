@@ -1,15 +1,21 @@
-"""11 - First ladder (RQ1): do pictures add to place + year?
+"""11  The ladder: place models, picture models and stacks, on the village folds.
 
-Main comparison: stack S1+ (place, year, pictures) vs S0+ (place, year).
-For each data set and test fold 1-4: fit the place models, Ridge on A1 and M,
-and boosted trees on M; stack them with weights learned on inner-fold
-predictions. Scores pool the 4 test folds. A second run with shuffled yields
-is the leak test.
+RQ1: do pictures add to a place model that knows the year?  (stack S1+ against stack S0+)
 
-In:  data file (fields, folds, 2 km gaps), team pictures
-Out: results/11_first_ladder/ - predictions.parquet, metrics.csv, paired.csv,
-     shuffle_flags.csv, two_folds.csv
-Run: python scripts/1_rq1_value/11_first_ladder.py   (~20 min)
+For each data set, and for each test fold k = 1, 2, 3, 4:
+    1. split:   test = the fields of fold k; train = the other folds minus the 2 km gap
+    2. fit the place models, Ridge on A1 and M, and boosted trees on M on the train rows.
+       Predict the test rows with each fitted model.
+    3. stack:   each single model also predicts each train row, from a fit that did not see
+                it (the inner folds); the stack weights are learned on these predictions
+Then score the test rows of the 4 folds together.
+
+The same run with shuffled yields is the leak test. It flags a suspiciously high R2 or
+an inside-village rank far from zero.
+
+Reads the open data file (fields, folds, 2 km gaps) and the team pictures.
+Writes results/11_first_ladder/: predictions.parquet, metrics.csv, paired.csv, shuffle_flags.csv, two_folds.csv
+Run from the repository folder:   python scripts/1_rq1_value/11_first_ladder.py      (about 20 minutes)
 """
 import sys
 from pathlib import Path
@@ -25,7 +31,6 @@ PAIRS = [("S1+", "S0+"), ("S0+", "S0"), ("S1", "S0")]
 
 
 def two_folds(pred):
-    # village-seasons split over two folds: does scoring each part separately change the rank?
     """Side check: some village-seasons have fields in two folds. Is the rank inside villages the
     same when such a village-season counts as one group per fold?"""
     lines = []

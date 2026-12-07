@@ -1,9 +1,9 @@
-"""Checks of pieces 14, 15, 22, 31, 37, 41, 52 on made-up data (no data file is read). Run from the repository folder:
+"""Checks of pieces 14, 15, 22, 31, 41, 52 on made-up data (no data file is read). Run from the repository folder:
 
     python -m pytest tests/test_new_pieces.py -q          (a few seconds)
 
-The checks of piece 37 and of the recipe of piece 15 need torch (the GPU Python); with another Python they
-are skipped.
+The check of the recipe of piece 15 needs torch (the GPU Python); with another Python it is
+skipped.
 """
 import importlib.util
 
@@ -43,16 +43,31 @@ def test_a_list_with_no_order_finds_chance_and_a_perfect_list_finds_all():
     rng = np.random.default_rng(1)
     cells = np.repeat(np.arange(30), 10).astype(str)
     y = rng.normal(2.5, 1.0, 300)
-    flat = piece41.recall_and_precision(y, np.zeros(300), cells, cells, seed=0)
-    assert np.allclose(flat["recall"], flat["recall_chance"])
-    assert np.allclose(flat["precision"], flat["precision_chance"])
-    assert np.allclose(flat["precision_chance"], 0.2)
+    part = pd.DataFrame({"village": cells, "cell": cells, "y": y,
+                         "S abroad": np.zeros(300), "Sc abroad": y, "Sc home": -y})   # no order, perfect, upside down
+    found = piece41.recall(part, seed=0)
+    assert np.allclose(found["chance"], 0.2)                                 # 2 visits of 10, 2 weakest of 10
+    assert np.allclose(found["S abroad"], found["chance"])                   # equal predictions share their places
+    assert np.allclose(found["Sc abroad"], 1.0)                              # every weakest field is found
+    assert np.allclose(found["Sc home"], 0.0)                                # the best fields are visited
+    assert [piece41.number_of(0.2, n) for n in (3, 5, 7, 8, 12)] == [1, 1, 1, 2, 2]   # half up, at least 1
 
-    perfect = piece41.recall_and_precision(y, y, cells, cells, seed=0)
-    at = piece41.AT                                                          # a fifth of the fields is visited
-    assert np.allclose(perfect["recall"][at:], 1.0)                          # every weakest field is found
-    assert np.allclose(perfect["recall"][at], perfect["precision"][at])      # list size = target size
-    assert np.allclose(perfect["recall"][0], 0.5) and np.allclose(perfect["precision"][0], 1.0)   # 1 visit of 10
+
+def test_the_variance_split_of_piece_33_adds_up_and_finds_each_level():
+    """Piece 33, panel (b) of the why chart: the four shares add up to 1, and a column that varies at one level only
+    puts all of its spread there (2 countries x 2 surveys x 3 village-seasons x 4 fields)."""
+    piece33 = load("piece33", "scripts/3_rq3_travel/33_why_centring.py")
+    df = pd.DataFrame({"country_iso3": np.repeat(["A", "B"], 24), "data_set": np.repeat(["a1", "a2", "b1", "b2"], 12),
+                       "cell": np.repeat(np.arange(12), 4).astype(str)})
+    inside = np.tile([1.0, -1.0, 2.0, -2.0], 12)                              # mean 0 in every village-season
+    country = np.repeat([5.0, -5.0], 24)
+    noise = np.random.default_rng(2).normal(size=48)
+    shares = piece33.variance_shares(np.column_stack([inside, country, noise]), df)
+    assert np.isclose(shares.sum(axis=1).iloc[0], 1.0)
+    one = piece33.variance_shares(inside[:, None], df).iloc[0]
+    assert np.isclose(one["inside villages"], 1.0)
+    one = piece33.variance_shares(country[:, None], df).iloc[0]
+    assert np.isclose(one["between countries"], 1.0)
 
 
 def test_the_stack_and_the_combiners_of_piece_26():
@@ -201,23 +216,56 @@ def test_the_recipe_of_piece_32_is_the_network_of_the_code():
     assert sum(recipe["code_widths"].values()) == recipe["width"]
 
 
-def test_the_within_objective_of_piece_24_is_the_gradient_of_its_loss():
-    """The loss of the FE head: 1/2 sum ((f - cell mean of f) - (y - cell mean of y))^2, for ANY label y
-    (in an inner fold a cell can arrive cut, and then the label does not sum to 0 in it)."""
-    pytest.importorskip("lightgbm")
-    pytest.importorskip("torch")
-    piece37 = load("piece37", "scripts/3_rq3_travel/37_nonlinear_heads.py")
-    rng = np.random.default_rng(3)
-    cells = np.array(["a"] * 4 + ["b"] * 3 + ["c"] * 5 + ["alone"])
-    y, f = rng.normal(size=13) + 2.0, rng.normal(size=13)                    # y is NOT centred in its cells
+def test_learning_curve_labels_use_only_the_training_counts_of_inner_fits(tmp_path, monkeypatch):
+    """The paper-only build has the public per-fit choices and no field or epoch Parquet files."""
+    piece52 = load("piece52", "scripts/5_figures/52_finetune_figures.py")
+    monkeypatch.setattr(piece52, "R", tmp_path)
+    monkeypatch.setattr(piece52.F, "ORDER", ["kenya_oaf"])
+    monkeypatch.delenv("CROPYIELD_FINETUNE_SOURCE", raising=False)
+    piece = tmp_path / "13_finetune"
+    piece.mkdir()
+    pd.DataFrame(dict(data_set="kenya_oaf", config="g01", epoch=[0, 1], val_r2=[0.2, 0.3],
+                      train_loss=[1, 0.8])).to_csv(piece / "curves_summary.csv", index=False)
+    pd.DataFrame([dict(data_set="kenya_oaf", config="g01", best_epoch=1, val_mse=0.7)]).to_csv(
+        piece / "best_per_setting.csv", index=False)
+    pd.DataFrame(dict(data_set="kenya_oaf", level=["outer", "inner", "inner", "inner"],
+                      n_fit=[1700, 900, 1200, 1], arm=["PF", "PF", "PF", "other"])).to_csv(
+        piece / "choices.csv", index=False)
+    pd.DataFrame(dict(data_set=["kenya_oaf", "pooled"], validation=-1., validation_min=-2., validation_max=0.,
+                      test=0., test_low=-1., test_high=1., test_p_holm=1.)).to_csv(tmp_path / "promised.csv", index=False)
+    fig = piece52.fig_curves(facts=tmp_path)
+    try:
+        assert fig.axes[0].get_title(loc="right") == "n = 1,050"
+    finally:
+        piece52.plt.close(fig)
 
-    def loss(values):
-        return 0.5 * np.sum(((values - scores.cell_mean(values, cells)) - (y - scores.cell_mean(y, cells))) ** 2)
 
-    step = 1e-6
-    numeric = np.array([(loss(f + step * np.eye(13)[i]) - loss(f - step * np.eye(13)[i])) / (2 * step)
-                        for i in range(13)])
-    gradient, hessian = piece37.within_objective(cells)(y, f)
-    assert np.allclose(gradient, numeric, atol=1e-6)
-    assert gradient[-1] == 0 and hessian[-1] == 0                            # a cell of one field cannot learn
-    assert np.allclose(hessian[:4], 1 - 1 / 4)
+@pytest.mark.parametrize(("piece", "upstream"), [
+    ("51", "14"), ("52", "15"), ("53", "14 22"), ("54", "22"),
+    ("61", "14 15"), ("62", "14"), ("63", "14 22"),
+])
+def test_paper_entry_points_stop_before_mixing_fine_tuning_runs(piece, upstream, tmp_path, monkeypatch):
+    import json
+    from pathlib import Path
+    import runpy
+    import shutil
+
+    root = Path(__file__).resolve().parents[1]
+    for folder in ["5_figures", "6_tables"]:
+        shutil.copytree(root / "scripts" / folder, tmp_path / "scripts" / folder, ignore=shutil.ignore_patterns("__pycache__"))
+    results = tmp_path / "results"
+    archive = results / "13_finetune_gpu_run"
+    archive.mkdir(parents=True)
+    (archive / "manifest.json").write_text(json.dumps({"made_from": {"predictions_sha256": "a" * 64}}))
+    for name in ["chosen.csv", "choices.csv", "curves_summary.csv", "best_per_setting.csv"]:
+        (archive / name).touch()
+    for name in ["14_ladder", "15_finetune_facts", "22_where"]:
+        folder = results / name
+        folder.mkdir()
+        (folder / "finetune_source.json").write_text(json.dumps({"source": "13_finetune", "sha256": "b" * 64}))
+    script = next((tmp_path / "scripts").glob(f"*/{piece}_*.py"))
+    monkeypatch.setenv("CROPYIELD_FINETUNE_SOURCE", "archive")
+    monkeypatch.chdir(tmp_path)
+    with pytest.raises(ValueError, match=f"python run_all.py {upstream}'"):
+        runpy.run_path(str(script), run_name="__main__")
+    assert not (results / "figures").exists() and not (tmp_path / "report/generated").exists()

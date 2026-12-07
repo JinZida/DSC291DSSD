@@ -3,6 +3,17 @@
 /data/*
 !/data/.gitkeep
 
+# My personal debug output: never enters git
+/results_debug/
+
+# Local review files and alternate manuscript builds
+/.vscode/
+/debug/
+/output/
+/tmp/
+/report_lean/
+/florian_codereview.txt
+
 # macOS Finder metadata
 .DS_Store
 
@@ -232,6 +243,7 @@ __marimo__/
 # A run with a cleaning table writes into its own folder (results/chunks__<table>), so the rule
 # covers each results folder.
 /results/**/*.parquet
+/results/**/*.duckdb
 /results/**/*.log
 
 # The store of the fine-tuning runs (one line per training run, with predictions per field).
@@ -241,6 +253,7 @@ __marimo__/
 # and for the vector cache of piece 33 (one row per field).
 /old/**/*.parquet
 /old/**/*.jsonl
+/old/**/*.npz
 /results/**/*.npz
 
 # the saved GPU run of the fine-tuned network: its fold files are results, not build parts

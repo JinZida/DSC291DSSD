@@ -1,16 +1,26 @@
-"""15 - Fine-tuning facts (RQ1): numbers for the paper; fits nothing.
+"""15  Facts of the fine-tuning run of piece 13, for the paper (RQ1). No model is fitted.
 
-  recipe.json, network.csv   network size and training recipe   (needs torch)
-  steps.csv                  gradient steps of each final fit   (needs torch)
-  promised.csv               inner-fold "promised" gain vs test gain of PF
-  agreement.csv              correlation of member predictions (all / inside villages)
+    recipe.json     the network and one training run, read from src/cropyield/finetune.py: layers, sizes, optimizer,
+                    the 12 settings, epochs, seeds                                              (needs torch)
+    network.csv     each part of the network: how many numbers it holds, how many of them are trained, and
+                    is the part used with our input                                             (needs torch)
+    steps.csv       each final fit (data set x test fold): fields, batches per epoch, the chosen setting and
+                    epochs, gradient steps = batches per epoch x epochs                         (needs torch)
+    promised.csv    fine-tuned against frozen, RMSE change in %: what the inner folds promised at the chosen
+                    setting and epochs, and what the test folds delivered
+    agreement.csv   how alike are the members of the ladder: the correlation of the test predictions of two
+                    members, over all fields and inside villages                                (piece 14)
 
-Note: recipe and network are read from the rewritten finetune.py, while steps
-and promised come from the saved GPU run (older code). Check the two agree.
-
-In:  results/13_finetune_gpu_run/, results/14_ladder/predictions.parquet
-Out: results/15_finetune_facts/
-Run: PYTHONPATH=src python scripts/1_rq1_value/15_finetune_facts.py   (~3 min)
+Reads the selected piece-13 run (PIECE below) and results/14_ladder/predictions.parquet.
+The paper uses results/13_finetune_gpu_run/. A local run writes results/13_finetune/.
+Set CROPYIELD_FINETUNE_SOURCE to archive or current to select a source explicitly.
+The recipe and network counts describe the rewritten finetune.py. Step counts combine the saved
+GPU choices with batch counts from the rewrite. Promised gains come from the saved curves and scores.
+Writes results/15_finetune_facts/, including agreement_summary.csv for the pairs of members.
+Run from the repository folder with the Python that has torch:
+    $env:PYTHONPATH = "src"
+    C:/Users/flori/.venvs/fm-gpu/Scripts/python.exe scripts/1_rq1_value/15_finetune_facts.py          (about 3 minutes)
+A Python with no torch writes promised.csv, agreement.csv and agreement_summary.csv.
 """
 import itertools
 import json
@@ -20,9 +30,10 @@ import numpy as np
 import pandas as pd
 
 from cropyield import data, scores, splits
+from cropyield.finetune_results import finish_derived, run_directory, source_of, write_receipt
 
 OUT = Path("results/15_finetune_facts")
-PIECE = Path("results/13_finetune_gpu_run")      # the saved run of piece 13
+RESULTS = Path("results")      # the saved run of piece 13
 LADDER = Path("results/14_ladder")
 FROZEN = ["P", "GL", "GB", "OE", "AE", "TS", "MK"]              # the seven frozen foundation models
 SPECTRAL = ["A1", "M", "G"]
@@ -171,10 +182,30 @@ def agreement_summary(table):
                   r_inside_least=("r_inside", "min")).reset_index()
 
 
+def agreement_inputs(ladder, network):
+    """Use PF from the selected fine-tuning run, aligned to the other members' fields and folds."""
+    keys = ["data_set", "fold", "field_season_id", "cell"]
+    columns = [*keys, "arm", "p"]
+    other = ladder.loc[ladder.arm.isin(SPECTRAL + FROZEN), columns]
+    pf = network.loc[network.arm == "PF", columns]
+    expected = pd.MultiIndex.from_frame(other.loc[other.arm == "M", keys])
+    actual = pd.MultiIndex.from_frame(pf[keys])
+    if not actual.is_unique or not expected.is_unique or not expected.symmetric_difference(actual).empty:
+        raise ValueError("The fine-tuning run and the ladder have different PF field or fold keys")
+    return pd.concat([other, pf], ignore_index=True)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
+    PIECE = run_directory(RESULTS, ("curves.parquet", "choices.csv", "paired.csv", "predictions.parquet"))
+    print("fine-tuning facts from", PIECE, flush=True)
     curves = pd.read_parquet(PIECE / "curves.parquet")
     choices = pd.read_csv(PIECE / "choices.csv")
+    outer = choices.loc[choices.level == "outer", ["data_set", "fold"]]
+    expected = pd.MultiIndex.from_product([data.SCORED, splits.OPEN_FOLDS], names=outer.columns)
+    if outer.duplicated().any() or not expected.symmetric_difference(pd.MultiIndex.from_frame(outer)).empty:
+        raise ValueError(f"Outer fine-tuning choices must cover exactly the scored surveys and folds in {PIECE / 'choices.csv'}")
+    source = source_of(PIECE)
 
     start = curves[(curves.level == "outer") & (curves.epoch == 0)]
     spread = start.groupby(["data_set", "fold", "inner_fold"]).val_mse.agg(lambda v: v.max() / v.min() - 1).max()
@@ -182,13 +213,15 @@ if __name__ == "__main__":
     assert spread < 1e-4
 
     table = promised(curves, choices, pd.read_csv(PIECE / "paired.csv"))
-    pooled = scores.pooled_effect(pd.read_parquet(PIECE / "predictions.parquet"), "PF", "P0")
+    network_predictions = pd.read_parquet(PIECE / "predictions.parquet")
+    pooled = scores.pooled_effect(network_predictions, "PF", "P0")
     table = with_the_mean(table, pooled)
+    write_receipt(OUT)
     table.to_csv(OUT / "promised.csv", index=False)
     print(table.round(2).to_string(index=False))
 
     members = SPECTRAL + FROZEN + ["PF"]
-    alike = agreement(pd.read_parquet(LADDER / "predictions.parquet"), members)
+    alike = agreement(agreement_inputs(pd.read_parquet(LADDER / "predictions.parquet"), network_predictions), members)
     alike.to_csv(OUT / "agreement.csv", index=False)
     agreement_summary(alike[~alike.a.eq("PF") & ~alike.b.eq("PF")]).to_csv(OUT / "agreement_summary.csv", index=False)
     print(pd.read_csv(OUT / "agreement_summary.csv").round(3).to_string(index=False))
@@ -196,7 +229,7 @@ if __name__ == "__main__":
     try:
         from cropyield import finetune
     except ImportError:
-        print("no torch: recipe.json, network.csv and steps.csv are not written")
+        print("no torch: recipe.json, network.csv and steps.csv are not written; run piece 15 with torch for the full paper")
     else:
         parts, model = network(finetune)
         parts.to_csv(OUT / "network.csv", index=False)
@@ -204,6 +237,7 @@ if __name__ == "__main__":
         print(parts.to_string(index=False))
         taken = steps(finetune, choices)
         taken.to_csv(OUT / "steps.csv", index=False)
+        finish_derived(OUT, PIECE, source)
         print(taken.groupby("data_set").agg(train=("train", "median"), batch=("batch", "first"),
                                             steps_per_epoch=("steps_per_epoch", "median"), epochs=("epochs", "median"),
                                             steps_least=("steps", "min"), steps_most=("steps", "max")).to_string())

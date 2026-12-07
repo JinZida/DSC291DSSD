@@ -1,0 +1,17 @@
+inputs,balanced_accuracy,chance,input
+as it is,0.8684931429545671,0.125,GL
+centred in its village,0.16503387575977058,0.125,GL
+as it is,0.5039089305538562,0.125,A1
+centred in its village,0.1490266500311979,0.125,A1
+as it is,0.8956131170151461,0.125,M
+centred in its village,0.21422249359794993,0.125,M
+as it is,0.8320028930876869,0.125,P
+centred in its village,0.18370613530222119,0.125,P
+as it is,0.8991705861825481,0.125,GB
+centred in its village,0.1749347520615389,0.125,GB
+as it is,0.8710728637249666,0.125,OE
+centred in its village,0.16992062338433825,0.125,OE
+as it is,0.9805771619433485,0.125,AE
+centred in its village,0.1548206825887929,0.125,AE
+as it is,0.9402309962828009,0.125,TS
+centred in its village,0.18285003545402934,0.125,TS

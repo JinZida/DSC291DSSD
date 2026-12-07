@@ -1,8 +1,9 @@
 \section{Results}
 \label{sec:results}
 
-All results come from development folds 1--4; the locked fold 0 has not been scored. Intervals are 95\,\% intervals
-from 2,000 paired re-draws of villages.
+All results use the historically open fields from development folds 1--4 (Appendix~C).
+The spatial sensitivity check reassigns folds within that cohort (\hyperref[app:tuning]{Appendix~G.3}).
+Intervals are 95\,\% intervals from 2,000 paired village resamples.
 
 % ---------------------------------------------------------------------------------------------------------------
 \subsection{RQ1 Value}
@@ -10,7 +11,7 @@ from 2,000 paired re-draws of villages.
 \RQ{RQ1}{Value}{How much do satellite features add to a model that knows only the place and the year?}
 
 \lead{Answer.} Satellite data add clearly: the full ladder lowers the RMSE by 6.8\,\% (5.4 to 8.3) relative to
-place and year and raises the median $R^2$ on unseen villages from 0.19 to 0.28. More than four fifths of the gain
+place and year and raises the median $R^2$ on buffered spatial folds from 0.19 to 0.28. More than four fifths of the gain
 come from simple learners on monthly spectral features; frozen foundation-model embeddings add a little, a
 fine-tuned foundation model adds nothing, and no learned combiner improves on a weighted sum
 (Figure~\ref{fig:ladder}, Table~\ref{tab:rq1}).
@@ -18,7 +19,7 @@ fine-tuned foundation model adds nothing, and no learned combiner improves on a 
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\linewidth]{figures/51_ladder.png}
-\caption{The step-up ladder on unseen villages. (a) $R^2$ of the stack of each rung: one line per survey, the
+\caption{The step-up ladder on buffered spatial folds. (a) $R^2$ of the stack of each rung: one line per survey, the
 median in black. (b) Mean relative change in RMSE over the nine surveys against the rung below and, below the
 line, of each learned combiner against the weighted sum on the same members; filled markers: the interval
 excludes zero.}
@@ -42,7 +43,7 @@ representations computed from the season's own imagery change the RMSE by $-0.6$
 cannot be told from zero, and AlphaEarth and TESSERA by $-1.5$\,\% ($-2.0$ to $-1.0$). These two draw on more
 sensors and on the whole calendar year, so their gain is a gain from more input data at least as much as from a
 learned representation. Second, embeddings mostly \emph{replace} spectral features rather than add to them: on its
-own an embedding predicts as well as the monthly bands or better, but in the stack the frozen models take over
+own every embedding but Presto predicts as well as the monthly bands or better, but in the stack the frozen models take over
 most of the weight of the spectral members (Appendix~D, Figure~\ref{fig:members}). Nor does size order the models
 (Table~\ref{tab:models}): on its own, the largest encoder, AlphaEarth with about 480 million parameters, reaches a
 median $R^2$ of 0.15, Galileo-tiny with five million 0.17, and random filters that were never trained 0.18 on the
@@ -53,11 +54,10 @@ Fine-tuned Presto changes the RMSE of the stack by $+0.02$\,\% ($-0.04$ to $+0.0
 Figure~\ref{fig:curves} shows why. The training loss falls in every survey, so the network does learn from the
 yields; the validation error on the inner folds moves little, and noisily, around the frozen start
 (Figure~\ref{fig:curves}a). Each fit then takes the best of 12 settings and 41 epochs on this noisy curve. At the
-chosen point the validation folds promise an RMSE 3.6\,\% below the frozen network on average, and up to 10\,\%
+chosen point the validation folds promise an RMSE 3.6\,\% below the frozen network on average, and up to 11\,\%
 in single fits. On the test folds the fine-tuned network is 0.4\,\% better ($-1.3$ to $+0.5$), clearly in one
 survey of nine, and in no survey does the test gain reach the promised one (Figure~\ref{fig:curves}b): the
-lowest point of many noisy curves is optimistic. Neither the twelve settings nor the size of the survey changes
-the picture; Kenya, with about 10,000 training fields per fit, gains 0.5\,\% (not clear). What these labels can
+lowest point of many noisy curves is optimistic. The size of the survey does not change the picture; Kenya, with about 10,000 training fields per fit, gains 0.5\,\% (not clear). What these labels can
 teach, the ridge head on the frozen vector already extracts.
 
 \begin{figure*}[!htbp]
@@ -65,8 +65,8 @@ teach, the ridge head on the frozen vector already extracts.
 \includegraphics[width=\linewidth]{figures/52_finetune_curves.png}
 \caption{Fine-tuning of Presto. (a) Learning curves per survey, as shares of the variance: training loss
 (orange) and validation error on the inner folds (blue) of the setting with the lowest mean validation error;
-mean of the twelve curve runs of a survey (four test folds, three inner folds each), each with $n$ training
-fields. Grey: the other eleven settings; dotted: the frozen network, before any step. (b) RMSE of the fine-tuned
+mean of the twelve curve runs of a survey (four test folds, three inner folds each). Here $n$ is their median
+training-set size. Grey: the other eleven settings; dotted: the frozen network, before any step. (b) RMSE of the fine-tuned
 network against its frozen twin: on the validation folds at the chosen setting and number of epochs (open blue;
 line: the four fits of a survey) and on the test folds (green, 95\,\% interval; filled: clear after Holm
 correction).}
@@ -77,7 +77,7 @@ correction).}
 A random forest on the member predictions is indistinguishable from the weighted sum ($+0.3$\,\%, $-0.7$ to
 $+1.5$); free least-squares weights, boosted trees and a neural network are worse, by 16, 6.5 and 9.3\,\%. The
 members do not interact in a way a sum misses, and the non-negativity constraint is what keeps the stack stable:
-the free combinations fail in the small surveys (Appendix~D).
+the free weights and the network fail in the small surveys (Appendix~D).
 
 \input{generated/tab_rq1}
 
@@ -113,8 +113,7 @@ with 95\,\% intervals, and their paired difference (bold: clear).}
 On average 47\,\% of the yield variance lies between village-seasons ($s$ from 0.20 to 0.68). The skill is
 divided differently: 81\,\% of the mean $R^2$ of the top stack is its between part, and the between part exceeds
 the inside part in eight of nine surveys, clearly in six. $R^2_{\text{between}}$ is 0.29 to 0.77 in these eight,
-and $R^2_{\text{inside}}$ is 0.00 to 0.18 in all nine. The exception is Malawi 2023, the smallest survey, where
-no stack finds the villages; in Malawi 2020 the two parts are about equal. A village-season with a single field counts
+and $R^2_{\text{inside}}$ is 0.00 to 0.18 in all nine. The exception is Malawi 2023, the smallest survey, where the top stack does not find the villages; in Malawi 2020 the two parts are about equal. A village-season with a single field counts
 wholly as ``between'', but the result does not rest on this: on village-seasons of three or more fields the two
 parts are 0.21 and 0.06 (Appendix~E). This is the plain reading of the scores of RQ1 and not a strength of the
 models: most of what a field-level yield model knows is which village does well.
@@ -134,12 +133,11 @@ data contribute more than the RMSE suggests: they supply the whole of the inside
 \paragraph{Two scores for the inside part.}
 Inside villages the top stack reaches an $R^2$ of 0.00 to 0.18 and a rank correlation of 0.05 to 0.41
 (Table~\ref{tab:rq2}). The two numbers answer different questions and are not comparable
-(Section~\ref{sec:where}): the first asks whether the tonnes are right, the second whether the order is. At home
-they tell one story on two scales. The squared rank correlation is close to $R^2_{\text{inside}}$ in every
-survey, so the predicted deviations are not miscalibrated; the signal is modest. A mean rank correlation of 0.27
-corresponds to about 7\,\% of the rank variance. It is above zero in eight of nine surveys and, as RQ4 shows,
-useful for targeting: a visit list by the top stack finds 31\,\% of the weakest fifth of a village against 20\,\%
-by chance. The two scores part ways in RQ3, where the level fails and the order does not.
+(Section~\ref{sec:where}): the first asks whether the tonnes are right, the second whether the order is. Here they tell one story on two scales. The squared rank correlation is close to $R^2_{\text{inside}}$ in every
+survey, which suggests that the scale of the predicted deviations is not far off; it is not a test of
+calibration. The signal is modest. A mean rank correlation of 0.27
+corresponds to about 7\,\% of the rank variance. It is clearly above zero in eight of nine surveys; RQ4 asks whether it is enough to act on.
+The two scores part ways in RQ3, where the level falls more than the order inside villages.
 
 \paragraph{This season's crop, and in part the land.}
 Averaged over the nine surveys, ridge regression on this season's monthly bands orders the fields of a village
@@ -155,168 +153,155 @@ In Zimbabwe 2024 the two crop-cut boxes of a field correlate at 0.87, which give
 0.93 over all fields and of 0.87 inside villages. The top stack reaches a third of this ceiling over all fields
 (0.32, 0.26 to 0.37) and a tenth of it inside villages (0.10, 0.01 to 0.17; Appendix~E). Random error between
 two cuts therefore does not explain the small inside part. What the ceiling leaves out remains open: the
-position of the field, the distance between a cut of a few tens of square metres and the whole field, and pixels
+position of the field, the distance between a small cut and the whole field, and pixels
 of 10 to 20\,m on fields of a fraction of a hectare. One such cause is visible in the data. In Tanzania 40\,\%
 and in Kenya 14\,\% of the fields have exactly the same imagery as another field of their village-season, and
 both surveys are among the three with the lowest rank inside villages. The third, Rwanda, has almost no such
 fields, so this is not the only cause.
 
-\lead{From where to what travels.} The split describes a model at home: it is tested in the country in which it
-was trained, and its largest part, the between part, rests on knowing the yield level of places. In a country
-without labels that level is exactly what is unknown. The split thus predicts what should fail there and leaves
-open what might survive: the small inside part, which is this season's crop seen from space and owes nothing to
-place. RQ3 tests both.
+\lead{From where to what travels.} The largest part of the score comes from estimating village means
+within the training survey. In a country without labels, the model must infer those means and the ordering
+of fields from relationships learned elsewhere. RQ3 tests how well each transfers.
 
 % ---------------------------------------------------------------------------------------------------------------
 \subsection{RQ3 Travel}
 \label{sec:rq3}
-\RQ{RQ3}{Travel}{Which part of the skill survives in a country the model never saw, and which training
-target---tonnes, a survey-wise z-score, or the deviation from the village mean---preserves it?}
+\RQ{RQ3}{Travel}{How well can a model trained abroad rank villages by mean yield and fields by their
+deviation from that mean? Does training on deviations improve the field ranking?}
 
-\lead{Answer.} The yield level and the order of villages stay at home; the order of fields inside villages
-travels. Each step of harmonisation of the training target adds to that order in a held-out country: tonnes
-0.185, z-score 0.211, village-centred 0.253. The reason is the one of Section~\ref{sec:targets}: a head trained on
-pooled tonnes carries the relation between villages into its slope, and centring takes it out.
+\lead{Answer.} Moving from local training to a held-out country costs the tonnes-trained stack
+more of its ability to rank villages than to rank fields inside them. For the field ranking,
+the choice of training target matters. The same eight satellite inputs give a mean rank
+correlation of 0.232 when the stack learns yield in tonnes and 0.288 when it learns how far
+each field lies above or below its village-season mean.
 
 \begin{figure*}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/54_what_travels.png}
-\caption{What travels (T1). Four scores of the same predictions at home (unseen villages of the own survey, blue)
-and abroad (a country the model never saw, orange); arrows run from home to abroad; mean of nine surveys.}
-\label{fig:travels}
+\includegraphics[width=\linewidth]{figures/54_rq3_travel.png}
+\caption{Local and foreign training on the same test fields. (a) Rank correlations of village-season
+means and of field deviations, averaged over nine surveys. The centred model supplies field deviations
+only. The dotted line gives the corresponding local score of the top RQ2 stack
+(Table~\ref{tab:rq2}). (b) Change in the transferred rank of field deviations from centring
+relative to tonnes. Filled survey points pass Holm correction across nine surveys. The diamond
+gives the equal-survey mean. Intervals use 2,000 paired village resamples.}
+\Description{For the tonnes-trained stack, village-mean correlation drops more under transfer than field-deviation correlation. A forest plot gives the change from centring in each survey.}
+\label{fig:rq3travel}
 \end{figure*}
 
-\paragraph{What travels.}
-Scored for the level, the Galileo head on tonnes loses half its skill abroad: the Pearson correlation of
-predicted and observed yield falls from 0.40 to 0.20, and in seven of nine surveys no model trained abroad
-reaches an $R^2$ surely above zero (Appendix~F), which reproduces Adjei~\cite{adjei2026}. The order of villages is lost as
-well: the rank correlation of village means falls from 0.51 to 0.23. The order inside villages is not. For the
-tonnes head it is 0.212 at home and 0.185 abroad; for the centred head 0.222 at home and 0.253 abroad
-(Figure~\ref{fig:travels}). A model that has never seen a country orders the fields of its villages as well as a
-model trained there.
+\paragraph{Which part of the ranking travels?}
+A field with a high yield can belong to a productive village, can outperform its neighbours,
+or both. Figure~\ref{fig:rq3travel}a shows how well these two distinctions
+survive when the model learns from other countries. For village-season means, the rank correlation
+falls from 0.558 with local training to 0.400 with foreign training, a loss of 0.158
+(0.097 to 0.221). For field deviations, it falls from 0.277 to 0.232, a loss of 0.045
+(0.022 to 0.071). Each of the eight individual heads also shows a larger observed loss for
+village means.
 
-\paragraph{Each step of harmonisation adds.}
-Abroad, the survey-wise z-score raises the rank inside villages over tonnes by 0.026 (0.014 to 0.040) and the
-village-centred target by 0.068 (0.047 to 0.090), in nine of nine surveys and clearly in five
-(Table~\ref{tab:targets}). The same ordering of the three targets holds for seasonal indices and for monthly
-bands (Appendix~G, Figure~\ref{fig:targets}). At home the targets tie: tonnes and z-score must coincide (P6), and the centred head does not differ from
-them either (at most 0.011, not clear). The second tie is not guaranteed by the algebra; it says that within one
-survey villages differ for the same reasons as fields, and it locates the bend of the tonnes head in the pooling
-of surveys.
+\paragraph{What changes when the model learns from neighbours?}
+The survey z-score is an intermediate case. It puts all training surveys on a common yield
+scale while preserving the differences between villages in each survey. That step alone
+raises the transferred stack's field rank from 0.232 to 0.260. Village centring removes the
+village-season mean from the imagery and the yield, raising the rank a further 0.028
+(0.014 to 0.043), to 0.288. The total gain over tonnes is 0.056 (0.039 to 0.075).
+It is positive in eight of nine surveys and passes Holm correction in five. Kenya and Zimbabwe
+2024 have estimates close to zero (Figure~\ref{fig:rq3travel}b).
 
-\input{generated/tab_targets}
+Figure~\ref{fig:three-targets} shows how widely this ordering holds. Reading down the
+held-out-country panel, the centred fit ranks first and the tonnes fit last for every input,
+from seasonal indices alone to the frozen embeddings. The size of the gain varies.
+For seasonal indices the three scores are 0.173, 0.213 and 0.229. AlphaEarth gains only 0.015
+over tonnes and is the one head whose paired interval includes zero (Table~\ref{tab:rq3}).
+In the local panel the three estimates are much closer. Presto is the only head with a
+paired interval wholly above zero for centring over tonnes. For the stack the local change is
+$-0.008$ ($-0.041$ to $+0.020$), so the gain abroad exceeds the gain at home by
+0.065 (0.034 to 0.101).
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{figures/54_centre_what.png}
-\caption{Which side to centre (T3). Seven ridge heads on the Galileo embedding at home and abroad; the numbers
-give the paired difference to the tonnes head abroad.}
-\label{fig:centrewhat}
-\end{figure}
-
-\paragraph{The damage is done by the between-village cross-product.}
-Property (P3) names two routes by which between-village variation can bend a pooled slope: the cross-product
-$c_B$, which only the tonnes head carries, and the scatter $S_B$, which a head on the centred yield with raw
-inputs still carries. Figure~\ref{fig:centrewhat} separates them. Centring only the yield, only the inputs, or
-both, and the Mundlak head, all reach 0.249 to 0.253 abroad and differ from one another by at most 0.004.
-Removing $c_B$ alone recovers the whole gain. The survey-wise z-score, which removes only the survey part of
-$c_B$, recovers about two fifths of it. A practical point follows: centring the inputs alone, which needs no
-centred target in training and no yield in the test country, is sufficient.
-
-\paragraph{The tonnes head is rotated, not uninformed.}
-The within-village predictions of the tonnes head correlate $\rho_h=0.72$ with those of the centred head;
-property (P5) then predicts a rank of $0.72\times0.253=0.182$, and the observed rank is 0.185. For the z head,
-$\rho_h=0.80$ predicts 0.202 against an observed 0.211. The product is exact only if the residual term of (P5)
-is zero, which nothing guarantees; that it comes this close says that the tonnes head holds almost no
-within-village signal that the centred head lacks. Its loss is a rotation of the slope, not a loss of information
-in the embedding (Appendix~G, Figure~\ref{fig:bend}).
-
-\paragraph{The embedding mostly encodes place.}
-On average 22\,\% of the variance of a Galileo dimension lies between countries, against 8\,\% for the yield, and
-a linear classifier recovers the country of a field from the raw embedding in 87\,\% of cases but from the
-village-centred embedding in 16\,\% (chance 12.5\,\%; Appendix~G, Figure~\ref{fig:where}). This is consistent
-with reports that Earth-observation embeddings encode location~\cite{zhang2026,peres2026} and with the mechanism
-of (P2); it does not prove that the relation between yield and inputs is the same in every country.
-
-\paragraph{When centring helps.}
-Three situations can be told apart; they are concepts, and the data place us among them. (A) The relations inside
-and between villages agree ($c_B=S_B\beta_C$): centring gives no advantage. This is what we see at home, where the
-tonnes and the centred head tie. (B) The relation inside villages is stable, but the relations between villages
-and surveys interfere: centring improves transfer. This is what we see when surveys of several countries are
-pooled. (C) The relation inside villages itself differs between environments: centring cannot solve transfer.
-This holds in part: a centred head trained on a foreign pool of the size of the local training set ranks fields
-worse than the local head (by 0.103, 0.080 to 0.129), so that one local field is worth roughly four to seven
-foreign ones (Appendix~G.9). Our results are consistent with (B), with some of (C).
-
-\paragraph{Robustness.}
-\emph{Representations.} The gain of the centred target holds for every frozen foundation model except AlphaEarth,
-for boosted trees on the embedding, and for a non-negative stack of ten models (0.213 to 0.286); a target that
-keeps only the order of the fields inside each training village gives the same result. \emph{The training pool}
-(P7). With the local survey alone, centring gains nothing ($+0.011$, not clear). Adding all foreign surveys, with
-the test fields unchanged, gives the centred head $+0.062$ over tonnes (0.040 to 0.086) and lifts the centred head
-itself by 0.040; the same mixed pool cut to the size of the local survey gives no gain ($+0.005$). Mixing creates
-the bend, and size lets the centred head profit from removing it. \emph{Controls.} The centred Galileo head beats
-each of fifteen heads that see terrain, soil, weather or image-acquisition facts but no pixel in six of nine
-surveys; the tonnes head does so in three. \emph{Learners} (Table~\ref{tab:family}). Boosted trees reproduce the
-pattern of the linear head, with centred inputs and with a within loss on raw inputs: a clear gain abroad and none
-at home. For a small neural network, a weaker head than ridge under either objective, the gain cannot be told
-from zero. Three statements summarise this: the exact relation of equation~\eqref{eq:gap} is specific to ridge;
-the underlying phenomenon also occurs in a non-linear learner; and the size of the benefit depends on the data,
-the model and the task.
-
-\input{generated/tab_family}
-
-\lead{What the result does not show.} The gain is in the order of fields inside villages, not in tonnes: a
-centred head predicts no level. Nine surveys in six countries, five of them from one programme, are few to state
-a general rule, and folds 1--4 were examined repeatedly; the single pre-registered test on the locked fold is the
-pooled difference between the centred and the tonnes head.
-
-% ---------------------------------------------------------------------------------------------------------------
-\subsection{RQ4 Use}
-\label{sec:rq4}
-\RQ{RQ4}{Use}{With a fixed number of field visits per village, what share of the lowest-yielding fields does a
-satellite list find, in the own country and in a country with no local labels?}
-
-\lead{Why this is the last question.} RQ1 measured how much skill the models have, RQ2 where it lies, and RQ3
-showed that the order of neighbouring fields survives in a country without labels. What remains is whether that
-order is good enough to act on.
-
-\lead{Answer.} A visit list from a satellite model finds about one and a half times as many of the weakest fields
-as a random list, and equally well in a country that contributed no label: visiting a fifth of the fields of each
-village reaches 31\,\% of its weakest fifth, against 20\,\% by chance. Place and year, which carry a fifth of the
-variance of yield, are worth nothing here.
-
+% The earlier draft kept the head-by-head chart in report/supplement. The table gives the paired intervals.
 \begin{figure*}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/55_visit_curves.png}
-\caption{Visit lists inside villages. (a, b) Recall of the weakest fifth of the fields of each village-season when
-10 to 50\,\% of its fields are visited in the order of a model's prediction, at home and abroad. (c) Precision of
-the best lists. Mean of nine surveys with 95\,\% intervals; dashed: a list in random order.}
+\includegraphics[width=\linewidth]{figures/54_three_targets.png}
+\caption{Field-deviation ranks under the three fitting procedures. Each row uses the same
+satellite representation across fits on tonnes, survey-standardised yields, and village-centred
+inputs and yields. The panels show (a) buffered spatial folds within each survey and (b) a
+held-out country. Diamonds give the stack and circles the eight ridge heads.
+Each point averages nine survey correlations. Bars give pointwise 95\,\% intervals for each
+score from 2,000 village resamples. Table~\ref{tab:rq3} gives the paired intervals for
+differences between fits on the same fields.}
+\Description{Two panels show tonnes, survey z-score and village-centred fits. The centred point is
+furthest right for the stack and every individual head in the held-out country. The local stack's
+centred point lies slightly below its tonnes point.}
+\label{fig:three-targets}
+\end{figure*}
+
+\input{generated/tab_rq3}
+
+\paragraph{Why might centring help?}
+A head trained on tonnes can use a feature both because it separates productive villages
+and because it distinguishes neighbouring fields. If those relationships differ, pooling them
+can change which neighbours the head ranks lowest (equation~\eqref{eq:gap}).
+We checked this explanation two ways. First, centring just the inputs or just the yields
+removes the between-village cross-product in the idealised fit. In the data, both versions
+come within 0.013 of the fully centred rank for every head under transfer. Second, a linear
+classifier identifies the country from the raw inputs with 50--98\,\% balanced accuracy
+across the eight inputs. After centring, accuracy falls to 15--21\,\%, against 12.5\,\%
+by chance (Figure~\ref{fig:why}). Village means evidently carry information about location.
+The fitted comparisons also change scaling, eligible fields, penalties or stack weights, so
+they leave room for more than one explanation.
+
+\paragraph{How sensitive is the gain?}
+The primary score ranks field deviations across each survey. To compare neighbours directly,
+we also ranked fields separately within each of 1,931 village-seasons with variable yields
+and gave each village-season equal weight within its survey. The transferred stack again
+improves, from 0.189 to 0.242 (gain 0.053, 0.023 to 0.084).
+
+The transferred gain persists at all 17 fixed ridge penalties and when whole source countries
+choose the penalty (\hyperref[app:tuning]{Appendix~G.3}). Keeping whole spatial clusters
+together also gives a local gain of 0.026 (0.002 to 0.048), alongside a larger foreign gain
+of 0.064 (0.046 to 0.084). The foreign-minus-local contrast is then 0.038 (0.012 to 0.069).
+The local result therefore depends on the split. Across the fitting choices examined here,
+the more consistent finding is that training on deviations improves the ranking of fields
+in these held-out countries. RQ4 asks how much that improvement matters when only the
+lowest-ranked fields receive a visit.
+
+% ---------------------------------------------------------------------------------------------------------------
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/55_visit_lists.png}
+\caption{Recall of the lowest-yielding fifth in each village-season of a held-out country.
+Each row compares the centred list with (a) random visits and (b) the tonnes list at the
+same quota. Differences are in percentage points. Labels give eligible village-season counts.
+Filled survey points pass Holm correction across nine surveys within the contrast. Diamonds
+give equal-survey means. Intervals use 2,000 paired village resamples within each survey.}
+\Description{Paired forest plots show consistently higher average recall than random visits and a small, uncertain average difference from the tonnes list.}
 \label{fig:visits}
 \end{figure*}
 
-\paragraph{At home, place is blind inside a village.}
-A list from the place-and-year stack finds 20.6\,\% of the weakest fifth with a fifth of the visits, which is
-chance (20.1\,\%): the fields of a village share their place and their year. Spectral features raise the recall
-to 28.6\,\% and the top stack to 30.9\,\% (27.9 to 33.7). The rung that explained a fifth of the variance in RQ1
-contributes nothing to this decision; everything that helps is satellite data.
+\nextpage % Keep the three-target chart and its paired table together before the visit-list results.
+\subsection{RQ4 Use}
+\label{sec:rq4}
+\RQ{RQ4}{Use}{If visits were limited to one fifth of surveyed fields in each village, what share of
+the lowest-yielding fifth would a model trained abroad have found?}
 
-\paragraph{In a country with no labels, the same recall.}
-Abroad the Galileo head trained on tonnes finds 25.9\,\% of the weakest fifth and the same head trained on the
-village-centred target 30.7\,\% (27.4 to 34.1), a gain of 4.8 points (1.5 to 8.0). A stack of ten satellite
-models reaches 29.8\,\% on tonnes and 30.7\,\% on the centred target; for the stack the target makes no
-difference that we can show. Three routes thus arrive at about 31\,\%, equal to the best list at home, which had
-labels from the same survey.
+\lead{Answer.} On average across surveys, the transferred centred list would reach 31.2\,\% of
+the lowest-yielding fifth. Random visits would reach 20.1\,\% and a list based on the transferred
+tonnes stack would reach 30.7\,\%. The gain over random visits is $+11.1$ percentage points
+(8.1 to 13.8), with six surveys passing Holm correction. The gain over the tonnes list is
+$+0.5$ points ($-2.0$ to $+2.8$). The RQ3 score reflects the full ranking of field deviations.
+Consider a village in which two of ten fields can receive a visit. Exchanging the scores of
+the bottom two fields improves their order if it corrects a reversal, yet the worker still
+visits the same pair. Recall depends on which fields cross the cutoff.
 
-\paragraph{The lists are most useful at their top.}
-With visits to a tenth of the fields, a third of the visits of the centred stack abroad reach a weakest-fifth
-field, against a fifth by chance; the share falls to a quarter when half of the fields are visited
-(Figure~\ref{fig:visits}c).
+\paragraph{What the mean represents.}
+The exercise covers 20,098 fields in 1,257 village-seasons, with 3,982 visit places.
+Kenya contributes 826 lists. Giving each visit place equal weight yields 26.3\,\% recall
+for the centred list, compared with 20.0\,\% for random visits. The primary mean gives Kenya
+one ninth of the weight, as in RQ3. The local centred list reaches 29.3\,\% on that scale. The foreign-minus-local
+difference is $+1.9$ points ($-1.1$ to $+5.1$, Appendix~F).
 
-\lead{What the result does and does not show.} The gain is real but moderate: two of three weakest-fifth fields
-are still missed at this list length. Every list is made at the end of the season, so it finds the fields that
-did worst this season; whether the same farmers do worst in the next is not tested, and elsewhere only a
-minority of fields are persistently low- or high-yielding~\cite{paliwal2023}. We measure the composition of a
-list, not the benefit of acting on it~\cite{jain2019}. And the claim is for lists \emph{inside} villages: across
-the whole area of a new country, where the yield level decides, lists from imagery do not beat lists from
-terrain, soil and weather (Appendix~F).
+\paragraph{Scope for use.}
+Even the transferred centred list misses about two thirds of the lowest-yielding fields
+on the equal-survey measure. The reference is a crop cut in the observed season, and the
+candidate fields are those surveyed. Identifying the same fields before harvest or in a
+later season would require a dated prediction and a separate evaluation~\cite{paliwal2023}.
+The benefit of visiting a selected field would also depend on what the worker could do
+there~\cite{jain2019}.

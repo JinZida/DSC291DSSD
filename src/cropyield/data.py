@@ -8,6 +8,8 @@
 
 THE LOCK: fold 0 (a fifth of the villages) and each field within 2 km of it are kept for one
 final test. load_fields() drops these rows, so no model, no tuning step and no score sees them.
+
+NOTE: THE FOLD 0 IS NEVER USED FOR TRAINING NOR PREDICTION!!!
 """
 import os
 
