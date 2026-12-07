@@ -1,15 +1,17 @@
-"""21  Why is the skill inside villages small? Two tests that can rule a reason out.
+"""21  Why is the skill inside villages small? Two tests for RQ2.
 
 A. THE WRONG YEAR. Does a model need THIS season's pictures? Or do the pictures of the same months
-   one year earlier rank the fields of a village just as well? If they do, the model reads a lasting
-   trait of the land (soil, slope, a good farmer), not this season's crop.
+   one year earlier rank the fields of a village just as well? Skill from the year before may
+   reflect persistent traits such as soil, slope or management. The difference measures the
+   gain in rank from season-aligned imagery.
 
    The pictures: the data file's clearest pass of each season month (12 bands), this season and one
-   year earlier. Not the team pictures: the team file has no pictures of the year before.
+   year earlier. The team pictures in pieces 11-14 contain ten bands for each calendar month
+   of the harvest year only. The two versions of M therefore use different input tables.
 
    For each data set:
      1. fields: a field takes part when one season month is clear in both years.
-        Kenya 2016 and Rwanda 2016 have no pictures one year earlier: these seasons are left out.
+        Kenya 2016 and Rwanda 2016 are left out. Each field has at most one matched month in 2015.
      2. X_true and X_wrong: 12 bands + 5 indices of each month that is used. A value stays only
         where both years have it, so the two tables have the same empty places.
    For each test fold k = 1, 2, 3, 4:
@@ -17,7 +19,7 @@ A. THE WRONG YEAR. Does a model need THIS season's pictures? Or do the pictures 
      4. fit M (Ridge) and G (boosted trees) on the train rows, once on X_true and once on X_wrong;
         predict the test rows
      5. shuffle: the true predictions dealt at random inside each village-season of the test rows,
-        20 times. This is the zero line: no order inside the village.
+        20 times. The mean rank of these 20 shuffles gives the zero line.
    Score: the rank inside villages, on the test rows of the 4 folds together, with 95 % intervals
    from 2000 re-draws of villages. Pairs on the same re-draws:
         true - wrong      does the model need this season's pictures?
@@ -29,10 +31,12 @@ B. TWO CUTS OF ONE FIELD. Zimbabwe 2024 and Malawi 2023 measured fields twice (t
    r = the correlation of the two cuts. reliability = the share of the spread of the label that a
    second measurement would give again: 2r / (1 + r) when the label is the mean of both cuts
    (Zimbabwe 2024), r when the label is the first cut alone (Malawi 2023).
-   No model can have an R2 above the reliability. share = R2 / reliability: how much of what CAN be
-   explained do the stacks S1+ (experiment 11) and S6+ (experiment 12) explain?
+   Under independent measurement errors with equal variance, reliability estimates a ceiling on R2.
+   The share R2 / reliability measures how much of it S1+ (piece 11) and S6+ (piece 12) explain.
    "all" = all fields; "inside" = village-seasons of 3 or more fields, with their means taken out.
 
+The paper uses these wrong-year results in tab_wrongyear. Its tab_ceiling uses L2 and L4 from piece 22.
+Reads the open data file with both years of imagery and repeated yield measurements.
 Writes results/21_why/: predictions.parquet, wrong_year.csv, pairs.csv, shuffle_flags.csv, ceiling.csv
 Reads the stack predictions of results/11_first_ladder/ and results/12_foundation_models/.
 Run from the repository folder:   python scripts/2_rq2_where/21_why.py      (about 15 minutes)
@@ -53,7 +57,10 @@ STACK_FILES = {"S1+": Path("results/11_first_ladder/predictions.parquet"),      
 BANDS = ["b01", "b02", "b03", "b04", "b05", "b06", "b07", "b08", "b8a", "b09", "b11", "b12"]   # of the data file
 FEATURES = sorted(BANDS + features.INDICES)       # the column order: b01 ... b12, b8a, gcvi, mtci, ndmi, ndre, ndvi
 MONTHS = list(range(1, 10))                       # season months: month 1 = the first month of the season
-LEFT_OUT = {"kenya_oaf": 2016, "rwanda_oaf": 2016}    # the year before is before Sentinel-2: no pictures
+# The original exclusion used the following shorthand.
+# the year before is before Sentinel-2: no pictures
+# The archive contains one clear acquisition date in 2015 per survey, giving at most one matched month.
+LEFT_OUT = {"kenya_oaf": 2016, "rwanda_oaf": 2016}
 SHUFFLES = [f"p_shuffle_{d:02d}" for d in range(1, 21)]
 PAIRS = [("true", "wrong"), ("wrong", "shuffle"), ("true", "shuffle")]
 TWO_CUTS = {"zimbabwe_2024": ("box1_into_mt_ha", "box2_into_mt_ha", "mean of both measures"),
@@ -135,6 +142,7 @@ def wrong_year_folds(df, y, X_true, X_wrong):
                 p_wrong = models.trees(X_wrong[train], y_train, X_wrong[test])
             table = df.iloc[test][["field_season_id", "data_set", "village", "cell"]].reset_index(drop=True)
             table = table.assign(model=model, fold=k, y=y[test], p_true=p_true, p_wrong=p_wrong)
+            # zero line: order inside each village-season destroyed
             for column, deal in zip(SHUFFLES, deals):
                 table[column] = p_true[deal]
             tables.append(table)
@@ -274,6 +282,7 @@ if __name__ == "__main__":
         for run in ["new", "shuffled"]:
             for data_set in data_sets:
                 df = fields[fields.data_set == data_set].reset_index(drop=True)
+                # keep fields with at least one month clear in both years
                 keep, X_true, X_wrong = matched_inputs(df, this_season, year_before)
                 df = df[keep].reset_index(drop=True)
                 y = df.yield_t_ha.to_numpy()
@@ -291,6 +300,7 @@ if __name__ == "__main__":
     flags["rank_limit"] = 4 * np.sqrt(1.5 / flags.fields_in_cells_of_3.clip(lower=1))    # 4 sigma of chance
     flags["flag"] = (flags.true.abs() > flags.rank_limit) | (flags.wrong.abs() > flags.rank_limit)
     flags.to_csv(OUT / "shuffle_flags.csv", index=False)
+    # S1+/S6+ here. The paper's tab_ceiling comes from piece 22 (L2/L4).
     table = ceiling(fields, read_stacks())
     table.to_csv(OUT / "ceiling.csv", index=False)
 

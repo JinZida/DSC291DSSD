@@ -1,24 +1,24 @@
-\begin{table*}[!htbp]
-\caption{RQ3. Rank inside villages in a country that never trained: one Galileo-tiny vector, three targets. 95\,\% intervals from 2,000 paired re-draws of villages. \have}
+\begin{table}[!htbp]
+\caption{Rank correlation of observed and predicted field deviations for the stack in each survey of a held-out country. Differences include 95\,\% intervals from 2,000 paired village resamples.}
 \label{tab:targets}
-\centering\footnotesize
-\setlength{\tabcolsep}{4pt}
+\centering\scriptsize
+\setlength{\tabcolsep}{1.9pt}
 \begin{tabular}{@{}lrrrll@{}}
 \toprule
-Data set & Tonnes (GL) & z-score (GLz) & Centred (GLc) & z-score $-$ tonnes & Centred $-$ tonnes \\
+Survey & Tonnes & z-score & Centred & z $-$ tonnes & Centred $-$ tonnes \\
 \midrule
-Kenya & 0.086 & 0.103 & 0.110 & \textbf{+0.017 [+0.004, +0.030]} & \textbf{+0.023 [+0.007, +0.040]} \\
-Malawi 2020 & 0.199 & 0.254 & 0.293 & \textbf{+0.055 [+0.029, +0.076]} & \textbf{+0.094 [+0.050, +0.133]} \\
-Malawi 2022 & 0.236 & 0.308 & 0.372 & \textbf{+0.071 [+0.034, +0.118]} & \textbf{+0.136 [+0.057, +0.233]} \\
-Malawi 2023 & 0.276 & 0.270 & 0.368 & -0.006 [-0.083, +0.079] & +0.092 [-0.037, +0.228] \\
-Zimbabwe 2024 & 0.178 & 0.211 & 0.211 & \textbf{+0.033 [+0.011, +0.056]} & +0.033 [-0.012, +0.077] \\
-Zimbabwe Lacuna & 0.320 & 0.353 & 0.384 & \textbf{+0.033 [+0.016, +0.053]} & \textbf{+0.064 [+0.030, +0.100]} \\
-Tanzania & 0.067 & 0.082 & 0.115 & +0.015 [-0.010, +0.039] & +0.049 [+0.001, +0.093] \\
-Zambia & 0.209 & 0.221 & 0.303 & +0.012 [-0.013, +0.035] & \textbf{+0.094 [+0.049, +0.129]} \\
-Rwanda & 0.091 & 0.094 & 0.120 & +0.003 [-0.035, +0.046] & +0.029 [-0.033, +0.090] \\
+Kenya & 0.101 & 0.089 & 0.105 & $-$0.012 [$-$0.027, +0.002] & +0.004 [$-$0.013, +0.021] \\
+Malawi 2020 & 0.263 & 0.289 & 0.342 & +0.026 [$-$0.011, +0.058] & \textbf{+0.079 [+0.041, +0.111]} \\
+Malawi 2022 & 0.326 & 0.389 & 0.471 & \textbf{+0.062 [+0.022, +0.109]} & \textbf{+0.145 [+0.084, +0.215]} \\
+Malawi 2023 & 0.370 & 0.402 & 0.446 & +0.031 [$-$0.032, +0.104] & +0.075 [$-$0.008, +0.175] \\
+Zimbabwe 2024 & 0.215 & 0.257 & 0.212 & \textbf{+0.043 [+0.021, +0.064]} & $-$0.003 [$-$0.052, +0.049] \\
+Zimbabwe Lacuna & 0.321 & 0.344 & 0.384 & \textbf{+0.023 [+0.008, +0.038]} & \textbf{+0.064 [+0.026, +0.103]} \\
+Tanzania & 0.096 & 0.125 & 0.148 & +0.029 [$-$0.001, +0.059] & \textbf{+0.052 [+0.017, +0.085]} \\
+Zambia & 0.301 & 0.327 & 0.356 & +0.027 [+0.002, +0.053] & \textbf{+0.055 [+0.017, +0.090]} \\
+Rwanda & 0.092 & 0.118 & 0.128 & +0.027 [$-$0.015, +0.075] & +0.037 [$-$0.014, +0.103] \\
 \midrule
-Mean of 9 & 0.185 & 0.211 & 0.253 & \textbf{+0.026 [+0.014, +0.040]} & \textbf{+0.068 [+0.047, +0.090]} \\
+Mean of 9 & 0.232 & 0.260 & 0.288 & \textbf{+0.028 [+0.017, +0.042]} & \textbf{+0.056 [+0.039, +0.075]} \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Bold = clear: after Holm over the 9 data sets, or the interval of the mean of 9 above 0. Leave one country out (Burundi and Uganda always train), folds 1--4. Sources: pieces 31 and 32 of the team repository.}
-\end{table*}
+\par\smallskip\parbox{\linewidth}{\scriptsize Bold survey differences pass Holm correction across nine surveys within each contrast. The last row weights surveys equally and bold intervals exclude zero.}
+\end{table}

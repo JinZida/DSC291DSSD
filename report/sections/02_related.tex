@@ -1,57 +1,59 @@
 \section{Related work}
 \label{sec:related}
 
-\paragraph{Satellite yield for smallholder fields.}
-High-resolution imagery explains a meaningful share of yield variation across smallholder maize fields in
-Kenya~\cite{Burke2017}, and the approach scales with Sentinel-1 and Sentinel-2~\cite{Jin2019}. The ground data are
-themselves noisy: repeated crop cuts of a field agree only partly~\cite{Lobell2020,lobell2021}. Field-level
-estimates have practical value: targeting an intervention at the fields a satellite model ranked lowest roughly
-doubled its impact~\cite{jain2019}. Closest to our data, Guo and Yang~\cite{guoyang2026} modelled 6,016 One Acre
-Fund field-years in Kenya and found that AlphaEarth embeddings add almost nothing to spectral features.
+\paragraph{Satellite features and foundation models (RQ1).}
+Pretrained representations range from random convolutional features to multi-sensor transformers and annual
+embedding products~\cite{Rolf2021,Tseng2024,tseng2025galileo,olmoearth2025,brown2025,tessera2025}. Yield benchmarks are sobering: no architecture wins consistently and
+tabular models often beat fine-tuned Earth models~\cite{nedungadi2025,nedungadi2026}; the one counter-example
+uses commercial fields and a deep baseline~\cite{kamangir2026}. Closest to our data, Guo and
+Yang~\cite{guoyang2026} modelled 6,016 One Acre Fund field-years in Kenya and found that AlphaEarth embeddings add
+almost nothing to spectral features; on 6,404 maize points in five African countries, frozen Prithvi embeddings
+equal spectral features under random folds~\cite{adjei2026}. \emph{Gap:} the two nearest studies cover one
+country or one frozen model, and neither sets a model of place and year alone beside every score
+(Table~\ref{tab:differ}): how much of an $R^2$ is the map remains open.
 
-\paragraph{Foundation models and yield.}
-Pretrained representations range from random convolutional features~\cite{Rolf2021} to pixel time-series
-transformers~\cite{Tseng2024}, multi-sensor models~\cite{tseng2025galileo,olmoearth2025} and annual embedding
-products~\cite{brown2025,tessera2025}. Yield benchmarks are sobering: no architecture wins consistently and
-tabular models often beat fine-tuned Earth models~\cite{nedungadi2025,nedungadi2026}; frozen embeddings equal
-hand-made features at home and fall far behind when moved in space~\cite{ma2026}; the one counter-example uses
-commercial fields and a deep baseline~\cite{kamangir2026}. In the study nearest to ours, frozen Prithvi embeddings
-on 6,404 maize points in five African countries equal spectral features under random folds and give a negative
-$R^2$ in every held-out country; the author attributes this to differences in yield level and lists country-level
-normalisation as untested~\cite{adjei2026}. A separate line of work shows that embeddings encode location strongly
-enough to recover the country of a field~\cite{zhang2026,peres2026}, and that naive pooling or feature-wise
-standardisation across regions does not remove this~\cite{goyal2026,hobbs2025}.
+\paragraph{Between and within groups (RQ2).}
+Spatial blocks are the remedy for the optimism of random cross-validation, with the caveat that their size must
+match the intended use~\cite{wadoux2021,mila2022,linnenbrink2024}. Splitting explained variance into a
+between-group and a within-group part is standard in multilevel statistics~\cite{snijders1994,rights2019}. In
+remote sensing, district yields have been compared before and after removing district
+means~\cite{molitor2025}, and spatial skill has been separated from temporal skill across 63 country-crop
+datasets~\cite{kallenberg2026}. For welfare, satellite models rank villages well and households inside villages
+hardly at all~\cite{fisker2026,aiken2023}. \emph{Gap:} to our knowledge, nobody has made this split for
+field-level yield: whether a model tells villages apart or the fields inside them is not known.
 
-\paragraph{Evaluation between and within groups.}
-Random cross-validation flatters a spatial model~\cite{roberts2017,ploton2020,meyer2018}; spatial blocks are the
-remedy, with the caveat that their size must match the intended use~\cite{wadoux2021,mila2022,linnenbrink2024}.
-Splitting explained variance into a between-group and a within-group part is standard in multilevel
-statistics~\cite{snijders1994,rights2019}, and within-village rank correlation has been used to score
-targeting~\cite{alatas2012}. In remote sensing, district yields have been compared before and after removing
-district means~\cite{molitor2025}, and spatial skill has been separated from temporal skill across 63
-country-crop datasets~\cite{kallenberg2026}. For welfare, satellite models rank villages well and households
-inside villages hardly at all~\cite{fisker2026,aiken2023}. We bring this frame to field-level yield, where the
-within-village signal is small but, unlike for consumption, clearly present.
+\paragraph{Transfer to a country without labels (RQ3).}
+Frozen embeddings equal hand-made features in the region they were trained in and fall far behind when moved in space~\cite{ma2026}. In the
+study nearest to ours, every held-out country returns a negative $R^2$; the author attributes this to differences
+in yield level and lists country-level normalisation as untested~\cite{adjei2026}. Geographic
+location can be recovered from several frozen embeddings~\cite{zhang2026}. Cross-region crop
+classification has also been tested with these representations~\cite{goyal2026,peres2026}.
+That the level of a model does
+not transport while its discrimination does is familiar from clinical prediction, where the intercept is routinely
+recalibrated in a new centre~\cite{riley2016}. In welfare mapping, a target defined relative to the own country
+allowed one model to be trained on 56 countries~\cite{chi2022}; in computer vision, a scale- and shift-invariant
+loss pools depth datasets with incompatible units~\cite{ranftl2020}. For crop yield, demeaned targets have been
+used within one country~\cite{crane2018,molitor2025}. \emph{Gap:} transfer is reported as one score. To our
+knowledge, no study has tested a within-village target as the means by which a field-level yield model transfers
+to a country without labels, nor explained why it should.
 
-\paragraph{Transfer and harmonised targets.}
-That the level of a model does not transport while its discrimination does is familiar from clinical prediction,
-where the intercept is routinely recalibrated in a new centre~\cite{riley2016}. In welfare mapping, a target
-defined relative to the own country allowed one model to be trained on 56 countries~\cite{chi2022}; in computer
-vision, a scale- and shift-invariant loss pools depth datasets with incompatible units~\cite{ranftl2020}. For
-crop yield, demeaned targets have been used within one country~\cite{crane2018,molitor2025}. To our knowledge, no
-study has tested a within-village target as the means by which a field-level yield model transfers to a country
-without labels, nor explained why it should.
+\paragraph{From a score to a list (RQ4).}
+Within-village rank correlation has been used to score the targeting of households~\cite{alatas2012}, and
+directing an intervention to the fields that a satellite model ranked lowest roughly doubled its
+impact~\cite{jain2019}. \emph{Gap:} what share of the weakest fields of a village a satellite list finds, and
+whether it finds them in a country without labels, has to our knowledge not been reported.
 
 \paragraph{What we repeat, and what we add.}
 Table~\ref{tab:differ} places this study beside the nearest ones; Appendix~A lists, for each, the same kind of
-test on our data. That foundation models add little over simple features is expected from this literature and is
-not our headline. The split of transfer into a level that stays and an order that travels, and the target that
-preserves the order, are.
+test on our data. Our transfer analysis follows the same fields across two training settings.
+We ask how training on deviations affects both the ranking of those fields and recall
+at the bottom of each village's list.
 
 \begin{table*}[!htbp]
 \caption{This study beside the nearest studies. Entries for other studies are from our reading.}
 \label{tab:differ}
 \centering\scriptsize
+\setlength{\tabcolsep}{3.8pt}
 \begin{tabular}{@{}>{\RaggedRight}p{2.3cm}>{\RaggedRight}p{2.8cm}>{\RaggedRight}p{2.6cm}>{\RaggedRight}p{2.6cm}>{\RaggedRight}p{2.5cm}>{\RaggedRight\arraybackslash}p{3.6cm}@{}}
 \toprule
  & Adjei 2026 & Guo and Yang 2026 & Fisker et al.\ 2026 & Molitor et al.\ 2025 & This study \\
@@ -59,12 +61,12 @@ preserves the order, are.
 Target & maize yield & maize yield & household consumption & district maize yield & maize yield \\
 Labels & 6,404 survey points & 6,016 crop-cut field-years & 1,787 households, 120 villages & 72 districts, 6 years & 24,620 crop-cut field-seasons \\
 Countries & five & one (Kenya) & one (Ethiopia) & one (Zambia) & eight; six scored \\
-Representations & frozen Prithvi, spectral & Sentinel-2, AlphaEarth, management & 53 geospatial features & random convolutional features & spectral, six foundation models (frozen and fine-tuned), stack \\
-Validation & random; country held out & random, spatial block, year & village-grouped; later round & random split & villages with 2\,km buffer; country held out \\
+Representations & frozen Prithvi, spectral & Sentinel-2, AlphaEarth, management & 53 geospatial features & random convolutional features & spectral, seven frozen representations, fine-tuned Presto, stack \\
+Validation & random; country held out & random, spatial block, year & village-grouped; later round & random split & buffered spatial folds and held-out countries \\
 No-satellite baseline & country mean & location as a feature group & no & no & place-and-year model beside every result \\
 Between/within groups & no & no & Spearman, between and within villages & $R^2$ before and after demeaning & exact additive split of $R^2$; within-village rank \\
 Transfer analysed by part & no & no & in time, by part & no & across countries, by part \\
-Target for a new country & tonnes & -- & -- & demeaned (at home) & tonnes, z-score, village-centred, with analysis \\
+Target for a new country & tonnes & -- & -- & demeaned (one country) & tonnes, z-score, village-centred, with analysis \\
 \bottomrule
 \end{tabular}
 \end{table*}

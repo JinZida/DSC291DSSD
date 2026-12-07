@@ -21,23 +21,32 @@ STACKS = {
 OPTIONAL = {"D", "MK"}      # a stack is still made without these (some data sets do not have them)
 
 
-def single_models(df, y, ridge_inputs, tree_inputs, train, test, inner_rule=splits.inner_folds):
+def single_models(df, y, ridge_inputs, tree_inputs, train, test, inner_rule=splits.inner_folds,
+                  *, target_rule=None, log=None, place=True):
     """Fit each single model on the rows `train`; predict the rows `test`."""
     inner = inner_rule(df, train)                               # to choose each Ridge penalty
-    preds = models.place_models(df, y, train, test)             # R0, R1, D, RG, SY, R1S
+    if target_rule is not None and (place or tree_inputs):
+        y = np.array(y, dtype=float, copy=True)
+        y[train] = target_rule(train)                            # same fitting target for every model
+    preds = models.place_models(df, y, train, test) if place else {}   # R0, R1, D, RG, SY, R1S
     for name, X in ridge_inputs.items():
-        preds[name] = models.ridge(X, y, train, test, inner)
+        preds[name], alpha = models.ridge(X, y, train, test, inner, return_alpha=True, target_rule=target_rule)
+        if log is not None:
+            log.append({"arm": name, "alpha": alpha})
     for name, X in tree_inputs.items():
         preds[name] = models.trees(X[train], y[train], X[test])
     return preds
 
 
-def add_stacks(df, y, ridge_inputs, tree_inputs, train, preds, stacks, inner_rule=splits.inner_folds):
+def add_stacks(df, y, ridge_inputs, tree_inputs, train, preds, stacks, inner_rule=splits.inner_folds,
+               *, penalty_rule=None, target_rule=None, place=True):
     """Add the stacks to `preds`. Each single model first predicts each train row from a fit
-    that did not see it (the inner folds). The stack weights are learned on those predictions."""
+    that did not see it (the inner folds). The stack weights are learned on those predictions.
+    penalty_rule, if supplied, changes only how the Ridge penalties of these fits are chosen."""
     inner_preds = {name: np.full(len(df), np.nan) for name in preds}
     for inner_train, inner_test in inner_rule(df, train):
-        found = single_models(df, y, ridge_inputs, tree_inputs, inner_train, inner_test, inner_rule)
+        found = single_models(df, y, ridge_inputs, tree_inputs, inner_train, inner_test, penalty_rule or inner_rule,
+                              target_rule=target_rule, place=place)
         for name, p in found.items():
             inner_preds[name][inner_test] = p
     weights = {}

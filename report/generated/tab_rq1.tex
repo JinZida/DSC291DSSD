@@ -1,5 +1,5 @@
 \begin{table*}[!htbp]
-\caption{RQ1. The ladder on unseen villages: out-of-sample $R^2$ of the stack of each rung, and the change in RMSE (\%, negative is better) when spectral features, frozen foundation models and the fine-tuned foundation model join. 95\,\% intervals from 2,000 paired re-draws of villages. \have}
+\caption{RQ1. Each rung of the ladder is scored on the same buffered spatial folds. Columns give out-of-sample $R^2$ and the change in RMSE (\%) as each satellite rung is added. Negative changes indicate lower error. 95\,\% intervals use 2,000 paired re-draws of villages. \have}
 \label{tab:rq1}
 \centering\footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -22,5 +22,5 @@ Rwanda & 1,000 & 0.087 & 0.155 & 0.146 & 0.141 & 0.141 & +0.5 [$-$0.1, +1.2] & +
 Median / pooled & & 0.158 & 0.187 & 0.226 & 0.283 & 0.284 & \textbf{$-$5.6 [$-$6.7, $-$4.6]} & \textbf{$-$1.3 [$-$2.2, $-$0.4]} & +0.0 [$-$0.0, +0.1] \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Bold = a clear gain or loss: Holm-corrected $p<0.05$ over the nine surveys, or, in the last row, a pooled interval that excludes zero. Last row: the median $R^2$ of the nine surveys, and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding products that cover months after the harvest. Source: piece 14 of the team repository (\texttt{scripts/1\_rq1\_value/14\_ladder.py}).}
+\par\smallskip\parbox{\linewidth}{\scriptsize Bold = a clear gain or loss: Holm-corrected $p<0.05$ over the nine surveys, or, in the last row, a pooled interval that excludes zero. Last row: the median $R^2$ of the nine surveys, and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding products. These products and the spectral and fine-tuning inputs can include post-harvest imagery.}
 \end{table*}

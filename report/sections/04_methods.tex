@@ -7,7 +7,7 @@
 \subsection{General framework}
 \label{sec:framework}
 The unit is a maize field in one season, with a crop-cut yield $y_i$ in t/ha, a position and a monthly Sentinel-2
-time series. Every model is fitted on training fields only and scored on fields of villages it has never seen. We
+time series. We fit each model on training labels and score it on spatially held-out fields. We
 ask one question of every model: what does it add to a model that knows less? The question is posed as a ladder
 (Table~\ref{tab:ladder_def}): the lowest rung knows only where a field lies, each further rung adds one kind of
 information, and the gain of a rung is its paired difference to the rung below on the same fields.
@@ -15,42 +15,49 @@ information, and the gain of a rung is its paired difference to the rung below o
 \subsection{Spatial cross-validation}
 \label{sec:splits}
 Neighbouring fields are alike, so a model must be tested away from its training
-fields~\cite{roberts2017,ploton2020}. Within each survey, fields are assigned to five folds by spatial group.
+fields~\cite{roberts2017,ploton2020}. Within each survey, fields belong to five folds of spatial groups, frozen in the data file.
 Fold~0, with every field within 2\,km of it, is locked for one final test and is not used in this paper. Folds 1
 to 4 are test folds in turn (\texttt{village\_split}); every training field within 2\,km of a test field is
-removed from that fit, and all scores of a survey pool the four test folds. Anything chosen from data---a
-penalty, the weights of a stack, a fine-tuning setting---is chosen inside the training rows by the same rule one
-level down (\texttt{inner\_folds}). A unit test asserts that no training field, at either level, lies within
-2\,km of a field it is used to predict.
+removed from that fit. For within-survey evaluation we pool the four sets of test predictions. We repeat
+the buffered split within each training set (\texttt{inner\_folds}) to select ridge penalties and fine-tuning
+settings and to obtain predictions for learning stack weights. A unit test checks the 2\,km separation
+in the outer and inner splits.
 
 A \emph{village} is a chain of fields linked by gaps below 2\,km, and a \emph{village-season} is the set of its
-fields in one season: the unit of all within-village scores and of all re-draws. Villages are chains, not
-administrative units; how wide they are, and the few that extend over two folds, are documented in Appendix~C.
+fields in one season. Within-village scores use village-seasons, and bootstrap draws sample entire villages.
+Some chains span folds (Appendix~C). After buffering, 4,259 test fields in Kenya and 232 in Zimbabwe Lacuna
+share a village-season with a distant training field. These are the only two surveys with such overlap.
+
+\paragraph{Two test settings.} We use \emph{held-out villages} (\texttt{village} in the code) as shorthand for
+the buffered spatial split within a survey. In the \emph{held-out country} setting (\texttt{country\_split}),
+training uses only fields from other countries. RQ1 and RQ2 use the first setting. RQ3 and RQ4 use both.
 
 \subsection{Place-and-year models}
 \label{sec:place}
 The lowest rungs see no satellite data. They are means of training yields (\texttt{place\_models}): of the 10
 nearest training fields (\texttt{R1}), of the district (\texttt{D}), of the region (\texttt{RG}), of the season
-(\texttt{SY}), and of the 10 nearest training fields of the same season (\texttt{R1S}). The first two know the
-place; the others also know the year. A satellite model counts for what it adds to them, not for its own score.
+(\texttt{SY}), and of the 10 nearest training fields of the same season (\texttt{R1S}). \texttt{R1}, \texttt{D} and \texttt{RG} know the place, \texttt{SY} the year, and \texttt{R1S} both. A satellite model counts for what it adds to them, not for its own score.
 
 \subsection{Representations and learners}
 \label{sec:models}
 \paragraph{Spectral features.}
-For each field and calendar month we take the clearest Sentinel-2 Level-2A observation, its ten bands and five
-vegetation indices (NDVI, GCVI, NDRE, MTCI, NDMI). The monthly table \texttt{M} holds them for twelve months (180
-columns); the season table \texttt{A1} holds the maximum and the mean of each index (10 columns). Three learners
-use them: ridge on \texttt{A1}, ridge on \texttt{M}, and gradient-boosted trees on \texttt{M} (\texttt{G}). All
-satellite inputs cover the calendar year of the harvest and can include months after it: the models are
-end-of-season estimates, not forecasts.
+For each field we take the monthly median reflectance in each of ten Sentinel-2 Level-2A bands across
+quality-filtered acquisitions. We compute five vegetation indices (NDVI, GCVI, NDRE, MTCI, NDMI) from the
+monthly band medians. The table \texttt{M} contains all fifteen features for January through December of the
+harvest year (180 columns). The table \texttt{A1} gives the maximum and mean of each index over observed
+months (10 columns). We fit ridge heads on \texttt{A1} and \texttt{M}, and gradient-boosted trees on \texttt{M}
+(\texttt{G}). The calendar window can extend past harvest, making these estimates retrospective.
 
 \paragraph{Frozen foundation models.}
 A foundation model is, for our purpose, a function that was fitted without any yield label and turns the imagery
 of a field into one vector. We use seven (Table~\ref{tab:models}) and treat them alike: the encoder stays frozen
 and its vector receives a ridge head. Three differences matter for reading the results. \emph{What the encoder
-reads, and who ran it.} Five representations are computed by us from Sentinel-2 imagery alone, so a gain over the
-spectral features is a gain of the representation. AlphaEarth and TESSERA are annual maps released by their
-authors; they draw on more sensors and on the whole calendar year, so their gain can also come from more input.
+reads, and who ran it.} Five stored representations use Sentinel-2 images from the growing season. AlphaEarth
+and TESSERA are annual maps released by their authors and incorporate other sensors. Comparisons with the
+spectral features therefore reflect differences in imagery and processing as well as encoding. Both annual
+products lack vectors for the 2,567 scored fields from 2016. TESSERA also lacks 23 later vectors. We impute
+missing vectors with column-wise training medians, giving those fields a common prediction from each head
+within a fit. We also score the fitted heads on fields with observed vectors (\texttt{12\_foundation\_models}).
 \emph{Size.} The encoders span three orders of magnitude, from 0.4 to about 480 million parameters.
 \emph{Pre-training.} The objectives range from masked reconstruction to none at all: random convolutional
 filters~\cite{Rolf2021} are a control for what pre-training adds.
@@ -58,17 +65,18 @@ filters~\cite{Rolf2021} are a control for what pre-training adds.
 \input{generated/tab_models}
 
 \paragraph{Ridge regression.}
-All ridge heads share one recipe (\texttt{models.ridge}): median imputation, clipping at the training 1st and 99th
+All ridge heads except the start head of fine-tuning share one recipe (\texttt{models.ridge}): median imputation, clipping at the training 1st and 99th
 percentile, standardisation, an unpenalised intercept, and a penalty chosen from 17 values on the inner folds.
 
 \paragraph{Fine-tuned foundation model.}
 One model is also trained on our yields: Presto (Figure~\ref{fig:network}). Each month with a clear image gives
-six tokens, one per group of bands, and every field receives the same position token, so the network cannot learn
-where a field lies. Two transformer blocks of width 128 turn the $1+6c$ tokens of a field with $c$ months into one
+six tokens, one per group of bands, and we hold the input coordinates constant across fields. Two transformer
+blocks of width 128 turn the $1+6c$ tokens of a field with $c$ months into one
 vector; the encoder has 0.40 million parameters. \texttt{P0} is this encoder as it was pre-trained, with a ridge
 head. \texttt{PF} starts from exactly that model, since its linear head is set to the ridge solution, and then
-trains all layers on the standardised yield with a squared-error loss and AdamW; the head learns ten times faster
-than the encoder. Twelve settings vary the learning rate, the weight decay, the dropout and the optimiser. A fit
+trains the encoder and head on standardised yields with a squared-error loss. The learning rate of the head
+is ten times that of the encoder. Twelve settings vary the learning rate, weight decay, dropout and optimiser
+(AdamW or Adam). A fit
 takes the setting and the number of epochs (at most 40) with the lowest mean validation error on its inner folds,
 trains again on all its training fields with three seeds, and predicts with their mean (Appendix~D,
 Table~\ref{tab:finetune}). \texttt{P0} and \texttt{PF} share inputs, encoder and starting point, so their
@@ -90,14 +98,14 @@ The model of rung $k$ is a weighted sum of the predictions of all members $m$ of
 \begin{equation}
 \hat y_i^{(k)} = w_0 + \sum_{m\in\mathcal M_k} w_m\,\hat y_{i,m}, \qquad w_m\ge 0 . \label{eq:stack}
 \end{equation}
-The weights are learned by non-negative least squares (\texttt{models.stack}) on \emph{inner predictions}: for
-every training field, the prediction each member made from a fit that did not see that field. A member earns
-weight only for what it adds out of sample; no test yield enters, and there is no parameter to tune.
+We estimate the weights by non-negative least squares on \emph{inner predictions}.
+Each member predicts a training field from a fit that excludes it. The stack then learns
+how to combine these predictions using the training yields (\texttt{models.stack}).
 
 \paragraph{Learned combiners.}
 On the top rung we replace the weighted sum, with the same members and inner predictions, by an ordinary
 least-squares combination with free weights, a random forest, gradient-boosted trees and a neural network
-(\texttt{combine}). Their settings were fixed in advance (Appendix~D). The comparison asks whether the members
+(\texttt{combine}). Their settings are in Appendix~D. The comparison asks whether the members
 interact in a way a weighted sum cannot express.
 
 \begin{table}[!htbp]
@@ -148,7 +156,8 @@ statistics~\cite{snijders1994,rights2019}.
 \paragraph{Is the order right?}
 We score the order of fields inside a village with the Spearman correlation: the \emph{rank inside villages} is
 the correlation, over the test fields of village-seasons with three or more fields, between the yield and the
-prediction after the mean of the village-season is taken from each (\texttt{rank\_inside}). It measures
+prediction after the mean of the village-season is taken from each (\texttt{rank\_inside}); it is one
+correlation over all these fields together, not the mean of the correlations of single villages. It measures
 \emph{discrimination}, not \emph{calibration}, in the terms of clinical prediction~\cite{riley2016}, and it is not
 comparable with $R^2$: a model can put the fields of a village in the right order and still have the level or
 the scale of its predictions wrong. Which score counts depends on the use. An estimate of production needs
@@ -156,166 +165,132 @@ tonnes, and with them $R^2$ and RMSE; a programme that looks for the lowest-yiel
 only the order.
 
 \paragraph{The wrong year.}
-A model can order the fields of a village for two reasons: it sees how this season's crop grew, or it recognises
-a lasting trait of the place, such as the soil, the slope or a field that is well managed every year. To tell the
-two apart we fit the same learner twice on the same fields, yields and folds (\texttt{21\_why}): once on this
-season's imagery and once on the imagery of the same months one year earlier, with only the months that are clear
-in both years. What last season's imagery achieves is the land; what this season's imagery adds is the crop. The
-zero line is the first set of predictions shuffled inside each village-season. The learners are ridge regression
-and boosted trees on the monthly bands.
+To measure the gain from observing the target season, we fit each learner twice on the same fields, labels
+and folds (\texttt{21\_why}). One fit uses this season's imagery and the other uses the same months a year
+earlier. The paired archive supplies the clearest pass in each season month. We fit ridge regression and
+boosted trees on twelve bands and five indices, retaining values observed in both years. The difference in
+within-village rank measures the predictive value of aligning imagery with the crop season. Previous-year
+skill can reflect attributes that persist across years, including soil and management. For a chance reference
+we shuffle the current-season predictions within each village-season of each test fold and average the
+resulting ranks over 20 permutations.
 
 \paragraph{Two cuts of one field.}
-No model can explain more of a label than the label repeats. In Zimbabwe 2024 the yield of a field is the mean
-of two crop-cut boxes; the correlation $r$ of the two boxes gives the reliability of their mean, $2r/(1+r)$,
-which bounds $R^2$~\cite{lobell2021}. We compute it over all fields and, with village-season means taken out,
-inside villages.
+In Zimbabwe 2024 the yield of a field is the mean of two crop-cut boxes. For repeated measurements of a
+common true yield with independent errors of equal variance, the correlation $r$ of the two cuts estimates
+single-cut reliability and $2r/(1+r)$ estimates the reliability of their mean. Reliability estimates a ceiling
+on population $R^2$ when predictors are independent of the measurement errors~\cite{lobell2021}. We compute
+it across fields with both cuts and after subtracting village-season means within groups of three or more fields.
 
 % ---------------------------------------------------------------------------------------------------------------
-\subsection{RQ3: three training targets for a country without labels}
+\subsection{RQ3. Training for transfer across countries}
 \label{sec:targets}
 
-\paragraph{Setting and score.}
-We hold out one country at a time, train on every field of the other seven countries and predict every field of
-the held-out country; each of its surveys is scored separately. The input $x_i$ is the 192-dimensional
-Galileo-tiny embedding, with seasonal indices and monthly bands as controls, and the head is a ridge regression.
-A model trained abroad has no claim to the yield level, so we score the order it induces: the rank inside
-villages of Section~\ref{sec:where}. We write $v(i)$ for the village-season of field $i$, a bar for a mean over
-it, and a tilde for the deviation from that mean, $\tilde x_i=x_i-\bar x_{v(i)}$.
+\paragraph{Two ways to predict the same fields.}
+For the local prediction we train within each survey, using its buffered spatial folds (Section~\ref{sec:splits}).
+For transfer we hold out each of the six scored countries in turn and train on the open fields of the other
+seven countries. Burundi and Uganda contribute training fields only. We evaluate the two predictions on
+the same fields of each survey. The between-village score is the Spearman correlation of observed and
+predicted village-season means, with one observation per village-season. The within-village score is the
+correlation of field deviations defined in Section~\ref{sec:where}. We average each score equally over
+the nine surveys. The two settings differ in the composition and size of their training sets.
 
-\paragraph{The three targets.}
-Each is computed from the training rows only, and each removes one more layer of the yield level.
+\paragraph{Three ways to train the same eight heads.}
+Each stack combines a ridge head on seasonal indices (\texttt{A1}), one on monthly features (\texttt{M})
+and one on each of six frozen embeddings (\texttt{P}, \texttt{GL}, \texttt{GB}, \texttt{OE}, \texttt{AE},
+\texttt{TS}). All eight can predict a field without nearby crop cuts. We write $s(i)$ for the survey
+and $v(i)$ for the village-season of field $i$. A tilde denotes a deviation from a village-season mean,
+$\tilde x_i=x_i-\bar x_{v(i)}$. We fit a separate stack for each of the following.
 \begin{enumerate}[label=(\roman*)]
-\item \textbf{Tonnes:} $y_i$, the level and the order at once.
-\item \textbf{Survey-wise z-score:} $(y_i-\bar y_{s(i)})/\sigma_{s(i)}$, which brings every training survey $s$ to
-mean zero and unit spread.
-\item \textbf{Village-centred:} $\tilde y_i$ learned from $\tilde x_i$, which brings every village-season to mean
-zero on both sides. This is the within transformation behind the fixed-effects estimator of panel
-econometrics~\cite{mundlak1978,wooldridge2010,baltagi2005}, used here as a training objective. A test field is
-centred with the mean of the \emph{inputs} of its own village-season; no test yield enters.
+\item \textbf{Tonnes ($T$).} Predict the crop-cut yield $y_i$ in t/ha from $x_i$.
+\item \textbf{Survey z-score ($Z$).} Predict $(y_i-\bar y_{s(i)})/\sigma_{s(i)}$ from $x_i$.
+This puts training surveys on a common yield scale.
+\item \textbf{Village-centred ($C$).} Predict $\tilde y_i$ from $\tilde x_i$, using village-seasons with
+at least three fields in the outer training set. Subtracting group means is the within transformation used
+in panel data~\cite{wooldridge2010,baltagi2005}. Here the fitted response is a field's deviation in t/ha.
 \end{enumerate}
+For $C$, we centre each input column over the available unlabelled observations in its village-season
+before splitting. Prediction thus assumes imagery for a group of fields, including the other fields in
+the target village-season. Imputation, clipping and scaling are learned in each fit. We evaluate $C$
+only on within-village outcomes. It supplies no estimate of the village's mean yield.
 
-\paragraph{The idea before the algebra.}
-A relation that holds between groups need not hold inside them. Simpson's paradox~\cite{simpson1951} is the
-best-known case; for regression slopes the phenomenon is the ecological fallacy~\cite{robinson1950}, or
-aggregation bias. Figure~\ref{fig:schematic} shows it in our setting. Inside each of three villages a higher
-value of the satellite feature goes with a higher yield, by the same amount. But the villages also differ from
-one another, in the feature and in the yield, for reasons of their own---soil, climate, the year, the survey
-protocol---and one line through all fields must serve both kinds of difference. Its slope is a compromise. A
-model that learns tonnes from pooled surveys fits this compromise; a model that learns from the deviation of each
-field from its village mean sees the clouds on top of each other and fits the slope inside villages alone. Put
-plainly, a model trained on pooled tonnes learns two things at once: why villages differ and why neighbours
-differ. Across countries the first answer misleads the second; centring removes the first question, so that the
-model learns only how a field differs from its own village mean, and because every village then has mean zero,
-the data of different countries become more alike.
+\paragraph{Which data choose the penalty and the weights?}
+Both decisions use only the outer training set. For each head we choose $\lambda$ from 17 log-spaced
+values from $10^{-3}$ to $10^5$ by minimising the mean of the inner folds' mean squared errors.
+The main procedure uses the existing spatial folds and 2\,km buffers within the training set.
+To learn the stack weights, we predict each training field by a head fitted without its spatial fold
+or buffer. Each such fit tunes its penalty again using only its remaining folds. We regress the outer
+training response on these predictions with non-negative weights and a free intercept
+(equation~\ref{eq:stack}). The final heads are tuned and refitted on the outer training set and
+combined with the learned weights. Outcomes in the outer test country enter only the evaluation.
+
+Each fit recomputes the yield means and standard deviations it needs from its own fitting rows.
+For validation loss, $C$ uses deviations from the validation village-season means. $Z$ uses the
+fitting survey's moments where available, and the validation survey's own moments when it is wholly
+held out. These validation outcomes are used only to score candidate penalties. The three-field rule
+for $C$ is applied once, before inner splitting. \hyperref[app:tuning]{Appendix~G.3} compares this procedure with the
+earlier draft and with alternative choices of folds.
+
+\paragraph{Why the training scale could matter.}
+Suppose greener fields give higher yields within each of three villages. The greenest
+village need not have the highest mean yield. Its soil, weather or management may differ
+from those of its neighbours. A line through all the fields must accommodate both the
+differences among neighbours and the differences among village means. In
+Figure~\ref{fig:schematic} the pooled line is flatter than the line within any one village.
+Subtracting each village's means brings the three groups together and recovers their common
+slope~\cite{simpson1951,robinson1950}.
 
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=0.74\linewidth]{figures/54_pooling_schematic.png}
-\caption{The idea in one picture: a schematic with simulated points, not data. (a) Three villages with the same
-slope inside each and different village means; one line through all fields (dashed) is flatter. (b) The same
-fields after the village mean is taken from the feature and from the yield.}
+\caption{Simulated fields illustrate how village means affect a fitted slope. (a) Yield rises
+with the feature within each village. A line fitted through all three villages is flatter.
+(b) Subtracting the village means from both axes aligns the groups. With one feature a change
+in slope magnitude preserves field order while the sign stays the same. With several
+features the direction can also change.}
+\Description{A positive slope within three simulated villages becomes flatter when their fields
+are pooled. After village centring, the three groups lie along a common line.}
 \label{fig:schematic}
 \end{figure*}
 
-Ours is a mild form of the phenomenon: the slope bends, it does not reverse. The bend matters for transfer
-because the test in a new country asks only for the order of fields inside villages, and it is a product of
-pooling: within one survey the two models rank fields alike, and they separate when surveys of several countries
-are joined (Section~\ref{sec:rq3}). The precise name for what we study is aggregation bias from pooling surveys.
-We do not claim that the relation inside villages is the same in every country. In the real problem the groups
-are villages nested in surveys and countries, the feature is a 192-dimensional embedding, and a change of slope
-is a rotation of the coefficient vector.
-
-\paragraph{The algebra.}
-The parts of the argument are classical~\cite{baltagi2005,neuhaus1998,frisch1933,lovell1963}; their consequences
-for transfer have, to our knowledge, not been drawn for field-level yield. We consider a head
-$\hat y_i=\alpha+x_i^\top\beta$ fitted by ridge regression with penalty $\lambda\lVert\beta\rVert^2$. Each
-property is stated in words first; the derivations and their conditions are in Appendix~G. Two pairs of
-quantities split the variation of the training fields into a part inside villages and a part between villages:
-\begin{align}
-S_W&=\sum_i\tilde x_i\tilde x_i^\top, & c_W&=\sum_i\tilde x_i\tilde y_i,\\
-S_B&=\sum_i(\bar x_{v(i)}-\bar x)(\bar x_{v(i)}-\bar x)^\top, & c_B&=\sum_i(\bar x_{v(i)}-\bar x)(\bar y_{v(i)}-\bar y).
-\end{align}
-
-\begin{enumerate}[label=(P\arabic*)]
-\item \textbf{Only the slope inside villages matters for the score.} The prediction for a field minus the mean
-prediction of its village is $\tilde x_i^\top\beta$. The intercept, anything shared by a whole village, and the
-size of $\beta$ do not change the order of the fields; the direction of $\beta$ does.
-
-\item \textbf{A model trained on tonnes mixes two relations.} The tonnes head learns from the variation inside and
-between villages together, the centred head from the variation inside villages alone:
-\begin{align}
-\beta_T&=(S_W+S_B+\lambda I)^{-1}(c_W+c_B), \label{eq:bT}\\
-\beta_C&=(S_W+\lambda I)^{-1}c_W. \label{eq:bC}
-\end{align}
-Write $A=S_W+S_B+\lambda I$. The two heads solve $A\beta_T=c_W+c_B$ and $(S_W+\lambda I)\beta_C=c_W$;
-subtracting the second from the first leaves $A(\beta_T-\beta_C)=c_B-S_B\beta_C$, so that
+\paragraph{How the fitted slope can change field order.}
+For two fields $i,j$ in the same village-season, a ridge head predicts a difference of
+$(x_i-x_j)^\top\beta$. The intercept and the village mean cancel. With several features,
+changing their relative coefficients can reverse the order of these two fields.
+To see where such a change can come from, consider the tonnes and centred heads
+on the same rows, in the same input coordinates, at a common ridge penalty $\lambda>0$
+and with an unpenalised intercept~\cite{baltagi2005,neuhaus1998,frisch1933,lovell1963}.
+Write $S_W,S_B$ for the input scatter within and between village-seasons, and $c_B$ for the
+between-village input--yield cross-product. Subtracting the ridge normal equations gives
 \begin{equation}
-\beta_T-\beta_C=A^{-1}\bigl(c_B-S_B\beta_C\bigr). \label{eq:gap}
+\boxed{\;\beta_T-\beta_C=(S_W+S_B+\lambda I)^{-1}\bigl(c_B-S_B\beta_C\bigr).\;} \label{eq:gap}
 \end{equation}
-The tonnes head departs from the within-village slope by the part of the between-village relation that this slope
-does not explain. If villages differed in yield exactly as their mean inputs and the within-village slope predict,
-the two heads would be the same however much villages differ. Pooling surveys of several countries adds
-differences between surveys to the between part, and nothing ties those to the slope inside villages.
+If village means follow the relation estimated among their fields, then
+$c_B=S_B\beta_C$ and the slopes coincide. When they disagree, the between-village
+term can change the direction of the pooled slope. Which direction ranks fields
+better in a new country is an empirical question. \hyperref[app:slope]{Appendix~G.1}
+gives the cross-products and the derivation.
 
-\item \textbf{Centring one side is enough.} Deviations from a village mean sum to zero in every village, so
-centring only the inputs, or only the yield, already removes the between-village cross-product:
-\begin{equation}
-\sum_i\tilde x_i\,y_i=\sum_i x_i\,\tilde y_i=\sum_i\tilde x_i\tilde y_i=c_W .
-\end{equation}
-For heads fitted on the same fields with the same penalty, a head on tonnes with centred inputs has exactly the
-centred slope; a head on the centred yield with raw inputs differs from the tonnes head only by $c_B$, and from
-the centred head only by the between-village scatter $S_B$ it still divides by. Comparing the three shows by
-which route between-village variation does its damage.
-
-\item \textbf{The z-score removes the survey part only.} It removes the relation between surveys from the
-cross-product and leaves the relation between the villages of one survey. How much of the gap this closes is an
-empirical question.
-
-\item \textbf{The rank of a head follows its alignment with the centred head.} Let $\rho_h$ be the correlation
-between the within-village predictions of a head and those of the centred head. If the centred head captures the
-within-village signal that is linearly available, the within-village correlation of the other head with the
-yield is that of the centred head times $\rho_h$; otherwise a residual term is added. $\rho_h$ needs no yield
-data.
-
-\item \textbf{At home, only one tie is guaranteed.} Within a single survey the z-score is a positive rescaling of
-tonnes, so those two heads coincide. Nothing forces the centred and the tonnes head to agree: a survey in which
-villages and fields point in opposite directions is easy to construct. A tie at home is therefore an empirical
-finding, not a property of the score.
-
-\item \textbf{The pool must be mixed and large.} If the slope inside villages varies somewhat between surveys,
-more fields remove label noise from its estimate and more surveys remove the peculiarities of single
-surveys~\cite{swamy1970,pesaran1995}. The tonnes head becomes more precise in the same way, but its departure in
-equation~\eqref{eq:gap} depends on the mix of the pool, not on its size, and does not shrink as the pool grows.
-We therefore expect the centred head to gain when the pool is heterogeneous enough to create the departure
-\emph{and} large enough for the within-village slope to be estimated well. This is an expectation that the data
-test, not a result that we prove.
-\end{enumerate}
-
-\paragraph{What a centred head cannot do.}
-It predicts neither tonnes nor which village is better. In a new country these must come from a z-score head (the
-order of villages) or from local crop cuts (the level).
-
-\paragraph{Tests.}
-Each property yields a prediction the data could contradict. \textbf{T1, what travels:} the same predictions
-scored for the level, the order of villages and the order inside villages, at home and abroad. \textbf{T2, the
-ladder of targets} (P2, P4, P6): the three targets on three inputs, home and abroad. \textbf{T3, which side to
-centre} (P3): yield only, inputs only, both, and a Mundlak head~\cite{mundlak1978} that receives $\tilde x_i$ and
-$\bar x_{v(i)}$ side by side. \textbf{T4, alignment} (P5): $\rho_h$ against the rank of each head. \textbf{T5,
-where the inputs vary:} the variance of the embedding between countries, surveys, villages and inside villages,
-and a linear classifier that guesses the country from $x_i$ and from $\tilde x_i$. Robustness: every
-representation and the stack; the composition of the training pool (P7); controls that see no imagery; and
-non-linear heads (boosted trees and a neural network), for which none of the algebra is guaranteed.
+The empirical comparison uses each procedure as it would be fitted. Village centring
+changes the eligible training rows and the input preprocessing, each head chooses its own
+penalty, and the stack estimates new weights. We compare the gain from centring under
+foreign and local training on the same village resamples. The intervals describe sampling
+variation across villages conditional on the nine surveys and the fitted models.
 
 % ---------------------------------------------------------------------------------------------------------------
-\subsection{RQ4: visit lists inside villages}
+\subsection{RQ4. A fixed number of visits per village}
 \label{sec:visits}
-RQ4 scores a decision. A programme that wants to reach the farmers who are doing worst can visit only some of the
-fields of a village. A \emph{visit list} is the fields of one village-season of five or more fields, ordered by
-the prediction of a model from the lowest upwards. The worker visits the share $v$ of the fields (10 to
-50\,\%), and the target is the weakest fifth of the fields by crop-cut yield. \emph{Recall} is the share of all
-weakest-fifth fields that are visited; \emph{precision} is the share of all visits that reach one
-(\texttt{recall\_and\_precision}). At $v=20\,\%$ the two coincide. A list in random order has a recall of $v$ and
-a precision of 20\,\%, and a model without any order inside the village scores exactly that. At home we compare
-the stacks of the ladder (\texttt{L1}, \texttt{L2}, \texttt{L4}); in a held-out country, where no place model
-exists, the Galileo head and a stack of ten satellite models, each trained on tonnes and on the village-centred
-target.
+We simulate visits retrospectively using the predictions from RQ3. For each village-season
+with $m\ge5$ surveyed fields, a list selects the $k=\lfloor 0.2m+0.5\rfloor$ fields with
+the lowest predicted yields. The reference set consists of the $k$ lowest crop-cut yields in
+that village-season. Fields tied at either cutoff share the remaining places evenly. We sum
+the products of predicted and reference memberships to count hits. A random list has
+$k^2/m$ expected hits. For example, in a village of ten fields, two visits at random find
+0.4 of the two lowest-yielding fields on average.
+
+Within each survey, recall is total hits divided by total reference places, $\sum_v k_v$.
+We report the mean of the nine survey recalls, with paired village resamples. The transferred
+centred list is compared with random visits, the transferred tonnes list and the local centred
+list, all at the same quota. Comparisons use the same eligible fields. Earlier analyses of
+these development folds informed the choice of contrasts. The imagery can include observations
+after harvest, so this exercise measures how well a list identifies low crop-cut yields for
+the observed season.

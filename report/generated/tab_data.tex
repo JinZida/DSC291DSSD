@@ -1,4 +1,4 @@
-% Body copied from report/final_draft/generated/tab_data.tex (tools/build.py, 22 Nov 2026).
+% Built by scripts/6_tables/66_make_data_table.py from results/05_data/dataset_counts.csv.
 \begin{table*}[!htbp]
 \caption{Eleven maize data sets in eight countries. Nine data sets in six countries get a score. Burundi and Uganda only train.}
 \label{tab:data}
@@ -25,5 +25,5 @@ Uganda & One Acre Fund & 2020 & mean of 2; area \miss & point & Feb--Sep & 246 &
 \textbf{All} &  &  &  &  &  & 36,232 & 10,584 & 25,648 &  & 24,620 scored \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize Kept = liberal set (intercropped fields are kept and flagged). Locked = fold 0 and all fields within 2\,km of it. Strict = not flagged as intercropped. Ten Arusha fields of Tanzania use January to August. $^a$ Kenya: boxes of 40\,m$^2$ in 2016--17 and of 36\,m$^2$ in 2018--19; the size of 2020 is not recorded (\texttt{docs/consolidated/DATA\_CLEANING.md}). Sources: \texttt{folds\_v3.parquet}, \texttt{seasons.py}, \texttt{docs/DATASET.md}.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Kept = liberal set (intercropped fields are kept and flagged). Locked = fold 0 and all fields within 2\,km of it. Usable = the open fields (folds 1--4). Strict = not flagged as intercropped. 10 usable fields of Tanzania (Arusha) use Jan--Aug. $^a$ Kenya: boxes of 40\,m$^2$ in 2016--17 and of 36\,m$^2$ in 2018--19; the size of 2020 is not recorded.}
 \end{table*}

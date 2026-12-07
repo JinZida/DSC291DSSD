@@ -2,6 +2,7 @@
 
 The chart scripts of this folder load it. It draws nothing itself.
 """
+import sys
 import textwrap
 from pathlib import Path
 
@@ -10,6 +11,8 @@ import numpy as np
 import pandas as pd
 
 OUT = Path("results/figures")
+if "talk" in sys.argv[1:]:
+    OUT = OUT / "talk"
 BLUE, ORANGE, AQUA, GRAY, INK, MUTED = "#2a78d6", "#eb6834", "#1baf7a", "#a3a29b", "#0b0b0b", "#52514e"
 NAMES = {"kenya_oaf": "Kenya", "malawi_oaf_2020": "Malawi 2020", "malawi_2022": "Malawi 2022",
          "malawi_2023": "Malawi 2023", "zimbabwe_2024": "Zimbabwe 2024", "zimbabwe_lacuna": "Zimbabwe Lacuna",
@@ -28,8 +31,16 @@ def by_data_set(table):
 
 
 def save(fig, name, title, note):
-    fig.suptitle(title, x=0.02, ha="left", fontsize=12, fontweight="bold", color=INK)
-    fig.text(0.02, -0.03, textwrap.fill(note, 125), fontsize=8, color=MUTED, ha="left", va="top")
+    # Put the talk text outside the measured chart; several panels already use its full height.
+    fig.canvas.draw()
+    bounds = fig.get_tightbbox()
+    width, height = fig.get_size_inches()
+    left = bounds.x0 / width
+    fig.suptitle(textwrap.fill(title, max(25, int(bounds.width * 10))), x=left, y=(bounds.y1 + 0.09) / height,
+                 ha="left", va="bottom", fontsize=12, fontweight="bold", color=INK)
+    fig.text(left, (bounds.y0 - 0.10) / height, textwrap.fill(note, max(40, int(bounds.width * 16))),
+             fontsize=8, color=MUTED, ha="left", va="top")
+    OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / name, bbox_inches="tight")
     plt.close(fig)
 

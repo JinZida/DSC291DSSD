@@ -15,6 +15,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from cropyield.finetune_results import require_same_run, run_directory
 
 
 def load_module(name, path):
@@ -153,6 +154,7 @@ def fig_where(tables=R / "22_where"):
 
 
 if __name__ == "__main__":
+    require_same_run(run_directory(R), R / "14_ladder", R / "22_where")
     save(fig_where(), "53_where_the_skill_lies.png",
          "RQ2  Most of the skill is between villages; inside them it is this season's crop",
          "Pieces 14, 21 and 22; village folds 1-4 with a 2 km gap. (a) R² = part between + part inside, exact. "

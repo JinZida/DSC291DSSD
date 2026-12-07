@@ -4,13 +4,16 @@ RQ1: do pictures add to a place model that knows the year?  (stack S1+ against s
 
 For each data set, and for each test fold k = 1, 2, 3, 4:
     1. split:   test = the fields of fold k; train = the other folds minus the 2 km gap
-    2. fit each single model on the train rows; predict the test rows
+    2. fit the place models, Ridge on A1 and M, and boosted trees on M on the train rows.
+       Predict the test rows with each fitted model.
     3. stack:   each single model also predicts each train row, from a fit that did not see
                 it (the inner folds); the stack weights are learned on these predictions
 Then score the test rows of the 4 folds together.
 
-The same run with shuffled yields is the leak test: then every score must be near 0.
+The same run with shuffled yields is the leak test. It flags a suspiciously high R2 or
+an inside-village rank far from zero.
 
+Reads the open data file (fields, folds, 2 km gaps) and the team pictures.
 Writes results/11_first_ladder/: predictions.parquet, metrics.csv, paired.csv, shuffle_flags.csv, two_folds.csv
 Run from the repository folder:   python scripts/1_rq1_value/11_first_ladder.py      (about 20 minutes)
 """
@@ -62,10 +65,12 @@ if __name__ == "__main__":
             for data_set in data_sets:
                 df = fields[fields.data_set == data_set].reset_index(drop=True)
                 y = df.yield_t_ha.to_numpy()
+                # leak test: same pipeline, yields permuted inside the data set
                 if run == "shuffled":
                     y = ladder.shuffled(y)
                 X_A1 = A1.reindex(df.field_season_id).to_numpy()
                 X_M = M.reindex(df.field_season_id).to_numpy()
+                # test = fold k; train = the other folds minus the 2 km gap
                 folds = [(k, *splits.village_split(df, k)) for k in splits.OPEN_FOLDS]
                 pred = ladder.run_folds(df, y, ridge_inputs={"A1": X_A1, "M": X_M}, tree_inputs={"G": X_M},
                                         folds=folds)
@@ -77,6 +82,7 @@ if __name__ == "__main__":
     metrics = scores.score_table(pred, by=("run", "data_set", "arm"))
     metrics.to_csv(OUT / "metrics.csv", index=False)
     new = pred[pred.run == "new"]
+    # S1+ vs S0+ is the RQ1 headline; Holm over the 9 data sets
     scores.paired_table(new, PAIRS, family=len(data.SCORED)).to_csv(OUT / "paired.csv", index=False)
     scores.shuffle_flags(metrics[metrics.run == "shuffled"]).to_csv(OUT / "shuffle_flags.csv", index=False)
     two_folds(new).to_csv(OUT / "two_folds.csv", index=False)

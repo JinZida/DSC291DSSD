@@ -1,22 +1,20 @@
 \begin{abstract}
 Satellite models of smallholder maize yield are usually judged by one $R^2$. We ask what such a score contains,
 and which part of it survives a move to a country that has no yield labels. We use 24,620 crop-cut field-seasons
-from nine surveys in six sub-Saharan countries, monthly Sentinel-2 reflectance and six Earth-observation
-foundation models. Every model is scored on villages it never saw, at least 2\,km from any
-training field, next to a model that knows only the place and the year, and each $R^2$ is decomposed exactly into a
-between-village and a within-village part. Satellite data raise the median $R^2$ from 0.19 (place and year alone)
-to 0.28: simple spectral features supply more than four fifths of the gain, frozen foundation-model embeddings
-the rest, and fine-tuning nothing. Four fifths of this skill lie between villages: within villages, $R^2$ is 0 to
-0.18 and the rank correlation of neighbouring fields 0.05 to 0.41. When a model is applied to a country it never saw,
-the yield level and the order of villages collapse (rank correlation of village means 0.51 to 0.23), while the
-order of fields inside villages survives. We show, with an analysis of linear heads and five empirical tests, why:
-a model trained on tonnes carries the between-village association of its pooled training surveys into its slope,
-and that association is what does not transfer. Removing the village mean from the training target---the within
-transformation of panel econometrics---raises the within-village rank correlation in a held-out country from 0.185
-to 0.253 (gain +0.068, 95\,\% interval +0.047 to +0.090; higher in nine of nine surveys). The gain appears for
-every input, for every frozen foundation model and for boosted trees, and requires a training pool that is both
-mixed and large. Put to use, a visit list inside each village reaches 31\,\% of its weakest fifth of fields with a
-fifth of the visits, against 20\,\% by chance, and does so equally well in a country that contributed no label;
-place and year, which carry a fifth of the variance of yield, are worth nothing for this decision. All results
-come from development folds; one locked fold is reserved for a single pre-registered test.
+from nine surveys in six sub-Saharan countries, monthly Sentinel-2 reflectance and seven frozen
+representations. Within each survey we evaluate predictions on spatial folds with a 2\,km buffer
+and decompose $R^2$ exactly into between- and within-village contributions. Satellite data raise the
+median $R^2$ from 0.19 (place and year alone) to 0.28. Simple spectral features supply more than
+four fifths of the reduction in error. Frozen embeddings supply the rest, with no clear gain from
+fine-tuning. Four fifths of the skill lies between villages. We then predict the same fields using
+only training yields from other countries. For a stack of eight ridge models trained on yield in
+t/ha, the mean rank correlation of village-season means falls from 0.56 to 0.40, and that of field
+deviations from 0.28 to 0.23. A ridge identity shows how differences between village means can
+affect the ordering of neighbours. Centring the inputs and yields by village-season raises the
+transferred correlation of deviations from 0.232 to 0.288 (paired gain 0.056, 95\,\% interval
+0.039 to 0.075). In a retrospective exercise, visiting the lowest-ranked fifth of each village's
+surveyed fields would reach 31.2\,\% of its lowest-yielding fifth on average across surveys.
+Random visits would reach 20.1\,\% and the stack trained on t/ha would reach 30.7\,\%. The
+increment from centring at this quota is uncertain ($+0.5$ percentage points, $-2.0$ to $+2.8$).
+All comparisons are exploratory and use development folds.
 \end{abstract}

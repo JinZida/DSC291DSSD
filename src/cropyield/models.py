@@ -112,15 +112,21 @@ def ridge_predict(X_train, y_train, X_test, alphas):
     return np.stack([X_test @ (Vt.T @ (d / (d ** 2 + alpha) * Uty)) + y_mean for alpha in alphas])
 
 
-def ridge(X, y, train, test, inner_folds, alphas=ALPHAS):
+def ridge(X, y, train, test, inner_folds, alphas=ALPHAS, return_alpha=False, target_rule=None):
     """Choose the penalty on the inner folds of the training rows, then fit on all training rows.
-    `inner_folds` = list of (inner_train, inner_test) row numbers, all inside `train`."""
+    `inner_folds` = list of (inner_train, inner_test) row numbers, all inside `train`.
+    For a transformed yield, target_rule(rows) builds the labels of a fitting set.
+    target_rule(validation_rows, fitting_rows) defines the response used only for scoring."""
+    if target_rule is None:
+        def target_rule(rows, reference=None):
+            return y[rows]
     error = np.zeros(len(alphas))
     for inner_train, inner_test in inner_folds:
-        p = ridge_predict(X[inner_train], y[inner_train], X[inner_test], alphas)
-        error += ((p - y[inner_test]) ** 2).mean(axis=1)
+        p = ridge_predict(X[inner_train], target_rule(inner_train), X[inner_test], alphas)
+        error += ((p - target_rule(inner_test, inner_train)) ** 2).mean(axis=1)
     best = alphas[np.argmin(error)]
-    return ridge_predict(X[train], y[train], X[test], [best])[0]
+    p = ridge_predict(X[train], target_rule(train), X[test], [best])[0]
+    return (p, float(best)) if return_alpha else p      # return_alpha: also give the chosen penalty
 
 
 # ---------------------------------------------------------------- boosted trees
@@ -140,6 +146,6 @@ def stack(P_inner, y_train, P_test):
     P_inner = one column per model: its predictions of the training rows from fits that did not see them.
     P_test  = the same models' predictions of the test rows."""
     centre_p, centre_y = P_inner.mean(axis=0), y_train.mean()
-    weights, _ = nnls(P_inner - centre_p, y_train - centre_y)
+    weights, _ = nnls(P_inner - centre_p, y_train - centre_y) # learns given the minimum distance to the target prediction.
     constant = centre_y - centre_p @ weights
     return constant + P_test @ weights, weights

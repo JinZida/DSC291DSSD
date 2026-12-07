@@ -1,5 +1,5 @@
 step,twin,rows,largest_gap
 L0,11_first_ladder S0,24620,0.0
 L1,11_first_ladder S0+,24620,0.0
-L2,11_first_ladder S1+,24620,6.217248937900877e-15
-L3,12_foundation_models S7+,24620,4.884981308350689e-15
+L2,11_first_ladder S1+,24620,5.329070518200751e-15
+L3,12_foundation_models S7+,24620,3.552713678800501e-15

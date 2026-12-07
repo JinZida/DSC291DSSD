@@ -1,11 +1,11 @@
 \begin{table*}[!htbp]
-\caption{RQ2. The wrong-year test: rank correlation inside villages when the same learner is fitted on this season's imagery, on the imagery of the same months one year earlier, and when its predictions are shuffled inside each village-season.}
+\caption{RQ2. Within-village rank using imagery from the target season and the same months one year earlier. The shuffled score is the mean rank from 20 permutations of target-season predictions within each village-season of each test fold.}
 \label{tab:wrongyear}
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrllrrl@{}}
 \toprule
- & & \multicolumn{5}{c}{Ridge on the monthly bands} & \multicolumn{3}{c}{Boosted trees on the monthly bands} \\
+ & & \multicolumn{5}{c}{Ridge regression} & \multicolumn{3}{c}{Boosted trees} \\
 \cmidrule(lr){3-7}\cmidrule(l){8-10}
 Survey & Fields & this & last & shuffled & this $-$ last [95\,\%] & last $-$ shuffled [95\,\%] & this & last & this $-$ last [95\,\%] \\
 \midrule
@@ -22,5 +22,5 @@ Rwanda & 660 & $-$0.05 & $-$0.04 & 0.00 & $-$0.02 [$-$0.15, +0.08] & $-$0.03 [$-
 Mean of nine &  & 0.21 & 0.06 & 0.00 & \textbf{+0.15 [+0.12, +0.18]} & \textbf{+0.05 [+0.03, +0.09]} & 0.19 & 0.10 & \textbf{+0.08 [+0.05, +0.12]} \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\scriptsize The same fields, yields and folds in every column; only months that are clear in both years enter. The seasons of 2016 in Kenya and Rwanda leave the test (no Sentinel-2 imagery of the year before). Bold: Holm-corrected $p<0.05$ over the nine surveys, or, in the last row, a pooled interval that excludes zero. Source: \texttt{scripts/2\_rq2\_where/21\_why.py} and \texttt{22\_where.py}.}
+\par\smallskip\parbox{\linewidth}{\scriptsize Both fits use the same fields, labels and folds, with twelve bands and five indices from months clear in both years. We exclude Kenya and Rwanda in 2016 because each field has at most one matched month in 2015. Field counts cover all matched fields. Ranks use village-seasons with three or more fields. Bold denotes Holm-corrected $p<0.05$ over nine surveys or a pooled interval excluding zero. See \texttt{21\_why.py} and \texttt{22\_where.py}.}
 \end{table*}

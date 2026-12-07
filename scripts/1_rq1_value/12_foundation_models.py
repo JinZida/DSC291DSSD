@@ -1,6 +1,6 @@
 """12  Frozen foundation models: do their stored vectors add to place and simple pictures?
 
-RQ: do the foundation models add to the stack of place and simple pictures?  (stack S6+ against S1+)
+RQ1: do the foundation models add to the stack of place and simple pictures?  (stack S6+ against S1+)
 
 A foundation model turned the pictures of each field into one vector. The vectors were made once
 and stored in the data file. We never train these models ("frozen"). Each vector gets a Ridge
@@ -11,8 +11,10 @@ head, the same Ridge as the monthly table M:
     MK  MOSAIKS random features (1,024; only the six older data sets have them)
     * a product of a calendar year, made by another group: there is no vector before 2017
 
-A field with no vector gets an empty row. At fit time it gets the median vector of the training
-rows. It gets no "no vector" flag: such a flag would tell the model the year (2016).
+A field with no vector gets an empty row. At fit time it gets the column-wise medians of the
+training rows, without an explicit missing-vector flag. All such fields get the same prediction
+from this head within a fit. In the scored surveys missing AE vectors identify 2016 exactly.
+TS is also missing for a few later fields.
 
 For each data set:
     1. a model counts when some field has its vector. AE and TS must also have a vector for
@@ -22,9 +24,12 @@ For each data set:
            S5+ = S1+ and P, GL, GB, MK     S6+ = S5+ and AE (the main stack)     S7+ = S6+ and OE, TS
 Then score the test rows of the 4 folds together, and test the stacks in pairs on the same fields.
 pooled.csv: one number over the data sets: the mean RMSE change of S6+ against S1+.
-with_a_vector.csv: AE and TS once more, on only the fields that have their vector.
-The same run with shuffled yields is the leak test: then every score must be near 0.
+with_a_vector.csv scores the fitted AE and TS predictions on fields with an observed vector.
+paired_with_a_vector.csv compares S6+ and S1+ on fields with AE in surveys with partial coverage.
+The same run with shuffled yields is the leak test. It flags a suspiciously high R2 or
+an inside-village rank far from zero.
 
+Reads the open data file (fields, folds, 2 km gaps, stored vectors) and the team pictures.
 Writes results/12_foundation_models/: predictions.parquet, coverage.csv, metrics.csv, paired.csv,
     pooled.csv, with_a_vector.csv, paired_with_a_vector.csv, shuffle_flags.csv
 Run from the repository folder:   python scripts/1_rq1_value/12_foundation_models.py      (about 50 minutes)
@@ -49,6 +54,7 @@ NEWER = ["tanzania_oaf", "zambia_oaf", "rwanda_oaf"]       # the other six are "
 def counts(name, has, season_year):
     """Does a model count in this data set? `has` says which fields have its vector."""
     if name in CALENDAR_YEAR:
+        # AE/TS count only if 95 % of the 2017+ fields have a vector
         late = season_year >= 2017
         return bool(late.any() and has[late].mean() >= 0.95)
     return bool(has.any())
@@ -76,8 +82,11 @@ def pooled(new):
 
 def on_fields_with_a_vector(new, have):
     """AE and TS once more, on only the fields that have their vector (`have` = {model: ids})."""
+    # For AE in the scored surveys, the missing vectors identify a single year.
     # Why: all fields with no vector get the same input (the training median), and they are the
     # fields of 2016. So a head can learn a level for them, and that level is a part of the year.
+    # TS also has missing vectors from later years. Each fitted head gives its own common
+    # prediction at its training medians to every missing vector.
     parts = [new[(new.arm == name) & new.field_season_id.isin(have[name])] for name in CALENDAR_YEAR]
     singles = pd.concat([scores.score_table(part) for part in parts], ignore_index=True)
     lines = []                      # side check: S6+ against S1+ on the fields with an AE vector
@@ -127,6 +136,7 @@ if __name__ == "__main__":
                         ignore_index=True)
     metrics.to_csv(OUT / "metrics.csv", index=False)
     scores.paired_table(new, PAIRS, family=len(data.SCORED)).to_csv(OUT / "paired.csv", index=False)
+    # mean relative RMSE change of S6+ vs S1+ (six older data sets, and all nine)
     pooled(new).to_csv(OUT / "pooled.csv", index=False)
     have = {name: set(fields.field_season_id[np.isfinite(vectors[name]).all(axis=1)]) for name in CALENDAR_YEAR}
     singles, stacks = on_fields_with_a_vector(new, have)

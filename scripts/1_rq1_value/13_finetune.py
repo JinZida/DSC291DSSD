@@ -1,25 +1,29 @@
-"""13  Fine-tuning: does Presto, trained on our yields, beat the frozen Presto?
+"""13  Fine-tuning (RQ1): does Presto, trained on our yields, beat the frozen Presto?
 
 Main test: PF (Presto fine-tuned) against P0 (the frozen Presto with a Ridge head). Both get the same
 pictures: 10 bands per calendar month, no position. Then: does PF add to the stack of place and simple
 pictures (S1+PF against S1+), and does it beat Ridge on the monthly bands (PF against M)?
 The network and one training run are in src/cropyield/finetune.py.
 
+The paper's PF numbers come from results/13_finetune_gpu_run/, made with the earlier build
+in old/archive/clean_build_28nov/. This shorter rewrite has yet to be run in full (see README).
+
 For each data set, and for each test fold k = 1, 2, 3, 4:
     1. split:   test = the fields of fold k; train = the other folds minus the 2 km gap
     2. P0:      the head is a Ridge on the frozen vectors of the train fields; predict the test fields
     3. PF:      for each of the 12 settings and each inner fold of the train rows, train 40 epochs and
-                write down the validation error after each epoch (the curves). Take the setting and the
+                record the validation error at epochs 0 through 40 (the curves). Take the setting and the
                 number of epochs with the lowest mean error. Train again on all train rows with that
                 choice, once per seed (3 seeds), and predict the test rows. PF = the mean of the 3.
-    4. inner:   P0 and PF also predict each train row, from a fit on its inner fold (one level down).
+    4. inner:   P0 and PF predict each train row from a fit holding out its inner fold (one level down).
                 The stacks learn their weights on these predictions.
     5. stacks:  S1+ (place + simple pictures), S1+P0 = S1+ and P0, S1+PF = S1+ and PF
 Then score the test rows of the 4 folds together.
 
 The leak test: the same way with shuffled yields, with the base setting g01 and one seed only.
-Then every score must be near 0.
+It flags a suspiciously high R2 or an inside-village rank far from zero.
 
+Reads the open data file, team pictures and pretrained Presto weights.
 Writes results/13_finetune/:
     predictions.parquet, shuffled_predictions.parquet, inner_predictions.parquet, curves.parquet,
     metrics.csv, paired.csv, seeds.csv, shuffle_flags.csv, choices.csv, chosen.csv,
@@ -38,6 +42,7 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from cropyield import data, features, finetune, ladder, models, scores, splits
+from cropyield.finetune_results import current_source, write_receipt
 
 OUT = Path("results/13_finetune")
 S1PLUS = ladder.STACKS["S1+"]                   # R1 D RG SY R1S A1 M G
@@ -58,6 +63,7 @@ def network_arms(ds, train, test, names, seeds, memo, with_p0):
         preds.update({f"PF@{seed}": p for seed, p in each.items()})
     choices.append({"level": "outer", "inner": -1, **choice})
     lines += [{"level": "outer", **line} for line in found]
+    # inner-fold predictions of P0/PF, used only to learn the stack weights
     for j, (inner_train, inner_test) in enumerate(splits.inner_folds(ds["df"], train)):
         if with_p0:
             inner_preds["P0"][inner_test] = finetune.train_and_predict(ds, inner_train, inner_test,
@@ -188,6 +194,7 @@ if __name__ == "__main__":
     curves = pd.DataFrame(curves)
 
     OUT.mkdir(parents=True, exist_ok=True)
+    write_receipt(OUT)
     new.to_parquet(OUT / "predictions.parquet", index=False)
     shuffled.to_parquet(OUT / "shuffled_predictions.parquet", index=False)
     pd.concat(inner_tables, ignore_index=True).to_parquet(OUT / "inner_predictions.parquet", index=False)
@@ -202,4 +209,5 @@ if __name__ == "__main__":
     scores.paired_table(new[new.arm.isin(SHOWN)], PAIRS, family=len(data.SCORED)).to_csv(OUT / "paired.csv", index=False)
     seed_spread(metrics).to_csv(OUT / "seeds.csv", index=False)
     scores.shuffle_flags(scores.score_table(shuffled, draws=20)).to_csv(OUT / "shuffle_flags.csv", index=False)
+    write_receipt(OUT, current_source(OUT))
     print(metrics[metrics.arm.isin(SHOWN)].pivot(index="data_set", columns="arm", values="r2").round(3))

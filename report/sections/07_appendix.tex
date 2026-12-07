@@ -1,8 +1,7 @@
 \section*{Appendix}
 
-\NOTE{Parts B, H and I are headers only. Parts A, C, D, E and F hold the detail that the main text points to.
-Part G holds the exact statements and proofs behind Section~\ref{sec:targets} (checked independently before use)
-and the further figures of RQ3.}
+% Parts B, H and I were headers only. Parts A, C, D, E and F hold the detail that the main text points to.
+% Part G holds the derivations behind RQ3 and the additional fitting checks.
 
 \subsection*{A\quad The nearest studies: the same test on our data}
 
@@ -14,22 +13,20 @@ and the further figures of RQ3.}
 \toprule
 Study & Its result & The same test here & What we add \\
 \midrule
-Adjei 2026 & Held-out country: $R^2$ below zero everywhere & Leave one country out, level: the same, no $R^2$ surely
-above zero in 7 of 9 surveys (RQ3) & The split into level and order; three targets; the within-village order
+Adjei 2026 & Held-out country: $R^2$ below zero everywhere & Leave one country out: $R^2$ of the stack on tonnes below zero in four of nine surveys (RQ3) & The split into level and order; three targets; the within-village order
 survives \\
 Guo and Yang 2026 & Kenya: $R^2$ 0.395 random, 0.292 spatial blocks, 0.172 new year; AlphaEarth adds little &
 AlphaEarth in the ladder (RQ1) & A place-and-year model beside each result; the between/within split; eight
 countries \\
-Ma et al.\ 2026 & AlphaEarth equal to hand-made features at home, far worse when moved in space & AlphaEarth in
-the ladder (RQ1) and abroad (RQ3) & The reason: the level and the village order are what fail, not the field
-order \\
+Ma et al.\ 2026 & AlphaEarth equal to hand-made features in the training region, far worse when moved in space & AlphaEarth in
+the ladder (RQ1) and in a held-out country (RQ3) & The reason: village ordering weakens more than field ordering under transfer \\
 Nedungadi et al.\ 2026 & No foundation model wins consistently; fine-tuning can hurt & Six models, frozen and
-fine-tuned, against spectral features (RQ1) & Smallholder crop cuts; unseen villages; a no-satellite baseline \\
+fine-tuned, against spectral features (RQ1) & Smallholder crop cuts, buffered spatial folds and a no-satellite baseline \\
 Fisker et al.\ 2026 & Welfare: between-village rank 0.5--0.8, within-village median near 0; quintile hit 38\,\% &
 Between and within villages (RQ2); weakest fifth found (RQ4) & Crop yield, where the within signal exists; an
 exact $R^2$ split; transfer across countries \\
 Molitor et al.\ 2025 & District yields: $R^2$ 0.83 overall, 0.42 after demeaning; retrained on demeaned data 0.74 &
-Centred target at home (RQ3): no gain over tonnes & Fields inside villages; a held-out country, where the centred
+No clear centring gain in the primary local spatial folds (RQ3) & Fields inside villages; a held-out country, where the centred
 target gains; the analysis of why \\
 Lobell et al.\ 2021 & Two ground measures bound the attainable accuracy & Two cuts of one field (RQ2) & The share
 of that bound a model reaches inside villages \\
@@ -42,13 +39,27 @@ Sources and licences; rows that leave at each cleaning step; crop-cut rules per 
 the cloud rule.
 
 \subsection*{C\quad Protocol}
-\paragraph{Villages.} A village is a chain of fields linked by gaps below 2\,km; its median width is 1.6 to
-12.8\,km in the six older surveys. In Kenya (232 of 1,801 village-seasons) and Zimbabwe Lacuna (15 of 261) a
+\paragraph{Villages.} A village is a chain of fields linked by gaps below 2\,km. In Kenya (232 of 1,801 village-seasons) and Zimbabwe Lacuna (15 of 261) a
 chain extends over two folds. The 2\,km buffer holds regardless, and scoring each part of such a chain as its own
 group raises the within-village rank of the stacks by 0.01 to 0.02 and leaves that of the spectral models within
 0.006.
 
-\paragraph{To write.} The locked fold and its history; the test families and corrections.
+\paragraph{Re-draws, intervals and $p$-values.} The fields of one village are not independent, so all
+uncertainty comes from a cluster bootstrap over villages. Each of 2,000 re-draws picks as many villages as the
+survey has, at random with replacement, and a field counts as often as its village is drawn. Both models of a pair
+are scored on the same re-draws, which gives 2,000 paired differences. The 95\,\% interval is their 2.5th to
+97.5th percentile. The two-sided $p$ is $2(1+k)/2{,}001$ (at most 1), where $k$ is the number of differences on
+the far side of zero; the $+1$ keeps $p$ above zero, so the smallest possible value is 0.001. Zero lies outside the
+interval when fewer than 2.5\,\% of the differences fall beyond it, that is, when $p$ is below about 0.05. Holm's
+correction then multiplies the smallest of the nine survey $p$-values by nine, the next by eight, and so on.
+
+% To write: the locked fold and its history; the test families and corrections.
+\paragraph{History of the holdout.} The present fits use the open data release and exclude
+the historical fold~0 and its buffer. Some fields in the current lock belonged to an earlier
+evaluation, including part of Zimbabwe Lacuna. A later test on that lock would therefore
+need to disclose the earlier exposure. For RQ3 and RQ4 the intervals condition on these fits
+and surveys. They describe variation among sampled villages within each survey. The six
+countries themselves are held fixed.
 
 \subsection*{D\quad Models and the ladder (RQ1)}
 \paragraph{Settings.} Boosted trees (\texttt{G}, and the combiner \texttt{GBT}): 400 iterations, learning rate 0.04,
@@ -61,7 +72,8 @@ smoke test and was replaced before the full run.
 
 \input{generated/tab_finetune}
 
-\paragraph{Fine-tuning in detail.} The surveys are small for a network: a final fit has 141 to 10,010 training
+\paragraph{Fine-tuning in detail.} The PF numbers come from one saved GPU run of an earlier build of the code;
+\texttt{13\_finetune.py} is its shorter rewrite and was not run again in full. The surveys are small for a network: a final fit has 141 to 10,010 training
 fields, an epoch is 5 to 43 gradient steps, and a whole fit takes 14 to 1,558 steps (median 392; fewer than 100
 in 7 of the 36 fits). No setting stands out: the 36 final fits chose nine of the twelve settings, the most
 frequent one (Adam with an $L_2$ penalty) ten times, and two fits stopped at the limit of 40 epochs. Single
@@ -78,8 +90,7 @@ correlate at 0.61 and 0.48.
 the five season-made ones ($-0.7$\,\% RMSE, $-1.1$ to $-0.3$); the five add nothing to the annual products
 ($+0.2$\,\%, $-0.6$ to $+1.0$). Members alone (Figure~\ref{fig:members}a): the median $R^2$ is 0.22 for TESSERA
 and 0.21 for Galileo-base, against 0.14 for ridge on the monthly bands. Weights (Figure~\ref{fig:members}b): in
-the top stack the frozen models hold between a third and nearly all of the weight, the spectral members between
-none and a half, and fine-tuned Presto 0.03 on average. Small surveys: in Malawi 2023 (205 fields) the
+the top stack the weights of the frozen models sum to between 0.32 and 0.98, those of the spectral members to between 0.00 and 0.52, and fine-tuned Presto gets 0.03 on average. Small surveys: in Malawi 2023 (205 fields) the
 foundation-model rung raises the RMSE by 5.1\,\% (not clear), and the free-weight and neural-network combiners
 reach an $R^2$ of $-3.9$ and $-1.8$; over the nine surveys the free weights, boosted trees and the network lose
 clearly in four, five and two. Fine-tuning against its frozen twin: clear only in Malawi 2020 ($-3.4$\,\%).
@@ -98,7 +109,7 @@ marks the two annual products.}
 \paragraph{Small villages.} A village-season with one test field has no inside part, so its whole variance
 counts as ``between''. On the fields of village-seasons with three or more fields, the share of the variance
 between villages falls from 0.47 to 0.41, and the mean $R^2$ of the top stack is 0.26, of which 0.21 (0.16 to
-0.23) is the between part and 0.06 (0.04 to 0.08) the inside part. The between part is again the larger one in
+0.23) is the between part and 0.06 (0.04 to 0.07) the inside part. The between part is again the larger one in
 eight of nine surveys.
 
 \paragraph{Between part against inside part.} For the top stack on all fields the between part exceeds the inside
@@ -113,203 +124,133 @@ for 39.6\,\% of the fields in Tanzania, 14.1\,\% in Kenya, 6.3\,\% in Zambia and
 (\texttt{scripts/2\_rq2\_where/22\_where.py}).
 
 \paragraph{The wrong year, by learner.} Averaged over the nine surveys, boosted trees reach a rank inside
-villages of 0.19 with this season's imagery and 0.10 with that of the year before (difference 0.09, 0.05 to
-0.12); for ridge the two are 0.21 and 0.06 (Table~\ref{tab:wrongyear}). Last season's imagery beats the shuffled
+villages of 0.19 with this season's imagery and 0.10 with that of the year before (difference 0.08, 0.05 to 0.12); for ridge the two are 0.21 and 0.06 (Table~\ref{tab:wrongyear}). Last season's imagery beats the shuffled
 predictions clearly in two surveys with ridge and in four with trees. A run with shuffled yields gives no rank
 above chance in any survey.
 
 \input{generated/tab_wrongyear}
 \input{generated/tab_ceiling}
 
-\subsection*{F\quad The level in a new country, and lists for the whole area (RQ3, RQ4)}
-\input{generated/tab_country}
+\subsection*{F\quad Visit lists per survey (RQ4)}
 \input{generated/tab_weakest}
 
 % ---------------------------------------------------------------------------------------------------------------
-\subsection*{G\quad RQ3: derivations and further figures}
+\subsection*{G\quad Evidence for the transfer result (RQ3)}
 \label{app:proofs}
 
-\paragraph{Conventions.}
-Ridge regression minimises $\sum_i(y_i-\alpha-x_i^\top\beta)^2+\lambda\lVert\beta\rVert^2$ with an unpenalised
-intercept. All means and cross-products weight fields equally. $M$ denotes the projection that subtracts cell
-means, so that $\tilde x=Mx$ and $M=M^\top=M^2$. Identities that compare two heads assume the same rows, the same
-input coordinates and the same penalty.
-
-\paragraph{G.1\quad Orders and directions (P1).}
-For an affine head the within-cell deviations of the predictions on the test fields are $MX_*\beta$. The
-intercept and any cell-constant term drop out, and a positive rescaling of $\beta$ leaves every rank unchanged.
-Two slopes whose deviations are positive multiples of each other therefore order the fields identically. The
-converse does not hold: in one cell with inputs $(0,0),(1,0),(0,1)$ the slopes $(1,2)$ and $(1,3)$ give the same
-order without being proportional.
-
-\paragraph{G.2\quad Three-level decomposition of the pooled slope (P2).}
-For field $i$ in cell $v$ and survey $s$ write $x_i-\bar x=w_i+a_i+g_i$ with $w_i=x_i-\bar x_v$,
-$a_i=\bar x_v-\bar x_s$, $g_i=\bar x_s-\bar x$, and decompose $y_i-\bar y$ in the same way. Let
-$S_W=\sum_iw_iw_i^\top$, $S_V=\sum_ia_ia_i^\top$, $S_K=\sum_ig_ig_i^\top$, and let $c_W,c_V,c_K$ be the
-corresponding input--yield cross-products.
-
-\emph{Statement.} The total scatter is $S_W+S_V+S_K$ and the total cross-product $c_W+c_V+c_K$; hence $S_B=S_V+S_K$
-and $c_B=c_V+c_K$. With $A=S_W+S_V+S_K+\lambda I$ and any $b_j$ solving $S_jb_j=c_j$, $j\in\{W,V,K\}$,
-\begin{equation}
-\beta_T=A^{-1}S_Wb_W+A^{-1}S_Vb_V+A^{-1}S_Kb_K, \label{eq:three}
-\end{equation}
-a matrix-weighted combination of a within-village, a between-village and a between-survey slope whose weights sum
-to $I-\lambda A^{-1}$. Moreover, on common rows and at a common penalty,
-$\beta_T-\beta_C=A^{-1}(c_B-S_B\beta_C)$.
-
-\emph{Proof.} The $w_i$ sum to zero in every cell and the $a_i$ in every survey, so all cross-level terms vanish,
-also those between inputs and yield. Each $c_j$ lies in the range of $S_j$ because $\ker(Z^\top Z)=\ker Z$ for
-the design $Z$ of a level, so $b_j$ exists; substituting $c_j=S_jb_j$ into the normal equations
-$A\beta_T=c_W+c_V+c_K$ gives~\eqref{eq:three}. Subtracting $A\beta_C=c_W+S_B\beta_C$, which restates
-$(S_W+\lambda I)\beta_C=c_W$, gives the last identity. \qed
-
-\emph{Remark.} A large between scatter alone does not rotate the slope. With $S_W=I$, $S_B=tI$ and
-$\beta_B=2\beta_W$, the pooled slope is a positive multiple of $\beta_W$ for every $t>0$. What matters is the
-discrepancy $c_B-S_B\beta_C$, mapped through $A^{-1}$.
-
-\paragraph{G.3\quad Centring one side (P3).}
-\emph{Statement.} On common rows, $(MX)^\top y=(MX)^\top My=X^\top My=c_W$. Hence (i) the head on raw tonnes with
-centred inputs has the slope $\beta_C$ at the same penalty; (ii) the head on the centred yield with raw inputs has
-the slope $\beta_Y=(S_W+S_B+\lambda I)^{-1}c_W$, so that
-\begin{equation}
-\beta_T=\beta_Y+A^{-1}c_B, \qquad \beta_Y-\beta_C=-A^{-1}S_B\,\beta_C ; \label{eq:routes}
-\end{equation}
-(iii) in the Mundlak design the within block and the globally centred
-between block are orthogonal, and the coefficient of the within block equals the within ridge slope on its rows.
-
-\emph{Proof.} $M$ is a symmetric idempotent and $(MX)^\top(I-M)X=0$. For (ii), subtract
-$(S_W+\lambda I)\beta_C=c_W$ from $A\beta_Y=c_W$. \qed
-
-\emph{Remarks.} The scatter $S_B$ alone need not change the order: if $S_B\beta_C=t\,(S_W+\lambda I)\beta_C$ for
-some $t\ge0$, then $\beta_Y=\beta_C/(1+t)$. In the implemented fits each input column is clipped to its training
-1st--99th percentile and standardised first. Standardising keeps the cell means of centred inputs at zero;
-clipping can move them slightly. With validation folds made of whole cells, the heads choose the same penalty.
-Small differences between these heads in Figure~\ref{fig:centrewhat} are therefore expected and are no evidence
-against (P3).
-
-\paragraph{G.4\quad The survey-wise z-score (P4).}
-For $z_i=(y_i-\bar y_s)/\sigma_s$ with $\sigma_s>0$, the deviations $y_i-\bar y_s$ sum to zero within each
-survey, so the between-survey cross-product $c_K$ drops out:
-$\beta_Z=A^{-1}\sum_s\sigma_s^{-1}(c_{W,s}+c_{V,s})$, where $c_{W,s}$ and $c_{V,s}$ are the parts of $c_W$ and
-$c_V$ that come from survey $s$. The design is unchanged, so $A$ keeps the between-survey scatter $S_K$.
-
-\paragraph{G.5\quad Factorisation of the within-village correlation (P5).}
-Let $Y$, $C$ and $H$ be the yield, the prediction of the centred head and the prediction of another head, each
-centred inside villages on the test fields. Write $Y=aC+e$ with
-$a=\operatorname{Cov}(Y,C)/\operatorname{Var}(C)$, take the covariance with $H$ and divide by $\sigma_Y\sigma_H$:
-\begin{equation}
-r_{YH}=r_{YC}\,r_{CH}+\frac{\operatorname{Cov}(e,H)}{\sigma_Y\,\sigma_H}. \label{eq:factor}
-\end{equation}
-This is an identity, not a model. The product $r_{YH}=r_{YC}\,r_{CH}$ holds only when the residual term is zero,
-that is, when the part of the yield that the centred head misses is uncorrelated with $H$. Nothing guarantees
-this in a new country, and the residual can have either sign. The close match in Figure~\ref{fig:bend} is
-therefore an empirical finding: it says that the residual is small in our data. We report rank correlations; for
-jointly normal variables and correlations of at most 0.30 with the yield, the product form carries over to
-Spearman correlations with an error below 0.001.
-
-\paragraph{G.6\quad A single survey (P6).}
-In one survey $S_K=c_K=0$ and the z-score is a positive affine function of tonnes, so the two heads order the
-fields alike at a common penalty. Nothing ties the centred head to them. Take two villages with means
-$m_v=\pm1$, each with three fields $t\in\{-1,0,1\}$, inputs $x=m_v+t$ and yields $y=3+t-m_v$. Then
-$S_W=c_W=4$, $S_B=6$ and $c_B=-6$: the slope inside villages is positive, and the tonnes slope
-$(4-6)/(10+\lambda)$ is negative for every $\lambda\ge0$.
-
-\paragraph{G.7\quad The size and the mix of the pool (P7).}
-(P7) is an expectation that we test, not a result that we prove. It rests on two observations. First, if the
-slope inside villages differs somewhat from survey to survey, as in random-coefficient
-models~\cite{swamy1970,pesaran1995}, the centred head estimates the mean slope, and its error has two sources:
-label noise, which more fields average out, and the peculiarities of single surveys, which only more surveys
-average out. Second, the departure of the tonnes head does not average out. Replicating a pool $k$ times
-multiplies $S_W$, $S_B$, $c_W$ and $c_B$ by $k$, which acts on equation~\eqref{eq:gap} only like a penalty of
-$\lambda/k$: the departure tends to its value at zero penalty and stays unless $c_B=S_B\beta_C$. A small mixed
-pool can therefore show no advantage of the centred head, when the noise of its slope offsets the smaller
-departure; the pool experiment of Section~\ref{sec:rq3} shows this case.
-
-\paragraph{G.8\quad What the country classifier shows.}
-Cell centring sets every field-weighted country mean of $\tilde x$ to zero; differences in covariance or in
-tails can remain, and the near-chance accuracy of one linear classifier does not exclude them. Neither result
-says whether the relation between yield and inputs is stable across countries. The
-classifier is consistent with, but does not prove, the mechanism of (P2): location enters the tonnes head through
-$S_B$ and $c_B$, and no longer through a centred design.
-
-\paragraph{G.9\quad Local against foreign fields.}
-If the relation inside villages were the same in every country, a centred head trained on foreign fields would
-rank the fields of a village as well as one trained on the same number of local fields. It does not. With a
-foreign pool drawn to the size and village structure of the local training set (20 draws), the centred Galileo
-head loses 0.103 in rank inside villages against the local head (0.080 to 0.129; clearly in five of nine surveys),
-and the centred head on seasonal indices 0.072 (0.056 to 0.089). The exchange rate---the number of foreign fields
-needed to reach the rank of the local head---has a median of 3.7 for the seasonal indices (determinable in seven
-of nine surveys) and of 7.4 for the Galileo embedding (four of nine; in three the foreign pool never reaches the
-local rank, in two it does so with 500 fields). The full foreign pool makes up for this by its size. This is
-what a slope that differs between surveys predicts (G.7).
-
-\paragraph{G.10\quad Further figures.}
-Figure~\ref{fig:targets} repeats the main test on three inputs and Figure~\ref{fig:maintest} shows it per survey;
-Figures~\ref{fig:trees} and~\ref{fig:nets} follow the non-linear heads of Table~\ref{tab:family} over their
-regularisation.
-
-\begin{figure}[H]
+\begin{figure*}[!htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/54_three_targets.png}
-\caption{The three targets on three inputs (T2): rank inside villages at home and abroad; mean of nine surveys
-with 95\,\% intervals.}
-\label{fig:targets}
-\end{figure}
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.8\linewidth]{figures/54_gl_is_mostly_where.png}
-\caption{Where the inputs vary (T5). (a) Variance of the 192 Galileo dimensions (mean) and of the yield, split into
-four nested levels. (b) A linear classifier that guesses the country of a field from the raw and from the
-village-centred embedding (five folds of whole villages; chance is one in eight). (c) Abroad, the share of each
-head's predictions that varies between villages.}
-\label{fig:where}
+\includegraphics[width=\linewidth]{figures/54_why_centring.png}
+\caption{Three checks for the eight satellite inputs. (a) Transferred rank after centring
+the inputs, the yield, or neither, expressed as a difference from centring both. Points
+average nine surveys and bars give paired 95\,\% intervals. (b) Variation in the input
+dimensions and in yield across four nested geographic levels. (c) Balanced accuracy of
+country classification from raw and centred inputs, with five folds of whole villages.
+Chance accuracy is one in eight.}
+\Description{Centring one side of the fitted model recovers most of the transferred rank of
+centring both. The other panels show geographic variation and lower country-classification
+accuracy after centring.}
+\label{fig:why}
 \end{figure*}
 
-\begin{figure}[H]
+\begin{figure*}[!htbp]
 \centering
-\includegraphics[width=0.9\linewidth]{figures/54_bootstrap_main_test.png}
-\caption{The main test per survey: village-centred minus tonnes, and z-score minus tonnes, in a held-out country.
-Filled markers are clear after Holm correction; diamonds are the mean of the nine surveys.}
-\label{fig:maintest}
-\end{figure}
+\includegraphics[width=\linewidth]{figures/54_tuning_sensitivity.png}
+\caption{How the fitted stack responds to tuning and fold choices. (a) Transferred scores
+and paired gains under five procedures. Country penalty folds hold out each of five scored
+sources, and country weight folds hold out each of seven sources. The whole-cluster check
+uses the new spatial folds for both operations. (b) Gains at each common fixed ridge
+penalty, with weights refitted at every value. Recall differences are in percentage
+points. Each survey has equal weight. Intervals and bands are pointwise 95\,\% intervals
+from 2,000 paired village resamples.}
+\Description{Across all 17 penalties the rank-gain bands stay above zero under both weight
+rules. Under spatial weight folds every interval for the visit-recall gain includes zero.}
+\label{fig:tuning}
+\end{figure*}
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.66\linewidth]{figures/54_bend.png}
-\caption{Property P5 (T4): the within-village rank of each head, relative to the centred head, against the
-correlation $\rho_h$ of its within-village predictions with those of the centred head (one dot per head and
-survey, held-out country). The grey line is equation~\eqref{eq:factor} with a zero residual term.}
-\label{fig:bend}
-\end{figure}
+\paragraph{G.1\quad Where the difference between ridge slopes comes from.}
+\phantomsection\label{app:slope}
+Use the same fields, input coordinates and penalty for the two heads in
+equation~\eqref{eq:gap}. A tilde denotes a field's deviation from its village-season mean.
+For village-season $v$ with $n_v$ fields, write $d_v=\bar x_v-\bar x$ and
+$e_v=\bar y_v-\bar y$ for the differences between its means and the overall field means.
+The scatter matrices and the input--yield cross-products are
+\[
+\begin{aligned}
+ S_W&=\sum_i \tilde x_i\tilde x_i^\top, & c_W&=\sum_i\tilde x_i\tilde y_i,\\
+ S_B&=\sum_v n_v d_v d_v^\top,           & c_B&=\sum_v n_v d_v e_v .
+\end{aligned}
+\]
+Within each village-season the deviations sum to zero. All mixed products therefore
+vanish, so the tonnes head satisfies $(S_W+S_B+\lambda I)\beta_T=c_W+c_B$. The centred
+head satisfies $(S_W+\lambda I)\beta_C=c_W$. Subtracting the second equation from the
+first and collecting the terms in $\beta_T-\beta_C$ gives equation~\eqref{eq:gap}.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.83\linewidth]{figures/54_trees_regularisation.png}
-\caption{Boosted trees on the Galileo embedding in a held-out country, from weak to strong regularisation. Curves:
-every level on the test fields (a sensitivity analysis); stars: the level chosen on inner folds. Dashed: the ridge
-heads.}
-\label{fig:trees}
-\end{figure}
+The same cancellation explains two checks. Centring just the inputs or just the yields
+removes $c_B$. Centring the inputs also removes $S_B$, so the inputs-only and fully
+centred heads have the same idealised slope. With raw inputs, $S_B$ remains.
+Survey standardisation acts one level higher. Subtracting each survey's mean yield
+removes the between-survey cross-product. Dividing by its standard deviation reweights
+the remaining terms, while the raw inputs still contain differences among villages.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.75\linewidth]{figures/54_nets_weight_decay.png}
-\caption{A neural network head (192--256--128--1, dropout 0.2, mean of three seeds) on the Galileo embedding in a
-held-out country, from weak to strong weight decay. Reading as in Figure~\ref{fig:trees}.}
-\label{fig:nets}
-\end{figure}
+\paragraph{G.2\quad What the inputs and the stack retain.}
+Figure~\ref{fig:why} compares the one-sided fits, shows where the inputs vary, and asks
+how readily a linear classifier can identify a field's country. Village centring
+substantially reduces the country signal. Differences in feature spread, data coverage
+and the relationship between imagery and yield can still carry geographic information.
+Table~\ref{tab:targets} gives the stack scores in each survey and
+Table~\ref{tab:weights} shows how the stack weights change with the training target.
 
-% Taken out on 3 Dec 2026 to meet the limit of 20 pages: this figure shows the same numbers as
-% Table~\ref{tab:family}. To restore it, remove the comment signs.
-% \begin{figure*}[!htbp]
-% \centering
-% \includegraphics[width=0.92\linewidth]{figures/54_every_family.png}
-% \caption{Robustness to the learner: rank inside villages for a head trained on tonnes (grey) and on the centred
-% target or with the within loss (orange), for ridge regression, boosted trees and a neural network on the Galileo
-% embedding. The numbers give the paired difference to tonnes (orange when the interval excludes zero).}
-% \label{fig:family}
-% \end{figure*}
+\input{generated/tab_targets}
+\input{generated/tab_weights}
 
-\subsection*{H\quad What did not help}
-\subsection*{I\quad Answers to the midterm feedback}
+A separate comparison uses fourteen controls, including terrain, soil, weather,
+acquisition and missingness, position within the village, and a constant score assigned zero
+ordering skill. Within each survey we take the largest paired $p$-value across controls.
+The centred stack exceeds every control with this $p<0.05$ in seven surveys, six after
+Holm correction across surveys.
+
+\paragraph{G.3\quad Sensitivity to the fitting procedure.}
+\phantomsection\label{app:tuning}
+Figure~\ref{fig:tuning} keeps the same nine scored surveys and the same six outer
+test countries throughout. Each comparison changes how the source data are used.
+The main table retains the spatial tuning and stack-weight folds of the primary
+procedure. We examined the alternatives after seeing the development-fold results.
+
+\emph{Which yields enter an inner fit?} Computing transformed yields once per outer
+training set keeps the destination country's outcomes out of tuning. A source
+village-season can, however, straddle an inner spatial split. Its outer training mean
+can then include a validation or buffer field. We rebuild the fitting means after each
+split and buffer. The transferred rank gain changes from 0.05654 with outer-set
+transformations to 0.05641 with fit-specific transformations.
+
+\emph{Which sources choose penalties or weights?} Holding out each of the other five
+scored countries to choose the penalty, with equal weight per country, gives a gain of
+0.060 (0.042 to 0.081). Burundi and Uganda can still contribute training fields. Of
+48 final tonnes heads, 31 select the largest penalty under this rule, compared with zero
+under spatial tuning. Holding out each of the seven source countries to learn stack
+weights instead gives a gain of 0.104 (0.084 to 0.125). The centred score barely moves
+(0.288 to 0.289), while the tonnes score falls from 0.232 to 0.185. This accounts for
+the larger contrast.
+
+\emph{Does the ridge grid drive the gain?} At each of the original 17 penalties we
+give all eight heads in both stacks the same fixed value and refit the weights. The
+transferred rank gain ranges from 0.048 to 0.076 with spatial weight folds and from
+0.070 to 0.096 with country weight folds. All 34 pointwise rank intervals lie above zero.
+At the one-in-five visit quota, every recall interval under the spatial weight rule
+includes zero.
+
+\emph{Do the local folds matter?} A second partition keeps all fields connected
+by a chain of distances up to 2\,km together across years and surveys. We attach its
+five fold IDs to the historically open fields and use them for the RQ3 local outer fits and both
+sets of inner folds. We also score visit recall for these refitted stacks. RQ1 Presto fine-tuning uses
+the original four buffered folds. The original lock determines eligibility in both partitions. Village-seasons
+remain intact, while local training sizes change. One Kenyan cluster contains 53\,\% of
+that survey's open fields. The gain is 0.026 locally and 0.064 under transfer
+(Section~\ref{sec:rq3}). The centred visit list reaches 31.0\,\% of the lowest fifth,
+a gain of 0.8 points over tonnes ($-1.7$ to $+3.2$).
+
+
+
+% \subsection*{H\quad What did not help}
+% \subsection*{I\quad Answers to the midterm feedback}

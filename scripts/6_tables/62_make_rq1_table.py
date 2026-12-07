@@ -6,6 +6,7 @@ Writes report/generated/tab_rq1.tex.   Run from the repository folder:   python 
 from pathlib import Path
 
 import pandas as pd
+from cropyield.finetune_results import require_same_run, run_directory
 
 ROOT = Path(__file__).resolve().parents[2]            # the repository folder
 RESULTS = ROOT / "results" / "14_ladder"
@@ -33,9 +34,9 @@ def main():
     pooled = pd.read_csv(RESULTS / "pooled.csv").set_index(["a", "b"])
 
     lines = [r"\begin{table*}[!htbp]",
-             r"\caption{RQ1. The ladder on unseen villages: out-of-sample $R^2$ of the stack of each rung, and the change "
-             r"in RMSE (\%, negative is better) when spectral features, frozen foundation models and the fine-tuned "
-             r"foundation model join. 95\,\% intervals from 2,000 paired re-draws of villages. \have}",
+             r"\caption{RQ1. Each rung of the ladder is scored on the same buffered spatial folds. Columns give "
+             r"out-of-sample $R^2$ and the change in RMSE (\%) as each satellite rung is added. Negative changes "
+             r"indicate lower error. 95\,\% intervals use 2,000 paired re-draws of villages. \have}",
              r"\label{tab:rq1}", r"\centering\footnotesize", r"\setlength{\tabcolsep}{3.5pt}",
              r"\begin{tabular}{@{}lrrrrrrlll@{}}", r"\toprule",
              r" & & \multicolumn{5}{c}{$R^2$ of the stack of the rung} & \multicolumn{3}{c}{RMSE change against the rung below (\%)} \\",
@@ -57,13 +58,13 @@ def main():
               r"\end{tabular}",
               r"\par\smallskip\parbox{\linewidth}{\scriptsize Bold = a clear gain or loss: Holm-corrected $p<0.05$ over the nine surveys, "
               r"or, in the last row, a pooled interval that excludes zero. Last row: the median $R^2$ of the nine surveys, "
-              r"and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding products "
-              r"that cover months after the harvest. Source: piece 14 of the team repository "
-              r"(\texttt{scripts/1\_rq1\_value/14\_ladder.py}).}",
+              r"and the mean relative RMSE change over the nine surveys. $\dagger$ includes two annual embedding "
+              r"products. These products and the spectral and fine-tuning inputs can include post-harvest imagery.}",
               r"\end{table*}"]
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("wrote", OUT)
 
 
 if __name__ == "__main__":
+    require_same_run(run_directory(RESULTS.parent), RESULTS)
     main()

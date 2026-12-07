@@ -6,7 +6,8 @@ to 4) are the OPEN fields: all models train and test on them.
 
 Steps:
     1. read every kept field, the locked ones too: data set, village, year, fold, lock. No yield.
-    2. count per data set: kept, locked, open, open and strict, villages, village-seasons, regions, years
+    2. count per data set: kept, locked, open, open and strict, villages, village-seasons, regions, years;
+       the harvest years and the open fields of each season (for the data table, piece 66)
     3. the cleaning funnel: why each label row of the data file was kept or left out
 
 Writes results/05_data/: dataset_counts.csv, cleaning_funnel.csv
@@ -45,6 +46,12 @@ def counts(kept):
         open=("open", "sum"), open_strict=("open_strict", "sum"), villages=("village", "nunique"),
         cells=("cell", "nunique"), regions=("region", "nunique"), years=("season_year", "nunique")).reset_index()
     table.insert(2, "role", np.where(table.data_set.isin(data.SCORED), "scored", "train only"))
+    # for the data table of the paper (piece 66): the harvest years, and the open fields of each season
+    table["harvest_years"] = table.data_set.map(
+        kept.groupby("data_set").season_year.agg(lambda years: " ".join(str(y) for y in sorted(set(years)))))
+    open_rows = kept[kept.open]
+    table["open_by_season"] = table.data_set.map(open_rows.groupby("data_set").season.agg(
+        lambda seasons: ", ".join(f"{name or 'main'} {n}" for name, n in seasons.value_counts().sort_index().items())))
     return table
 
 

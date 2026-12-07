@@ -7,6 +7,7 @@ Run from the repository folder:   python scripts/6_tables/63_make_rq2_tables.py 
 from pathlib import Path
 
 import pandas as pd
+from cropyield.finetune_results import require_same_run, run_directory
 
 ROOT = Path(__file__).resolve().parents[2]            # the repository folder
 RESULTS = ROOT / "results"
@@ -74,12 +75,12 @@ def table_wrong_year(ranks, pairs, pooled):
     p = pairs.set_index(["data_set", "model", "a", "b"])
     mean = pooled.set_index(["model", "what"])
     lines = [r"\begin{table*}[!htbp]",
-             r"\caption{RQ2. The wrong-year test: rank correlation inside villages when the same learner is fitted on "
-             r"this season's imagery, on the imagery of the same months one year earlier, and when its predictions "
-             r"are shuffled inside each village-season.}",
+             r"\caption{RQ2. Within-village rank using imagery from the target season and the same months one year earlier. "
+             r"The shuffled score is the mean rank from 20 permutations of target-season predictions within each "
+             r"village-season of each test fold.}",
              r"\label{tab:wrongyear}", r"\centering\scriptsize", r"\setlength{\tabcolsep}{3pt}",
              r"\begin{tabular}{@{}lrrrrllrrl@{}}", r"\toprule",
-             r" & & \multicolumn{5}{c}{Ridge on the monthly bands} & \multicolumn{3}{c}{Boosted trees on the monthly bands} \\",
+             r" & & \multicolumn{5}{c}{Ridge regression} & \multicolumn{3}{c}{Boosted trees} \\",
              r"\cmidrule(lr){3-7}\cmidrule(l){8-10}",
              r"Survey & Fields & this & last & shuffled & this $-$ last [95\,\%] & last $-$ shuffled [95\,\%] & this & "
              r"last & this $-$ last [95\,\%] \\", r"\midrule"]
@@ -104,11 +105,11 @@ def table_wrong_year(ranks, pairs, pooled):
     cells += [number(mean.loc[("G", "true"), "value"]), number(mean.loc[("G", "wrong"), "value"]),
               with_interval(row.value, row.low, row.high, sign=True, bold=bool(row.low > 0 or row.high < 0))]
     lines += [r"\midrule", " & ".join(cells) + r" \\", r"\bottomrule", r"\end{tabular}",
-              r"\par\smallskip\parbox{\linewidth}{\scriptsize The same fields, yields and folds in every column; only "
-              r"months that are clear in both years enter. The seasons of 2016 in Kenya and Rwanda leave the test "
-              r"(no Sentinel-2 imagery of the year before). Bold: Holm-corrected $p<0.05$ over the nine surveys, or, in "
-              r"the last row, a pooled interval that excludes zero. Source: \texttt{scripts/2\_rq2\_where/21\_why.py} and "
-              r"\texttt{22\_where.py}.}",
+              r"\par\smallskip\parbox{\linewidth}{\scriptsize Both fits use the same fields, labels and folds, with "
+              r"twelve bands and five indices from months clear in both years. We exclude Kenya and Rwanda in 2016 "
+              r"because each field has at most one matched month in 2015. Field counts cover all matched fields. "
+              r"Ranks use village-seasons with three or more fields. Bold denotes Holm-corrected $p<0.05$ over nine "
+              r"surveys or a pooled interval excluding zero. See \texttt{21\_why.py} and \texttt{22\_where.py}.}",
               r"\end{table*}"]
     (OUT / "tab_wrongyear.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -117,8 +118,8 @@ def table_ceiling(ceiling):
     c = ceiling[ceiling.arm == TOP].set_index(["data_set", "scope"])
     parts = {"all": "all fields", "inside": "inside villages"}
     lines = [r"\begin{table}[!htbp]",
-             r"\caption{RQ2. Two crop cuts of one field: how well the label repeats, and the share of that ceiling "
-             r"which the top stack reaches.}",
+             r"\caption{RQ2. Estimated label reliability from paired crop cuts and the share of that estimate "
+             r"reached by the top stack.}",
              r"\label{tab:ceiling}", r"\centering\scriptsize", r"\setlength{\tabcolsep}{2.6pt}",
              r"\begin{tabular}{@{}llrrlrl@{}}", r"\toprule",
              r"Survey & Part & Fields & $r$ & Reliability & $R^2$ & Share [95\,\%] \\", r"\midrule"]
@@ -130,8 +131,8 @@ def table_ceiling(ceiling):
                          f"{with_interval(row.share, row.share_low, row.share_high)} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\par\smallskip\parbox{\linewidth}{\scriptsize $r$: correlation of the two cuts. Reliability: $2r/(1+r)$ "
-              r"in Zimbabwe 2024, where the label is the mean of two boxes; $r$ in Malawi 2023, where the second cut "
-              r"lies inside the first, so that its value is probably too high. Share: $R^2$ of the top stack on these "
+              r"in Zimbabwe 2024, where the label is the mean of two boxes; $r$ in Malawi 2023, where the label is the "
+              r"first cut alone. Share: $R^2$ of the top stack on these "
               r"fields over the reliability. Inside: village-seasons of three or more fields, means taken out.}",
               r"\end{table}"]
     (OUT / "tab_ceiling.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -193,4 +194,5 @@ def main():
 
 
 if __name__ == "__main__":
+    require_same_run(run_directory(RESULTS), RESULTS / "14_ladder", RESULTS / "22_where")
     main()

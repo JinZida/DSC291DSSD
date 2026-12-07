@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 import pandas as pd
+from cropyield.finetune_results import require_same_run, run_directory
 
 ROOT = Path(__file__).resolve().parents[2]            # the repository folder
 RESULTS = ROOT / "results"
@@ -25,11 +26,11 @@ OUT = ROOT / "report" / "generated"
 # Section 3 ("~480M parameter" variant). TESSERA: its Table 2 gives 30.2 M, a footnote of its Section 4.2 45.7 M.
 DESCRIPTION = {
     "P": (r"Presto~\cite{Tseng2024}", "transformer on the time series of a pixel", "masked reconstruction",
-          "clearest image of each month, one pixel", 128, None),
+          "clearest pass per season month", 128, None),
     "GL": (r"Galileo-tiny~\cite{tseng2025galileo}", "vision transformer", "masked modelling in latent space",
-           "clearest image of each month, one pixel", 192, "5.3 M"),
+           "clearest pass per season month", 192, "5.3 M"),
     "GB": (r"Galileo-base~\cite{tseng2025galileo}", "vision transformer", "masked modelling in latent space",
-           "clearest image of each month, one pixel", 768, "85 M"),
+           "clearest pass per season month", 768, "85 M"),
     "OE": (r"OlmoEarth-tiny~\cite{olmoearth2025}", "vision transformer", "masked modelling in latent space",
            "every Sentinel-2 pass, 12 bands", 192, "6.2 M"),
     "MK": (r"Random filters~\cite{Rolf2021}", "one layer of random convolutions", "none",
@@ -65,15 +66,14 @@ def alone(metrics, arm):
 def table_models(metrics, recipe):
     assert DESCRIPTION["P"][4] == recipe["width"]            # the width of Presto is that of the code
     lines = [r"\begin{table*}[!htbp]",
-             r"\caption{The foundation models of the ladder. All seven are used in the same way: the encoder is "
-             r"frozen and its vector receives the ridge head. They differ in what the encoder is, in what it reads, "
-             r"and in who ran it. The last two columns give the median over the surveys of each model on its own.}",
+             r"\caption{The seven frozen representations of the ladder. Each stored vector receives a ridge head. "
+             r"The last two columns give the median score across surveys for each model on its own.}",
              r"\label{tab:models}", r"\centering\scriptsize", r"\setlength{\tabcolsep}{3pt}",
              r"\begin{tabular}{@{}ll>{\RaggedRight}p{3.0cm}>{\RaggedRight}p{2.6cm}>{\RaggedRight}p{4.3cm}rrrr@{}}",
              r"\toprule",
              r" & Model & Encoder & Pre-training & What the encoder reads & Width & Parameters & $R^2$ & Rank \\",
              r"\midrule",
-             r"\multicolumn{9}{@{}l}{\emph{Computed by us, from Sentinel-2 imagery alone}} \\"]
+             r"\multicolumn{9}{@{}l}{\emph{Seasonal representations from Sentinel-2 imagery}} \\"]
     for code in ORDER:
         name, encoder, training, reads, width, size = DESCRIPTION[code]
         if code == "AE":
@@ -87,13 +87,13 @@ def table_models(metrics, recipe):
                      f"{r2:.2f}{mark} & {rank:.2f}{mark} \\\\")
     lines += [r"\addlinespace", r"\multicolumn{9}{@{}l}{\emph{For comparison}} \\"]
     r2, rank, _ = alone(metrics, "M")
-    lines.append(r"\texttt{M} & Ridge on monthly bands & none & none & clearest image of each month, one pixel & "
+    lines.append(r"\texttt{M} & Monthly ridge & none & none & monthly band medians and indices, harvest calendar year & "
                  f"180 & --- & {r2:.2f} & {rank:.2f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}",
               r"\par\smallskip\parbox{0.96\linewidth}{\scriptsize Width: the length of the vector of one field (for "
               r"\texttt{M}, the number of columns). Parameters: of the encoder, as its paper gives them (Presto: "
-              r"counted in our code; TESSERA: its paper gives two counts). $R^2$ on unseen villages and rank "
-              r"correlation inside villages of the model alone with its ridge head, folds 1--4. $^{a}$~Six surveys.}",
+              r"counted in our code; TESSERA: its paper gives two counts). $R^2$ and within-village rank correlation "
+              r"pool the predictions on buffered spatial folds 1--4. $^{a}$~Six surveys.}",
               r"\end{table*}"]
     (OUT / "tab_models.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -183,7 +183,10 @@ def quoted(metrics, recipe, network, steps, promised, summary, chosen):
 
 
 if __name__ == "__main__":
+    run = run_directory(RESULTS, ("chosen.csv",))
+    require_same_run(run, RESULTS / "14_ladder", FACTS)
     OUT.mkdir(exist_ok=True)
+    print("Fine-tuning choices from", run)
     metrics = pd.read_csv(RESULTS / "14_ladder/metrics.csv")
     recipe = json.loads((FACTS / "recipe.json").read_text())
     network, steps = pd.read_csv(FACTS / "network.csv"), pd.read_csv(FACTS / "steps.csv")
@@ -191,5 +194,5 @@ if __name__ == "__main__":
     table_finetune(recipe, network, steps)
     quoted(metrics, recipe, network, steps, pd.read_csv(FACTS / "promised.csv"),
            pd.read_csv(FACTS / "agreement_summary.csv"),
-           pd.read_csv(RESULTS / "13_finetune_gpu_run/chosen.csv"))
+           pd.read_csv(run / "chosen.csv"))
     print("\ntables in", OUT)

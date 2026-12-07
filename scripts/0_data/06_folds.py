@@ -31,11 +31,9 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.sparse import coo_matrix
-from scipy.sparse.csgraph import connected_components
-from scipy.spatial import cKDTree
 
 from cropyield import data, splits
+from cropyield.splits import spatial_components as chains
 
 OUT = Path("results/06_folds")
 
@@ -174,13 +172,6 @@ def positions_of_kept_fields():
     """)
     df["open"] = ~df.locked & df.fold.isin(splits.OPEN_FOLDS)
     return df
-
-
-def chains(points):
-    """A label for each point: two points within 2 km always get the same label (a chain)."""
-    pairs = cKDTree(points).query_pairs(r=splits.chord(splits.GAP_KM), output_type="ndarray")
-    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(len(points), len(points)))
-    return connected_components(graph, directed=False)[1]
 
 
 def places(kept):

@@ -11,6 +11,7 @@ from scipy.stats import rankdata
 SEED = 20261029
 DRAWS = 2000        # re-draws of villages for each 95 % interval
 MIN_CELL = 3        # a cell needs 3 or more fields to count for the rank inside villages
+# NOTE: We also could decide for more fields per village! Different question!
 
 
 # ---------------------------------------------------------------- simple scores
@@ -46,6 +47,7 @@ def ratio(a, b):
 
 # ---------------------------------------------------------------- the split of R2
 
+# CORE FORMULA DO NOT ADJUST NOR DELETE
 def split_r2(y, p, cells):
     """R2 in two parts: between villages and inside villages.
 
@@ -106,7 +108,7 @@ def weakest_found(y, p, share=0.2):
 
 # ---------------------------------------------------------------- intervals: re-draw whole villages
 
-def village_draws(villages, draws=DRAWS, seed=SEED):
+def village_draws(villages, draws=DRAWS, seed=SEED): # NOTE: We use the integers of the village indices and then draw them randomly.
     """Re-draws of whole villages (fields of one village are not independent).
 
     Each re-draw picks villages at random, with replacement, as many as there are.
@@ -147,12 +149,41 @@ def scores_in_draws(y, p, cells, W):
                 "part_inside": (ssw - ew) / sst}
 
 
+def spearman_in_draws(a, b, W):
+    """Spearman after repeating each row by its count in W. Sort once, then recalculate the
+    tied ranks for each draw. This saves sorting two expanded arrays 2,000 times."""
+    if np.isnan(a).any() or np.isnan(b).any():          # a missing value only affects draws containing its row
+        times = W.astype(int)
+        return np.array([spearman(np.repeat(a, t), np.repeat(b, t)) for t in times]) # spearman
+    code_a = np.unique(a, return_inverse=True)[1]       # distinct values in ascending order
+    code_b = np.unique(b, return_inverse=True)[1]
+
+    def ranks(code, counts, n):
+        size = np.bincount(code, weights=counts)
+        # A tie occupies consecutive ranks. Its midpoint minus the overall mean rank (n + 1) / 2 is
+        # (count up to this value) - (size of the tie + n) / 2.
+        r = np.cumsum(size) - 0.5 * (size + n)
+        return r[code], size @ (r * r)
+
+    moments = np.zeros((len(W), 3))
+    for i, row in enumerate(W):
+        counts = np.ascontiguousarray(row, dtype=float)
+        n = counts.sum()
+        if n >= 2:
+            ra, aa = ranks(code_a, counts, n)
+            rb, bb = ranks(code_b, counts, n)
+            moments[i] = (ra * counts) @ rb, aa, bb
+            moments[i] *= 1 / (n - 1)                  # match the covariance calculation in np.corrcoef
+    ab, aa, bb = moments.T
+    with np.errstate(invalid="ignore"):                 # empty draws and constant ranks give nan
+        return np.clip(ab / np.sqrt(aa) / np.sqrt(bb), -1, 1)
+
+
 def rank_inside_in_draws(y, p, cells, W):
     """The rank inside villages in each re-draw: repeat each row as often as it is drawn."""
     big = cell_size(cells) >= MIN_CELL
     a, b = centred(y[big], cells[big]), centred(p[big], cells[big])
-    times = W[:, big].astype(int)
-    return np.array([spearman(np.repeat(a, t), np.repeat(b, t)) for t in times])
+    return spearman_in_draws(a, b, W[:, big])
 
 
 def interval(values):
@@ -249,7 +280,7 @@ def rank_table(pred, by=("data_set", "arm"), draws=DRAWS):
     """The rank inside villages of each model with its 95 % interval, and the level scores beside it.
     For a head on a z-score or on a difference from the village mean, only the rank has a meaning."""
     lines = []
-    pred = pred.sort_values([*by, "field_season_id"], kind="stable")
+    pred = pred.sort_values([*by, "field_season_id"], kind="stable") # sort values for ranking
     for key, part in pred.groupby(list(by), sort=False):
         y, p, cells = part.y.to_numpy(), part.p.to_numpy(), part.cell.to_numpy()
         drawn = rank_inside_in_draws(y, p, cells, village_draws(part.village.to_numpy(), draws))

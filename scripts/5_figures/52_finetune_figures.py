@@ -22,6 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.patches import Arc, FancyBboxPatch, Rectangle
+from cropyield.finetune_results import require_same_run, run_directory
 
 
 def load_module(name, path):
@@ -37,8 +38,8 @@ BLUE, ORANGE, AQUA, GRAY, INK, MUTED, LIGHT = W.BLUE, W.ORANGE, W.AQUA, W.GRAY, 
 PAGE, DARK, GREEN = "#fcfcfb", "#6b6a66", "#11855c"
 BLUE_TINT, ORANGE_TINT, AQUA_TINT, GRAY_TINT = "#e4eefb", "#fde9df", "#ddf3ea", "#f1f0ec"
 R = Path("results")
-PIECE = R / "13_finetune_gpu_run"      # the saved run of piece 13
 FACTS = R / "15_finetune_facts"
+CURVE_TABLES = ("curves_summary.csv", "best_per_setting.csv", "choices.csv")
 MEAN = w("mean of 9", "mean of nine")
 
 
@@ -112,11 +113,15 @@ def panel_promised(ax, table):
     ax.set_xlabel("RMSE change against the frozen network (%)   ← fine-tuned better")
 
 
-def fig_curves(piece=PIECE, facts=FACTS):
+def fig_curves(piece=None, facts=FACTS):
+    if piece is None:
+        piece = run_directory(R, CURVE_TABLES)  # the saved run of piece 13
+    print("Learning curves from", piece)
     summary = pd.read_csv(piece / "curves_summary.csv")
     best = pd.read_csv(piece / "best_per_setting.csv")
-    curves = pd.read_parquet(piece / "curves.parquet", columns=["data_set", "level", "n_train"])
-    fields = curves[curves.level == "outer"].groupby("data_set").n_train.median()
+    choices = pd.read_csv(piece / "choices.csv")
+    # Each validation curve trains on an inner fit, once per inner fold of each outer fold.
+    fields = choices[(choices.arm == "PF") & (choices.level == "inner")].groupby("data_set").n_fit.median()
     fig = plt.figure(figsize=(15.5, 6.3))
     grid = fig.add_gridspec(3, 6, width_ratios=[1, 1, 1, 0.80, 1.5, 0.50], wspace=0.09, hspace=0.32, top=0.835,
                             bottom=0.095, left=0.055, right=0.995)
@@ -385,7 +390,9 @@ def fig_network(facts=FACTS):
 
 
 if __name__ == "__main__":
-    save(fig_curves(), "52_finetune_curves.png",
+    piece = run_directory(R, CURVE_TABLES)
+    require_same_run(piece, FACTS)
+    save(fig_curves(piece), "52_finetune_curves.png",
          "RQ1  Fine-tuning lowers the training loss; the validation gain does not reach the test folds",
          "Piece 13 (saved run), folds 1-4. (a) Mean of the 12 curve runs of a data set (4 test folds x 3 inner folds); "
          "blue and orange: the setting with the lowest mean validation error; training loss with dropout on. "
