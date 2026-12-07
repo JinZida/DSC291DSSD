@@ -66,7 +66,8 @@ temporal coverage (Table~\ref{tab:models}).
 The frozen stack reaches median $R^2$ \StudyNumber{topR}. This edition ends the ladder
 here while fine-tuned Presto is being evaluated on the same assignment.
 \else
-Adding fine-tuned Presto changes the stack's RMSE by \StudyNumber{pfRMSE}\,\%. For Presto
+Adding fine-tuned Presto leaves the stack's RMSE effectively unchanged across surveys
+(\StudyNumber{pfRMSE}\,\%). For Presto
 alone the selected setting changes validation RMSE by \StudyNumber{pfValidation}\,\%
 relative to its frozen twin. The corresponding held-out change is \StudyNumber{pfTest}\,\%
 (Figure~\ref{fig:curves}). The complete ladder reaches median $R^2$ \StudyNumber{topR}.
@@ -79,7 +80,8 @@ sum on the same predictions. Figure~\ref{fig:members} shows the individual membe
 \caption{Fine-tuning of Presto. (a) Learning curves per survey, as shares of the variance: training loss
 (orange) and validation error on the inner folds (blue) of the setting with the lowest mean validation error;
 mean of the twelve curve runs of a survey (four test folds, three inner folds each). Here $n$ is their median
-training-set size. Grey: the other eleven settings; dotted: the frozen network, before any step. (b) RMSE of the fine-tuned
+training-set size. Grey curves show the other eleven settings and the dotted line shows the frozen network at epoch zero.
+Triangles mark off-scale peaks at their epochs, labelled with the setting and peak error. (b) RMSE of the fine-tuned
 network against its frozen twin: on the validation folds at the chosen setting and number of epochs (open blue;
 line: the four fits of a survey) and on the test folds (green, 95\,\% interval; filled: clear after Holm
 correction).}
@@ -147,7 +149,7 @@ image years, and show the gap between crop-cut reliability and prediction accura
 \paragraph{Imagery improves field rankings within villages.}
 On average across surveys, the rank correlation of field deviations is \StudyNumber{placeYearRank}
 for place and year, \StudyNumber{spectralRank} after adding spectral features and
-\StudyNumber{frozenRank} with the frozen representations. For the last step the within-village
+\StudyNumber{frozenRank} with the frozen representations. From the spectral to the frozen rung, the within-village
 contribution to $R^2$ changes by \StudyNumber{frozenInsideGain}. The between-village change
 is \StudyNumber{frozenBetweenGain}. The reduction in total error from adding the frozen representations
 therefore has a measurable counterpart in how well fields are distinguished.

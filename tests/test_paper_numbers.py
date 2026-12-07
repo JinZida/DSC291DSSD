@@ -13,6 +13,15 @@ paper = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(paper)
 
 
+def test_rq1_rounded_zero_has_no_direction_in_prose_or_in_the_table():
+    import runpy
+
+    table = runpy.run_path(str(SCRIPT.with_name("62_make_rq1_table.py")))
+    assert paper.number(-.001337, 2, signed=True) == r"\ensuremath{0.00}"
+    assert paper.number(.001337, 2, signed=True) == r"\ensuremath{0.00}"
+    assert table["percent_interval"](-.001337, -.115073, .117987) == "0.0 [$-$0.1, +0.1]"
+
+
 def write(root, name, table):
     path = root / name
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\caption{Fine-tuning of Presto (\texttt{PF}): the network and one training run (\texttt{src/cropyield/finetune.py}).}
+\label{tab:finetune}
+\centering\scriptsize
+\begin{tabular}{@{}l>{\RaggedRight\arraybackslash}p{6.0cm}@{}}
+\toprule
+Encoder & Presto: 2 transformer blocks, width 128, 8 heads, MLP width 512 \\
+Input & $c$ months with a clear image (4 to 12): $1+6c$ tokens \\
+Parameters & 404,160 in the encoder, 129 in the head \\
+Trained & all but two fixed tables (1,920): the month and the place in the series \\
+Head & dropout, linear 128 $\to$ 1; starts at the ridge head of \texttt{P0} \\
+Target and loss & $z$-score of the yield (training mean and SD); mean squared error \\
+Optimizer & AdamW; Adam with an $L_2$ penalty in 2 settings \\
+Learning rate & $3\times10^{-5}$, $10^{-4}$, $3\times10^{-4}$ (base $10^{-4}$); head $\times$10 \\
+Weight decay & 0, $10^{-4}$, 0.01, 0.1, 1 (base 0.01) \\
+Dropout & 0, 0.1, 0.3, 0.5 (base 0.1) \\
+Gradient & clipped to length 1 \\
+Batch & 64 fields; 256 in Kenya \\
+Epochs & at most 40; chosen with the setting on the inner folds \\
+Steps & 4 to 79 per epoch; 0 to 2,698 in a final fit \\
+Settings & 12: the base, and one knob changed at a time \\
+Seeds & 3; the prediction is their mean \\
+\bottomrule
+\end{tabular}
+\end{table}

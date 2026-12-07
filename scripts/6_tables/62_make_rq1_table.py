@@ -22,9 +22,15 @@ def minus(text):
     return text.replace("-", "$-$")
 
 
+def percent_interval(point, low, high):
+    def formatted(value):
+        return f"{value:+.1f}" if round(value, 1) else "0.0"
+    return minus(f"{formatted(point)} [{formatted(low)}, {formatted(high)}]")
+
+
 def change(row):
     """-4.1 [-6.0, -2.3] in %, bold when clear after Holm."""
-    text = minus(f"{row.rmse_change_percent:+.1f} [{row.rmse_change_percent_low:+.1f}, {row.rmse_change_percent_high:+.1f}]")
+    text = percent_interval(row.rmse_change_percent, row.rmse_change_percent_low, row.rmse_change_percent_high)
     return f"\\textbf{{{text}}}" if row.rmse_p_holm < 0.05 else text
 
 
@@ -57,7 +63,7 @@ def main(rungs=STEPS):
     pooled_adds = []
     for a, b in adds_to_show:
         row = pooled.loc[(a, b)]
-        text = minus(f"{row.percent:+.1f} [{row.low:+.1f}, {row.high:+.1f}]")
+        text = percent_interval(row.percent, row.low, row.high)
         pooled_adds.append(f"\\textbf{{{text}}}" if (row.high < 0 or row.low > 0) else text)
     lines += [r"\midrule", f"Median / pooled & & {median} & {' & '.join(pooled_adds)} \\\\", r"\bottomrule",
               r"\end{tabular}",
