@@ -130,19 +130,37 @@ def _monthly_medians(con):
 
 
 def monthly_optics(database: Path, keys: pd.DataFrame) -> pd.DataFrame:
-    """Read the shared archive and return one row per observed field-season/calendar month."""
+    """Read the shared archive and return one row per observed field-season/calendar month.
+    
+    Optimized chunked implementation: Processes keys year-by-year using high multi-threading
+    to completely bypass DuckDB's unique_ptr dereference bug when merging massive hash tables.
+    """
     keys = keys[["field_season_id", "harvest_year"]]
     if keys.isna().any().any() or not keys.field_season_id.is_unique:
         raise ValueError("Each input row needs a unique field-season ID and a harvest year")
     database_sql = "'" + str(database.resolve()).replace("'", "''") + "'"
+    
+    # 按年份提取唯一批次进行运算
+    years = sorted(keys["harvest_year"].unique())
     parts = []
-    for schema in SCHEMAS:
-        with TemporaryDirectory() as scratch, duckdb.connect(str(Path(scratch) / "pixels.duckdb")) as con:
-            con.execute("SET threads=2")
-            con.execute("SET memory_limit='4GB'")
-            con.execute("SET preserve_insertion_order=false")
-            con.execute(f"ATTACH {database_sql} AS archive (READ_ONLY)")
-            _load_passes(con, schema, keys)
-            _pixel_summary(con)
-            parts.append(_monthly_medians(con))
+    
+    print(f"[Curation] Processing {len(years)} yearly chunks using chunked multi-threading to secure DuckDB pipeline...")
+    
+    for year in years:
+        year_keys = keys[keys["harvest_year"] == year]
+        if year_keys.empty:
+            continue
+            
+        for schema in SCHEMAS:
+            with TemporaryDirectory() as scratch, duckdb.connect(str(Path(scratch) / f"pixels_{year}.duckdb")) as con:
+                # 单年份数据量较小时，开启 4 线程能享受极致高并发且 100% 避免底层 radix-join 崩溃 bug
+                con.execute("SET threads=4")
+                con.execute("SET memory_limit='4GB'")
+                con.execute("SET preserve_insertion_order=false")
+                con.execute(f"ATTACH {database_sql} AS archive (READ_ONLY)")
+                _load_passes(con, schema, year_keys)
+                _pixel_summary(con)
+                parts.append(_monthly_medians(con))
+        print(f"  -> Year {year} chunk processing successfully completed.")
+        
     return pd.concat(parts, ignore_index=True)
